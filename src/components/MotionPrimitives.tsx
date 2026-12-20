@@ -117,7 +117,7 @@ export function EditorialCursor() {
     <div
       ref={dotRef}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-50 hidden h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#D94326] bg-[#D94326]/15 opacity-0 transition-[transform,opacity] duration-150 ease-out md:block"
+      className="pointer-events-none fixed left-0 top-0 z-50 hidden h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ADFF1C] bg-[#ADFF1C]/25 opacity-0 transition-[transform,opacity] duration-150 ease-out md:block"
     />
   );
 }

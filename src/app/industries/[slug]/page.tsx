@@ -49,32 +49,32 @@ export default async function IndustryDetailPage({
       <JsonLd data={buildBreadcrumbJsonLd(crumbs)} />
       <Breadcrumbs items={crumbs} />
 
-      <div className="max-w-3xl border-b border-[#E5E3DC] pb-12">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
+      <div className="max-w-3xl border-b border-[#E5E7EB] pb-12">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
           Industry Practice
         </p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-[#111214] sm:text-5xl">
+        <h1 className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-[#090B0E] sm:text-5xl">
           {ind.headline}
         </h1>
-        <p className="mt-5 text-lg leading-relaxed text-[#52565E]">{ind.intro}</p>
+        <p className="mt-5 text-lg leading-relaxed text-[#3D4C5E]">{ind.intro}</p>
       </div>
 
-      <div className="grid gap-10 border-b border-[#E5E3DC] py-14 lg:grid-cols-2">
+      <div className="grid gap-10 border-b border-[#E5E7EB] py-14 lg:grid-cols-2">
         <div>
-          <h2 className="text-2xl font-semibold text-[#111214]">Key Growth Challenges</h2>
-          <ul className="mt-5 space-y-3 text-sm text-[#52565E]">
+          <h2 className="text-2xl font-semibold text-[#090B0E]">Key Growth Challenges</h2>
+          <ul className="mt-5 space-y-3 text-sm text-[#3D4C5E]">
             {challenges.map((c, idx) => (
-              <li key={idx} className="border-l-2 border-[#D94326] bg-white p-4">
+              <li key={idx} className="border-l-2 border-[#090B0E] bg-white p-4">
                 {c}
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <h2 className="text-2xl font-semibold text-[#111214]">ConnectKar Approach</h2>
-          <ul className="mt-5 space-y-3 text-sm text-[#111214]">
+          <h2 className="text-2xl font-semibold text-[#090B0E]">ConnectKar Approach</h2>
+          <ul className="mt-5 space-y-3 text-sm text-[#090B0E]">
             {solutions.map((s, idx) => (
-              <li key={idx} className="flex items-start gap-3 border border-[#E5E3DC] bg-white p-4">
+              <li key={idx} className="flex items-start gap-3 border border-[#E5E7EB] bg-white p-4">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0F4C45]" />
                 <span>{s}</span>
               </li>
@@ -84,22 +84,22 @@ export default async function IndustryDetailPage({
       </div>
 
       {services.length > 0 && (
-        <div className="border-b border-[#E5E3DC] py-14">
-          <h2 className="text-2xl font-semibold text-[#111214]">Recommended Capabilities</h2>
+        <div className="border-b border-[#E5E7EB] py-14">
+          <h2 className="text-2xl font-semibold text-[#090B0E]">Recommended Capabilities</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((s) => (
               <Link
                 key={s.id}
                 href={`/services/${s.slug}`}
-                className="group border border-[#E5E3DC] bg-white p-5 hover:border-[#111214]"
+                className="group border border-[#E5E7EB] bg-white p-5 hover:border-[#090B0E]"
               >
                 <div className="flex items-center justify-between">
-                  <h3 className="font-semibold text-[#111214] group-hover:text-[#D94326]">
+                  <h3 className="font-semibold text-[#090B0E] group-hover:text-[#BD3F3D]">
                     {s.shortTitle}
                   </h3>
                   <ArrowUpRight className="h-4 w-4 text-[#9CA0A8]" />
                 </div>
-                <p className="mt-2 text-xs text-[#52565E]">{s.summary}</p>
+                <p className="mt-2 text-xs text-[#3D4C5E]">{s.summary}</p>
               </Link>
             ))}
           </div>
@@ -108,7 +108,7 @@ export default async function IndustryDetailPage({
 
       <div className="grid gap-10 pt-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <h2 className="text-3xl font-semibold text-[#111214]">
+          <h2 className="text-3xl font-semibold text-[#090B0E]">
             Discuss {ind.name} growth with our team.
           </h2>
         </div>

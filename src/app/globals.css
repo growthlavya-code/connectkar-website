@@ -1,38 +1,42 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-canvas: #FAF9F6;
+  --color-canvas: #FFFFFF;
   --color-surface: #FFFFFF;
-  --color-surface-warm: #F3F1EB;
-  --color-ink: #111214;
-  --color-ink-muted: #52565E;
-  --color-ink-subtle: #767B84;
-  --color-hairline: #E5E3DC;
-  --color-accent: #D94326;
-  --color-accent-hover: #B8351C;
+  --color-surface-warm: #F4F4F4;
+  --color-dark: #090B0E;
+  --color-dark-input: #232323;
+  --color-ink: #090B0E;
+  --color-ink-muted: #3D4C5E;
+  --color-ink-subtle: #64748B;
+  --color-hairline: #E5E7EB;
+  --color-accent: #ADFF1C;
+  --color-accent-hover: #C6FF63;
+  --color-crimson: #BD3F3D;
+  --color-cobalt: #155FFF;
   --color-forest: #0F4C45;
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #FAF9F6;
-  color: #111214;
+  background-color: #FFFFFF;
+  color: #090B0E;
 }
 
 body {
-  background-color: #FAF9F6;
-  color: #111214;
-  font-family: var(--font-sans);
+  background-color: #FFFFFF;
+  color: #090B0E;
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
 *:focus-visible {
-  outline: 2px solid #D94326;
+  outline: 2px solid #ADFF1C;
   outline-offset: 3px;
 }
 
@@ -49,27 +53,112 @@ body {
   }
 }
 
+/* SEOX Dark Textured Grid + Ambient Radial Glows */
+.seox-dark-canvas {
+  background-color: #090B0E;
+  background-image:
+    radial-gradient(620px circle at 6% 12%, rgba(189, 63, 61, 0.28), transparent 62%),
+    radial-gradient(620px circle at 94% 16%, rgba(21, 95, 255, 0.28), transparent 62%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+.seox-dark-card-blue {
+  background-color: #090B0E;
+  background-image:
+    radial-gradient(320px circle at 50% 105%, rgba(21, 95, 255, 0.42), transparent 68%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 34px 34px, 34px 34px;
+}
+
+.seox-dark-card-crimson {
+  background-color: #090B0E;
+  background-image:
+    radial-gradient(320px circle at 50% 105%, rgba(189, 63, 61, 0.45), transparent 68%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 34px 34px, 34px 34px;
+}
+
+.seox-dark-card-dual {
+  background-color: #090B0E;
+  background-image:
+    radial-gradient(280px circle at 15% 100%, rgba(189, 63, 61, 0.36), transparent 65%),
+    radial-gradient(280px circle at 88% 100%, rgba(66, 95, 182, 0.42), transparent 65%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+}
+
+/* Signature SEOX Electric Lime Pill Button */
+.seox-btn-lime {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: #ADFF1C;
+  color: #090B0E;
+  font-weight: 600;
+  transition: background-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.seox-btn-lime:hover {
+  background-color: #C6FF63;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(173, 255, 28, 0.28);
+}
+
+.seox-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: #090B0E;
+  color: #FFFFFF;
+  font-weight: 600;
+  transition: background-color 220ms ease, color 220ms ease, transform 220ms ease;
+}
+
+.seox-btn-dark:hover {
+  background-color: #ADFF1C;
+  color: #090B0E;
+  transform: translateY(-3px);
+}
+
+.seox-card-hover {
+  transition: transform 280ms ease, box-shadow 280ms ease, background-color 280ms ease, border-color 280ms ease;
+}
+
+.seox-card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 34px rgba(9, 11, 14, 0.08);
+}
+
 /* Editorial Article Prose */
 .ck-prose {
-  color: #24262B;
+  color: #3D4C5E;
   font-size: 1.0625rem;
   line-height: 1.8;
 }
 
 .ck-prose h2 {
-  font-size: 1.65rem;
+  font-size: 1.75rem;
   font-weight: 600;
-  letter-spacing: -0.025em;
-  color: #111214;
+  letter-spacing: -0.02em;
+  color: #090B0E;
   margin-top: 2.5rem;
   margin-bottom: 0.9rem;
   line-height: 1.25;
 }
 
 .ck-prose h3 {
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   font-weight: 600;
-  color: #111214;
+  color: #090B0E;
   margin-top: 1.8rem;
   margin-bottom: 0.65rem;
 }
@@ -97,11 +186,12 @@ body {
 }
 
 .ck-prose blockquote {
-  border-left: 3px solid #D94326;
-  padding-left: 1.25rem;
+  border-left: 3px solid #ADFF1C;
+  background: #F4F4F4;
+  padding: 1rem 1.25rem;
   margin: 1.75rem 0;
-  font-style: italic;
-  color: #3D4148;
+  color: #090B0E;
+  border-radius: 0 8px 8px 0;
 }
 
 .ck-prose table {
@@ -110,39 +200,40 @@ body {
   margin: 1.75rem 0;
   font-size: 0.94rem;
   background: #FFFFFF;
-  border: 1px solid #E5E3DC;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .ck-prose th {
   text-align: left;
-  background: #F3F1EB;
-  color: #111214;
+  background: #090B0E;
+  color: #FFFFFF;
   font-weight: 600;
-  padding: 0.8rem 1rem;
-  border-bottom: 1px solid #E5E3DC;
+  padding: 0.85rem 1rem;
 }
 
 .ck-prose td {
-  padding: 0.8rem 1rem;
-  border-bottom: 1px solid #E5E3DC;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #E5E7EB;
   vertical-align: top;
 }
 
 .ck-prose code {
-  background: #F3F1EB;
-  padding: 0.15rem 0.38rem;
+  background: #F4F4F4;
+  padding: 0.15rem 0.4rem;
   border-radius: 4px;
   font-family: var(--font-mono);
   font-size: 0.88em;
+  color: #090B0E;
 }
 
 .ck-prose a {
-  color: #D94326;
+  color: #155FFF;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-/* Tiptap editor content styling */
 .ProseMirror {
   min-height: 360px;
   outline: none;

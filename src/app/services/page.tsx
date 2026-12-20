@@ -39,13 +39,13 @@ export default async function ServicesPage() {
       <Breadcrumbs items={crumbs} />
 
       <div className="max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
           Capabilities &amp; Practice Areas
         </p>
-        <h1 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-[#111214] sm:text-6xl">
+        <h1 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-[#090B0E] sm:text-6xl">
           Marketing, creative, and AI systems organized around commercial outcomes.
         </h1>
-        <p className="mt-5 text-base leading-relaxed text-[#52565E]">
+        <p className="mt-5 text-base leading-relaxed text-[#3D4C5E]">
           All services published below are managed live from ConnectKar&apos;s CMS and clearly
           labeled by delivery readiness (Confirmed vs. Pilot) so you always know what our team
           delivers in-house.
@@ -56,16 +56,16 @@ export default async function ServicesPage() {
         {categories
           .filter((c) => c.services.length > 0)
           .map((cat, idx) => (
-            <section key={cat.id} className="border-t border-[#E5E3DC] pt-10">
+            <section key={cat.id} className="border-t border-[#E5E7EB] pt-10">
               <div className="grid gap-8 lg:grid-cols-12">
                 <div className="lg:col-span-4">
-                  <span className="font-mono text-xs text-[#D94326]">
+                  <span className="font-mono text-xs text-[#BD3F3D]">
                     {String(idx + 1).padStart(2, "0")} / {cat.pillar.replace("_", " ")}
                   </span>
-                  <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-[#111214]">
+                  <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-[#090B0E]">
                     {cat.name}
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-[#52565E]">{cat.description}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-[#3D4C5E]">{cat.description}</p>
                 </div>
 
                 <div className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
@@ -73,23 +73,23 @@ export default async function ServicesPage() {
                     <Link
                       key={svc.id}
                       href={`/services/${svc.slug}`}
-                      className="group flex flex-col justify-between border border-[#E5E3DC] bg-white p-6 transition-colors hover:border-[#111214]"
+                      className="group flex flex-col justify-between border border-[#E5E7EB] bg-white p-6 transition-colors hover:border-[#090B0E]"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="border border-[#E5E3DC] bg-[#FAF9F6] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#52565E]">
+                          <span className="border border-[#E5E7EB] bg-[#F4F4F4] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#3D4C5E]">
                             {svc.capabilityStatus}
                           </span>
-                          <ArrowUpRight className="h-4 w-4 text-[#9CA0A8] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D94326]" />
+                          <ArrowUpRight className="h-4 w-4 text-[#9CA0A8] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#BD3F3D]" />
                         </div>
-                        <h3 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-[#111214] group-hover:text-[#D94326]">
+                        <h3 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-[#090B0E] group-hover:text-[#BD3F3D]">
                           {svc.title}
                         </h3>
-                        <p className="mt-2.5 text-sm leading-relaxed text-[#52565E]">
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#3D4C5E]">
                           {svc.summary}
                         </p>
                       </div>
-                      <span className="mt-5 font-mono text-xs text-[#111214] group-hover:text-[#D94326]">
+                      <span className="mt-5 font-mono text-xs text-[#090B0E] group-hover:text-[#BD3F3D]">
                         Explore deliverables →
                       </span>
                     </Link>

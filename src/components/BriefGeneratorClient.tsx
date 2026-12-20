@@ -96,76 +96,76 @@ ${capabilities.map((c) => `- ${c}`).join("\n") || "- To be defined in discovery"
 
   return (
     <div className="grid gap-10 lg:grid-cols-12">
-      <div className="space-y-5 border border-[#E5E3DC] bg-white p-6 sm:p-8 lg:col-span-6">
-        <p className="font-mono text-xs uppercase tracking-wider text-[#D94326]">
+      <div className="space-y-5 border border-[#E5E7EB] bg-white p-6 sm:p-8 lg:col-span-6">
+        <p className="font-mono text-xs uppercase tracking-wider text-[#BD3F3D]">
           Step 1 — Configure Brief Inputs
         </p>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#52565E]">Company Name</label>
+            <label className="mb-1 block text-xs font-semibold text-[#3D4C5E]">Company Name</label>
             <input
               type="text"
               value={company}
               onChange={(e) => setCompany(e.target.value)}
               placeholder="Acme Technologies"
-              className="w-full border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2.5 text-sm"
+              className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#52565E]">Website URL</label>
+            <label className="mb-1 block text-xs font-semibold text-[#3D4C5E]">Website URL</label>
             <input
               type="text"
               value={website}
               onChange={(e) => setWebsite(e.target.value)}
               placeholder="https://company.com"
-              className="w-full border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2.5 text-sm"
+              className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm"
             />
           </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#52565E]">Industry</label>
+            <label className="mb-1 block text-xs font-semibold text-[#3D4C5E]">Industry</label>
             <input
               type="text"
               value={industry}
               onChange={(e) => setIndustry(e.target.value)}
-              className="w-full border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2.5 text-sm"
+              className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#52565E]">Target Markets</label>
+            <label className="mb-1 block text-xs font-semibold text-[#3D4C5E]">Target Markets</label>
             <input
               type="text"
               value={targetMarkets}
               onChange={(e) => setTargetMarkets(e.target.value)}
-              className="w-full border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2.5 text-sm"
+              className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm"
             />
           </div>
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-semibold text-[#52565E]">Primary Objective</label>
+          <label className="mb-1 block text-xs font-semibold text-[#3D4C5E]">Primary Objective</label>
           <textarea
             rows={3}
             value={primaryGoal}
             onChange={(e) => setPrimaryGoal(e.target.value)}
-            className="w-full border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2.5 text-sm"
+            className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm"
           />
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-semibold text-[#52565E]">Desired Timeline</label>
+          <label className="mb-1 block text-xs font-semibold text-[#3D4C5E]">Desired Timeline</label>
           <input
             type="text"
             value={timeline}
             onChange={(e) => setTimeline(e.target.value)}
-            className="w-full border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2.5 text-sm"
+            className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm"
           />
         </div>
 
         <div>
-          <span className="mb-2 block text-xs font-semibold text-[#52565E]">
+          <span className="mb-2 block text-xs font-semibold text-[#3D4C5E]">
             Capabilities Needed
           </span>
           <div className="flex flex-wrap gap-2">
@@ -178,8 +178,8 @@ ${capabilities.map((c) => `- ${c}`).join("\n") || "- To be defined in discovery"
                   onClick={() => toggleCap(cap)}
                   className={`border px-3 py-1.5 text-xs ${
                     active
-                      ? "border-[#111214] bg-[#111214] text-white"
-                      : "border-[#E5E3DC] bg-[#FAF9F6] text-[#52565E]"
+                      ? "border-[#090B0E] bg-[#090B0E] text-white"
+                      : "border-[#E5E7EB] bg-[#F4F4F4] text-[#3D4C5E]"
                   }`}
                 >
                   {cap}
@@ -191,21 +191,21 @@ ${capabilities.map((c) => `- ${c}`).join("\n") || "- To be defined in discovery"
       </div>
 
       <div className="space-y-6 lg:col-span-6">
-        <div className="border border-[#E5E3DC] bg-white p-6">
-          <div className="flex items-center justify-between border-b border-[#E5E3DC] pb-3">
+        <div className="border border-[#E5E7EB] bg-white p-6">
+          <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
             <span className="font-mono text-xs uppercase tracking-wider text-[#0F4C45]">
               Step 2 — Structured Brief Preview
             </span>
             <button
               type="button"
               onClick={copyBrief}
-              className="inline-flex items-center gap-1.5 border border-[#E5E3DC] px-3 py-1.5 text-xs font-medium text-[#111214] hover:border-[#111214]"
+              className="inline-flex items-center gap-1.5 border border-[#E5E7EB] px-3 py-1.5 text-xs font-medium text-[#090B0E] hover:border-[#090B0E]"
             >
               {copied ? <Check className="h-3.5 w-3.5 text-[#0F4C45]" /> : <Copy className="h-3.5 w-3.5" />}
               {copied ? "Copied" : "Copy Brief"}
             </button>
           </div>
-          <pre className="mt-4 max-h-[340px] overflow-auto whitespace-pre-wrap bg-[#FAF9F6] p-4 font-mono text-xs leading-relaxed text-[#24262B]">
+          <pre className="mt-4 max-h-[340px] overflow-auto whitespace-pre-wrap bg-[#F4F4F4] p-4 font-mono text-xs leading-relaxed text-[#24262B]">
             {generatedBrief}
           </pre>
         </div>
@@ -217,14 +217,14 @@ ${capabilities.map((c) => `- ${c}`).join("\n") || "- To be defined in discovery"
               <p className="font-mono text-xs uppercase text-[#0F4C45]">
                 Brief Submitted • Ref {submittedCode}
               </p>
-              <p className="mt-1 text-sm text-[#111214]">
+              <p className="mt-1 text-sm text-[#090B0E]">
                 Your approved project brief is now logged in ConnectKar&apos;s CRM.
               </p>
             </div>
           </div>
         ) : (
-          <form onSubmit={submitBrief} className="space-y-4 border border-[#E5E3DC] bg-white p-6">
-            <p className="font-mono text-xs uppercase tracking-wider text-[#D94326]">
+          <form onSubmit={submitBrief} className="space-y-4 border border-[#E5E7EB] bg-white p-6">
+            <p className="font-mono text-xs uppercase tracking-wider text-[#BD3F3D]">
               Step 3 — Submit Approved Brief to ConnectKar
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -234,7 +234,7 @@ ${capabilities.map((c) => `- ${c}`).join("\n") || "- To be defined in discovery"
                 placeholder="Your full name *"
                 value={contactName}
                 onChange={(e) => setContactName(e.target.value)}
-                className="border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2.5 text-sm"
+                className="border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm"
               />
               <input
                 required
@@ -242,16 +242,16 @@ ${capabilities.map((c) => `- ${c}`).join("\n") || "- To be defined in discovery"
                 placeholder="Work email *"
                 value={contactEmail}
                 onChange={(e) => setContactEmail(e.target.value)}
-                className="border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2.5 text-sm"
+                className="border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm"
               />
             </div>
-            <label className="flex items-start gap-2.5 text-xs text-[#52565E]">
+            <label className="flex items-start gap-2.5 text-xs text-[#3D4C5E]">
               <input
                 type="checkbox"
                 required
                 checked={approvedToSubmit}
                 onChange={(e) => setApprovedToSubmit(e.target.checked)}
-                className="mt-0.5 h-4 w-4 accent-[#111214]"
+                className="mt-0.5 h-4 w-4 accent-[#090B0E]"
               />
               <span>
                 I have reviewed the generated project brief above and approve sending it to
@@ -261,7 +261,7 @@ ${capabilities.map((c) => `- ${c}`).join("\n") || "- To be defined in discovery"
             <button
               type="submit"
               disabled={submitting || !approvedToSubmit}
-              className="inline-flex items-center gap-2 bg-[#111214] px-6 py-3 text-sm font-medium text-white hover:bg-[#D94326] disabled:opacity-50"
+              className="inline-flex items-center gap-2 bg-[#090B0E] px-6 py-3 text-sm font-medium text-white hover:bg-[#ADFF1C] hover:text-[#090B0E] disabled:opacity-50"
             >
               <Send className="h-4 w-4" />
               {submitting ? "Submitting..." : "Submit Approved Brief"}

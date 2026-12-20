@@ -52,43 +52,43 @@ export default async function InternationalCountryPage({
       <JsonLd data={[buildBreadcrumbJsonLd(crumbs), buildFaqJsonLd(faqs)]} />
       <Breadcrumbs items={crumbs} />
 
-      <div className="grid gap-10 border-b border-[#E5E3DC] pb-14 lg:grid-cols-12">
+      <div className="grid gap-10 border-b border-[#E5E7EB] pb-14 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.14em]">
             <span className="inline-flex items-center gap-1.5 text-[#0F4C45]">
               <Globe2 className="h-3.5 w-3.5" />
               {market.country} ({market.region})
             </span>
-            <span className="border border-[#E5E3DC] bg-white px-2.5 py-0.5 text-[#111214]">
+            <span className="border border-[#E5E7EB] bg-white px-2.5 py-0.5 text-[#090B0E]">
               Billing: {market.currency} / USD
             </span>
           </div>
-          <h1 className="mt-4 text-4xl font-semibold leading-[1.07] tracking-[-0.035em] text-[#111214] sm:text-5xl">
+          <h1 className="mt-4 text-4xl font-semibold leading-[1.07] tracking-[-0.035em] text-[#090B0E] sm:text-5xl">
             {market.headline}
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#52565E]">{market.intro}</p>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#3D4C5E]">{market.intro}</p>
         </div>
 
-        <div className="border border-[#E5E3DC] bg-white p-6 lg:col-span-4">
+        <div className="border border-[#E5E7EB] bg-white p-6 lg:col-span-4">
           <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#0F4C45]">
             <Clock className="h-4 w-4" />
             Time-Zone &amp; Delivery
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-[#111214]">{market.timezoneOverlap}</p>
-          <p className="mt-4 border-t border-[#E5E3DC] pt-4 text-xs leading-relaxed text-[#52565E]">
+          <p className="mt-3 text-sm leading-relaxed text-[#090B0E]">{market.timezoneOverlap}</p>
+          <p className="mt-4 border-t border-[#E5E7EB] pt-4 text-xs leading-relaxed text-[#3D4C5E]">
             {market.deliveryModel}
           </p>
         </div>
       </div>
 
-      <div className="grid gap-10 border-b border-[#E5E3DC] py-14 lg:grid-cols-2">
+      <div className="grid gap-10 border-b border-[#E5E7EB] py-14 lg:grid-cols-2">
         <div>
-          <h2 className="text-2xl font-semibold text-[#111214]">
+          <h2 className="text-2xl font-semibold text-[#090B0E]">
             Why {market.country} teams partner with ConnectKar
           </h2>
           <ul className="mt-5 space-y-3.5">
             {valueProps.map((v, idx) => (
-              <li key={idx} className="flex items-start gap-3 border border-[#E5E3DC] bg-white p-4 text-sm text-[#111214]">
+              <li key={idx} className="flex items-start gap-3 border border-[#E5E7EB] bg-white p-4 text-sm text-[#090B0E]">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0F4C45]" />
                 <span>{v}</span>
               </li>
@@ -96,13 +96,13 @@ export default async function InternationalCountryPage({
           </ul>
         </div>
         <div>
-          <h2 className="text-2xl font-semibold text-[#111214]">
+          <h2 className="text-2xl font-semibold text-[#090B0E]">
             Communication &amp; project workflow
           </h2>
           <ol className="mt-5 space-y-3">
             {workflow.map((w, idx) => (
-              <li key={idx} className="flex items-center gap-4 border border-[#E5E3DC] bg-white px-5 py-4 text-sm text-[#111214]">
-                <span className="font-mono text-xs text-[#D94326]">
+              <li key={idx} className="flex items-center gap-4 border border-[#E5E7EB] bg-white px-5 py-4 text-sm text-[#090B0E]">
+                <span className="font-mono text-xs text-[#BD3F3D]">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
                 <span>{w}</span>
@@ -113,8 +113,8 @@ export default async function InternationalCountryPage({
       </div>
 
       {services.length > 0 && (
-        <div className="border-b border-[#E5E3DC] py-14">
-          <h2 className="text-2xl font-semibold text-[#111214]">
+        <div className="border-b border-[#E5E7EB] py-14">
+          <h2 className="text-2xl font-semibold text-[#090B0E]">
             Popular capabilities for {market.country} clients
           </h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -122,15 +122,15 @@ export default async function InternationalCountryPage({
               <Link
                 key={svc.id}
                 href={`/services/${svc.slug}`}
-                className="group border border-[#E5E3DC] bg-white p-6 hover:border-[#111214]"
+                className="group border border-[#E5E7EB] bg-white p-6 hover:border-[#090B0E]"
               >
                 <div className="flex items-center justify-between">
-                  <h3 className="font-semibold text-[#111214] group-hover:text-[#D94326]">
+                  <h3 className="font-semibold text-[#090B0E] group-hover:text-[#BD3F3D]">
                     {svc.shortTitle}
                   </h3>
                   <ArrowUpRight className="h-4 w-4 text-[#9CA0A8]" />
                 </div>
-                <p className="mt-2 text-xs text-[#52565E]">{svc.summary}</p>
+                <p className="mt-2 text-xs text-[#3D4C5E]">{svc.summary}</p>
               </Link>
             ))}
           </div>
@@ -139,10 +139,10 @@ export default async function InternationalCountryPage({
 
       <div className="grid gap-10 pt-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
             {market.country} Consultation
           </p>
-          <h2 className="mt-3 text-3xl font-semibold text-[#111214]">
+          <h2 className="mt-3 text-3xl font-semibold text-[#090B0E]">
             Discuss your {market.country} or India growth plan.
           </h2>
         </div>

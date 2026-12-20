@@ -137,20 +137,20 @@ export function AiConsultantWidget() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open ConnectKar AI Marketing Assistant"
-          className="inline-flex items-center gap-2.5 border border-[#111214] bg-[#111214] px-4 py-3 text-sm font-medium text-[#FAF9F6] shadow-xl transition-colors hover:border-[#D94326] hover:bg-[#D94326]"
+          className="inline-flex items-center gap-2.5 rounded-full border border-[#ADFF1C]/40 bg-[#090B0E] px-5 py-3 text-sm font-semibold text-white shadow-xl transition-all hover:-translate-y-0.5 hover:bg-[#ADFF1C] hover:text-[#090B0E]"
         >
-          <Sparkles className="h-4 w-4" />
+          <Sparkles className="h-4 w-4 text-[#ADFF1C] group-hover:text-[#090B0E]" />
           <span>AI Marketing Consultant</span>
         </button>
       ) : (
-        <div className="flex h-[520px] w-[360px] max-w-[calc(100vw-2rem)] flex-col border border-[#111214] bg-[#FFFFFF] shadow-2xl">
-          <div className="flex items-center justify-between border-b border-[#26282E] bg-[#111214] px-4 py-3 text-[#FAF9F6]">
+        <div className="flex h-[520px] w-[360px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[12px] border border-[#090B0E] bg-[#FFFFFF] shadow-2xl">
+          <div className="flex items-center justify-between border-b border-white/10 bg-[#090B0E] px-4 py-3.5 text-white">
             <div>
               <div className="flex items-center gap-2 text-sm font-semibold">
-                <MessageSquare className="h-4 w-4 text-[#D94326]" />
+                <MessageSquare className="h-4 w-4 text-[#ADFF1C]" />
                 ConnectKar AI Assistant
               </div>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-[#A1A6B0]">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-white/60">
                 AI-Powered • Grounded in Approved Services
               </p>
             </div>
@@ -158,13 +158,13 @@ export function AiConsultantWidget() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close AI Assistant"
-              className="p-1 text-[#A1A6B0] hover:text-white"
+              className="rounded-full p-1 text-white/70 hover:bg-white/10 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto bg-[#FAF9F6] p-4">
+          <div className="flex-1 space-y-3 overflow-y-auto bg-[#F4F4F4] p-4">
             {messages.map((m, idx) => (
               <div
                 key={idx}
@@ -173,8 +173,8 @@ export function AiConsultantWidget() {
                 <div
                   className={`max-w-[90%] whitespace-pre-line px-3.5 py-2.5 text-[0.84rem] leading-relaxed ${
                     m.role === "user"
-                      ? "bg-[#111214] text-[#FAF9F6]"
-                      : "border border-[#E5E3DC] bg-white text-[#111214]"
+                      ? "bg-[#090B0E] text-[#F4F4F4]"
+                      : "border border-[#E5E7EB] bg-white text-[#090B0E]"
                   }`}
                 >
                   {m.text}
@@ -186,7 +186,7 @@ export function AiConsultantWidget() {
                         key={l.href}
                         href={l.href}
                         onClick={() => setOpen(false)}
-                        className="inline-flex items-center gap-1 border border-[#E5E3DC] bg-white px-2.5 py-1 text-xs font-medium text-[#111214] hover:border-[#D94326] hover:text-[#D94326]"
+                        className="inline-flex items-center gap-1 border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-medium text-[#090B0E] hover:border-[#090B0E] hover:text-[#BD3F3D]"
                       >
                         {l.label}
                         <ArrowUpRight className="h-3 w-3" />
@@ -199,7 +199,7 @@ export function AiConsultantWidget() {
 
             {messages.length === 1 && (
               <div className="pt-2">
-                <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-[#767B84]">
+                <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-[#64748B]">
                   Suggested Questions
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -208,7 +208,7 @@ export function AiConsultantWidget() {
                       key={p}
                       type="button"
                       onClick={() => sendQuery(p)}
-                      className="border border-[#E5E3DC] bg-white px-2.5 py-1.5 text-left text-xs text-[#52565E] hover:border-[#111214] hover:text-[#111214]"
+                      className="border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-left text-xs text-[#3D4C5E] hover:border-[#090B0E] hover:text-[#090B0E]"
                     >
                       {p}
                     </button>
@@ -223,20 +223,20 @@ export function AiConsultantWidget() {
               e.preventDefault();
               sendQuery(input);
             }}
-            className="flex items-center gap-2 border-t border-[#E5E3DC] bg-white p-3"
+            className="flex items-center gap-2 border-t border-[#E5E7EB] bg-white p-3"
           >
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about services, markets, or scope..."
-              className="flex-1 border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2 text-xs text-[#111214] focus:border-[#111214] focus:bg-white focus:outline-none"
+              className="flex-1 border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2 text-xs text-[#090B0E] focus:border-[#090B0E] focus:bg-white focus:outline-none"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
               aria-label="Send message"
-              className="inline-flex h-9 w-9 items-center justify-center bg-[#111214] text-white hover:bg-[#D94326] disabled:opacity-50"
+              className="inline-flex h-9 w-9 items-center justify-center bg-[#090B0E] text-white hover:bg-[#ADFF1C] hover:text-[#090B0E] disabled:opacity-50"
             >
               <Send className="h-3.5 w-3.5" />
             </button>

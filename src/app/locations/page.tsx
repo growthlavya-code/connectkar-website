@@ -33,13 +33,13 @@ export default async function LocationsPage() {
       <Breadcrumbs items={crumbs} />
 
       <div className="max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
           India Metro &amp; Regional Reach
         </p>
-        <h1 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-[#111214] sm:text-6xl">
+        <h1 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-[#090B0E] sm:text-6xl">
           Serving priority Indian growth markets with transparent remote &amp; hybrid delivery.
         </h1>
-        <p className="mt-5 text-base leading-relaxed text-[#52565E]">
+        <p className="mt-5 text-base leading-relaxed text-[#3D4C5E]">
           We publish dedicated city pages only for markets where we genuinely support businesses
           with original local insight—never fictional branch addresses or duplicate doorway pages.
         </p>
@@ -50,26 +50,26 @@ export default async function LocationsPage() {
           <Link
             key={loc.id}
             href={`/locations/${loc.slug}`}
-            className="group flex flex-col justify-between border border-[#E5E3DC] bg-white p-7 transition-colors hover:border-[#111214]"
+            className="group flex flex-col justify-between border border-[#E5E7EB] bg-white p-7 transition-colors hover:border-[#090B0E]"
           >
             <div>
-              <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[#767B84]">
+              <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-[#D94326]" />
+                  <MapPin className="h-3.5 w-3.5 text-[#BD3F3D]" />
                   {loc.state}
                 </span>
-                <span className="border border-[#E5E3DC] bg-[#FAF9F6] px-2 py-0.5 text-[#111214]">
+                <span className="border border-[#E5E7EB] bg-[#F4F4F4] px-2 py-0.5 text-[#090B0E]">
                   {loc.serviceModel}
                 </span>
               </div>
-              <h2 className="mt-4 text-2xl font-semibold tracking-[-0.025em] text-[#111214] group-hover:text-[#D94326]">
+              <h2 className="mt-4 text-2xl font-semibold tracking-[-0.025em] text-[#090B0E] group-hover:text-[#BD3F3D]">
                 {loc.city}
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#52565E]">{loc.intro}</p>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#3D4C5E]">{loc.intro}</p>
             </div>
-            <div className="mt-6 flex items-center justify-between border-t border-[#F3F1EB] pt-4 text-xs font-semibold text-[#111214]">
+            <div className="mt-6 flex items-center justify-between border-t border-[#F4F4F4] pt-4 text-xs font-semibold text-[#090B0E]">
               <span>Explore {loc.city} Services</span>
-              <ArrowUpRight className="h-4 w-4 text-[#9CA0A8] group-hover:text-[#D94326]" />
+              <ArrowUpRight className="h-4 w-4 text-[#9CA0A8] group-hover:text-[#BD3F3D]" />
             </div>
           </Link>
         ))}

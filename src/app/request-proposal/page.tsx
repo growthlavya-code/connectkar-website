@@ -26,13 +26,13 @@ export default function RequestProposalPage() {
       <Breadcrumbs items={crumbs} />
 
       <div className="max-w-2xl">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
           Structured Proposal Request
         </p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-[-0.035em] text-[#111214] sm:text-5xl">
+        <h1 className="mt-3 text-4xl font-semibold tracking-[-0.035em] text-[#090B0E] sm:text-5xl">
           Request a tailored scope &amp; commercial roadmap.
         </h1>
-        <p className="mt-4 text-base text-[#52565E]">
+        <p className="mt-4 text-base text-[#3D4C5E]">
           Share your required services, markets, and goals. We respond with clear deliverables,
           timelines, and honest scope boundaries—never recycled boilerplate quotes.
         </p>

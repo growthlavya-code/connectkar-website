@@ -52,8 +52,8 @@ export default async function CaseStudyDetailPage({
       <Breadcrumbs items={crumbs} />
 
       <div className="max-w-4xl">
-        <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#767B84]">
-          <span className="text-[#D94326]">{cs.industry}</span>
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#64748B]">
+          <span className="text-[#BD3F3D]">{cs.industry}</span>
           <span>•</span>
           <span>{cs.market}</span>
           {cs.isSamplePlaceholder && (
@@ -62,13 +62,13 @@ export default async function CaseStudyDetailPage({
             </span>
           )}
         </div>
-        <h1 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-[#111214] sm:text-5xl">
+        <h1 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-[#090B0E] sm:text-5xl">
           {cs.title}
         </h1>
-        <p className="mt-4 font-mono text-xs text-[#52565E]">Client: {cs.clientName}</p>
+        <p className="mt-4 font-mono text-xs text-[#3D4C5E]">Client: {cs.clientName}</p>
       </div>
 
-      <div className="relative mt-10 aspect-[16/9] w-full overflow-hidden border border-[#E5E3DC]">
+      <div className="relative mt-10 aspect-[16/9] w-full overflow-hidden border border-[#E5E7EB]">
         <Image
           src={cs.coverImage}
           alt={cs.coverImageAlt}
@@ -81,22 +81,22 @@ export default async function CaseStudyDetailPage({
 
       <div className="mt-14 grid gap-10 lg:grid-cols-12">
         <div className="space-y-10 lg:col-span-8">
-          <section className="border-b border-[#E5E3DC] pb-8">
-            <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
+          <section className="border-b border-[#E5E7EB] pb-8">
+            <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
               01 / Project Challenge
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#24262B]">{cs.challenge}</p>
           </section>
 
-          <section className="border-b border-[#E5E3DC] pb-8">
-            <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
+          <section className="border-b border-[#E5E7EB] pb-8">
+            <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
               02 / Strategic Direction
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#24262B]">{cs.strategy}</p>
           </section>
 
           <section>
-            <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
+            <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
               03 / Creative &amp; Technical Execution
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#24262B]">{cs.execution}</p>
@@ -104,11 +104,11 @@ export default async function CaseStudyDetailPage({
         </div>
 
         <aside className="space-y-6 lg:col-span-4">
-          <div className="border border-[#E5E3DC] bg-white p-6">
-            <h2 className="font-mono text-xs uppercase tracking-wider text-[#767B84]">
+          <div className="border border-[#E5E7EB] bg-white p-6">
+            <h2 className="font-mono text-xs uppercase tracking-wider text-[#64748B]">
               Deliverables
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#111214]">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#090B0E]">
               {deliverables.map((d) => (
                 <li key={d} className="flex items-start gap-2.5">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0F4C45]" />
@@ -118,23 +118,23 @@ export default async function CaseStudyDetailPage({
             </ul>
           </div>
 
-          <div className="border border-[#E5E3DC] bg-white p-6">
-            <h2 className="font-mono text-xs uppercase tracking-wider text-[#767B84]">
+          <div className="border border-[#E5E7EB] bg-white p-6">
+            <h2 className="font-mono text-xs uppercase tracking-wider text-[#64748B]">
               Outcomes &amp; Verification
             </h2>
             <div className="mt-4 space-y-3">
               {metrics.map((m, idx) => (
-                <div key={idx} className="border-b border-[#F3F1EB] pb-2.5 last:border-0">
-                  <p className="font-mono text-[11px] uppercase text-[#767B84]">{m.label}</p>
-                  <p className="mt-1 text-sm font-semibold text-[#111214]">{m.value}</p>
+                <div key={idx} className="border-b border-[#F4F4F4] pb-2.5 last:border-0">
+                  <p className="font-mono text-[11px] uppercase text-[#64748B]">{m.label}</p>
+                  <p className="mt-1 text-sm font-semibold text-[#090B0E]">{m.value}</p>
                 </div>
               ))}
             </div>
           </div>
 
           {services.length > 0 && (
-            <div className="border border-[#E5E3DC] bg-white p-6">
-              <h2 className="font-mono text-xs uppercase tracking-wider text-[#767B84]">
+            <div className="border border-[#E5E7EB] bg-white p-6">
+              <h2 className="font-mono text-xs uppercase tracking-wider text-[#64748B]">
                 Related Capabilities
               </h2>
               <div className="mt-3 flex flex-col gap-2">
@@ -142,7 +142,7 @@ export default async function CaseStudyDetailPage({
                   <Link
                     key={s.id}
                     href={`/services/${s.slug}`}
-                    className="inline-flex items-center justify-between text-sm font-medium text-[#111214] hover:text-[#D94326]"
+                    className="inline-flex items-center justify-between text-sm font-medium text-[#090B0E] hover:text-[#BD3F3D]"
                   >
                     {s.shortTitle}
                     <ArrowUpRight className="h-4 w-4" />
@@ -154,7 +154,7 @@ export default async function CaseStudyDetailPage({
 
           <Link
             href="/request-proposal"
-            className="flex w-full items-center justify-center gap-2 bg-[#111214] px-5 py-3.5 text-sm font-medium text-white hover:bg-[#D94326]"
+            className="flex w-full items-center justify-center gap-2 bg-[#090B0E] px-5 py-3.5 text-sm font-medium text-white hover:bg-[#ADFF1C] hover:text-[#090B0E]"
           >
             Start a Similar Engagement
             <ArrowUpRight className="h-4 w-4" />

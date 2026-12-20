@@ -33,13 +33,13 @@ export default async function BudgetEstimatorPage() {
       <Breadcrumbs items={crumbs} />
 
       <div className="mb-10 max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
           Indicative Investment Planner
         </p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-[-0.035em] text-[#111214] sm:text-5xl">
+        <h1 className="mt-3 text-4xl font-semibold tracking-[-0.035em] text-[#090B0E] sm:text-5xl">
           Marketing Budget Estimator
         </h1>
-        <p className="mt-4 text-base text-[#52565E]">
+        <p className="mt-4 text-base text-[#3D4C5E]">
           Explore transparent indicative investment ranges managed from ConnectKar&apos;s approved
           pricing rules—for Indian growth companies and international partners.
         </p>

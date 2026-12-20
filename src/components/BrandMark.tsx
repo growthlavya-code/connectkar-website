@@ -21,10 +21,10 @@ export function BrandMark({ brandName = "ConnectKar", logoUrl, inverted = false 
   }
 
   return (
-    <span className="inline-flex items-center gap-3 select-none">
+    <span className="inline-flex items-center gap-2.5 select-none">
       <svg
-        width="30"
-        height="30"
+        width="32"
+        height="32"
         viewBox="0 0 32 32"
         fill="none"
         aria-hidden="true"
@@ -35,30 +35,38 @@ export function BrandMark({ brandName = "ConnectKar", logoUrl, inverted = false 
           y="1"
           width="30"
           height="30"
-          rx="4"
-          fill={inverted ? "#FAF9F6" : "#111214"}
+          rx="8"
+          fill={inverted ? "#ADFF1C" : "#090B0E"}
         />
         <path
           d="M17.5 8.5C12.8 8.5 9 11.9 9 16C9 20.1 12.8 23.5 17.5 23.5"
-          stroke={inverted ? "#111214" : "#FAF9F6"}
+          stroke={inverted ? "#090B0E" : "#FFFFFF"}
           strokeWidth="2.6"
-          strokeLinecap="square"
+          strokeLinecap="round"
         />
         <path
           d="M17.5 16L23.5 10M17.5 16L23.5 22"
-          stroke="#D94326"
+          stroke={inverted ? "#090B0E" : "#ADFF1C"}
           strokeWidth="2.6"
-          strokeLinecap="square"
+          strokeLinecap="round"
         />
-        <circle cx="17.5" cy="16" r="2.2" fill="#D94326" />
+        <circle cx="17.5" cy="16" r="2.2" fill={inverted ? "#090B0E" : "#ADFF1C"} />
       </svg>
       <span
-        className={`text-[1.125rem] font-semibold tracking-[-0.03em] ${
-          inverted ? "text-[#FAF9F6]" : "text-[#111214]"
+        className={`text-[1.25rem] font-bold tracking-[-0.03em] ${
+          inverted ? "text-white" : "text-[#090B0E]"
         }`}
       >
         {brandName}
       </span>
     </span>
+  );
+}
+
+export function SeoxSparkIcon({ className = "h-4 w-4 text-[#ADFF1C]" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" className={`shrink-0 ${className}`}>
+      <path d="M10 0L12.3 7.7L20 10L12.3 12.3L10 20L7.7 12.3L0 10L7.7 7.7L10 0Z" />
+    </svg>
   );
 }

@@ -19,11 +19,11 @@ export async function GET(req: Request) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#FAF9F6",
+          backgroundColor: "#090B0E",
           padding: "72px 80px",
-          color: "#111214",
+          color: "#FFFFFF",
           fontFamily: "sans-serif",
-          borderBottom: "12px solid #D94326",
+          borderBottom: "12px solid #ADFF1C",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -32,15 +32,15 @@ export async function GET(req: Request) {
               style={{
                 width: "36px",
                 height: "36px",
-                backgroundColor: "#D94326",
-                borderRadius: "4px",
+                backgroundColor: "#ADFF1C",
+                borderRadius: "8px",
               }}
             />
-            <span style={{ fontSize: "28px", fontWeight: 700, letterSpacing: "-0.02em" }}>
-              CONNECTKAR
+            <span style={{ fontSize: "30px", fontWeight: 700, letterSpacing: "-0.02em" }}>
+              ConnectKar
             </span>
           </div>
-          <span style={{ fontSize: "18px", color: "#52565E", letterSpacing: "0.08em" }}>
+          <span style={{ fontSize: "18px", color: "#ADFF1C", letterSpacing: "0.08em" }}>
             INDIA &amp; INTERNATIONAL
           </span>
         </div>
@@ -48,16 +48,18 @@ export async function GET(req: Request) {
         <div style={{ display: "flex", flexDirection: "column", gap: "24px", maxWidth: "960px" }}>
           <div
             style={{
-              fontSize: "56px",
+              fontSize: "54px",
               fontWeight: 700,
-              lineHeight: 1.1,
-              letterSpacing: "-0.03em",
-              color: "#111214",
+              lineHeight: 1.12,
+              letterSpacing: "-0.025em",
+              color: "#FFFFFF",
             }}
           >
             {title}
           </div>
-          <div style={{ fontSize: "26px", lineHeight: 1.4, color: "#52565E" }}>{subtitle}</div>
+          <div style={{ fontSize: "26px", lineHeight: 1.4, color: "rgba(255,255,255,0.75)" }}>
+            {subtitle}
+          </div>
         </div>
 
         <div
@@ -65,12 +67,12 @@ export async function GET(req: Request) {
             display: "flex",
             justifyContent: "space-between",
             fontSize: "18px",
-            color: "#52565E",
-            borderTop: "1px solid #E5E3DC",
+            color: "rgba(255,255,255,0.65)",
+            borderTop: "1px solid rgba(255,255,255,0.18)",
             paddingTop: "24px",
           }}
         >
-          <span>Marketing • Branding • Technical SEO • AI Search &amp; Automation</span>
+          <span>Marketing • Branding • Technical SEO • AEO &amp; GEO • AI Automation</span>
           <span>connectkar.com</span>
         </div>
       </div>

@@ -8,18 +8,18 @@ export function Breadcrumbs({
 }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
-      <ol className="flex flex-wrap items-center gap-1.5 font-mono text-xs text-[#767B84]">
+      <ol className="flex flex-wrap items-center gap-1.5 font-mono text-xs text-[#64748B]">
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
           return (
             <li key={item.path} className="inline-flex items-center gap-1.5">
               {idx > 0 && <ChevronRight className="h-3.5 w-3.5 text-[#B4B7BE]" />}
               {isLast ? (
-                <span aria-current="page" className="text-[#111214]">
+                <span aria-current="page" className="text-[#090B0E]">
                   {item.name}
                 </span>
               ) : (
-                <Link href={item.path} className="hover:text-[#D94326]">
+                <Link href={item.path} className="hover:text-[#BD3F3D]">
                   {item.name}
                 </Link>
               )}

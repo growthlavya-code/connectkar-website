@@ -31,31 +31,31 @@ export default async function ContactPage() {
 
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
             Contact ConnectKar
           </p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-[-0.035em] text-[#111214] sm:text-5xl">
+          <h1 className="mt-3 text-4xl font-semibold tracking-[-0.035em] text-[#090B0E] sm:text-5xl">
             Let&apos;s Talk About Your Next Move.
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-[#52565E]">
+          <p className="mt-4 text-base leading-relaxed text-[#3D4C5E]">
             Every enquiry goes directly into ConnectKar&apos;s CRM and is reviewed by a senior
             strategist within one business day.
           </p>
 
-          <div className="mt-8 space-y-5 border-t border-[#E5E3DC] pt-6 text-sm">
+          <div className="mt-8 space-y-5 border-t border-[#E5E7EB] pt-6 text-sm">
             <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-[#767B84]">Email</p>
-              <p className="mt-1 font-semibold text-[#111214]">{settings.contactEmail}</p>
+              <p className="font-mono text-xs uppercase tracking-wider text-[#64748B]">Email</p>
+              <p className="mt-1 font-semibold text-[#090B0E]">{settings.contactEmail}</p>
             </div>
             <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-[#767B84]">Phone</p>
-              <p className="mt-1 font-semibold text-[#111214]">{settings.contactPhone}</p>
+              <p className="font-mono text-xs uppercase tracking-wider text-[#64748B]">Phone</p>
+              <p className="mt-1 font-semibold text-[#090B0E]">{settings.contactPhone}</p>
             </div>
             <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-[#767B84]">
+              <p className="font-mono text-xs uppercase tracking-wider text-[#64748B]">
                 Delivery Footprint
               </p>
-              <p className="mt-1 text-[#52565E]">{settings.registeredCity}</p>
+              <p className="mt-1 text-[#3D4C5E]">{settings.registeredCity}</p>
             </div>
             <a
               href={waHref}

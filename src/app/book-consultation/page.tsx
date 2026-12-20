@@ -28,23 +28,23 @@ export default function BookConsultationPage() {
 
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
             Strategy Session
           </p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-[-0.035em] text-[#111214] sm:text-5xl">
+          <h1 className="mt-3 text-4xl font-semibold tracking-[-0.035em] text-[#090B0E] sm:text-5xl">
             Book a 30-minute Strategy Call.
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-[#52565E]">
+          <p className="mt-4 text-base leading-relaxed text-[#3D4C5E]">
             A focused working conversation with a senior strategist covering your current growth
             bottlenecks, target markets, and priority levers.
           </p>
 
-          <div className="mt-8 space-y-4 border border-[#E5E3DC] bg-white p-6">
+          <div className="mt-8 space-y-4 border border-[#E5E7EB] bg-white p-6">
             <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#0F4C45]">
               <Clock className="h-4 w-4" />
               What We Cover
             </p>
-            <ul className="space-y-2.5 text-sm text-[#52565E]">
+            <ul className="space-y-2.5 text-sm text-[#3D4C5E]">
               {[
                 "Diagnostic review of your website, search visibility, and current funnel",
                 "Clear recommendation on highest-ROI next 90 days",

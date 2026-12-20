@@ -1,11 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, ArrowRight, Globe2, MapPin, ShieldCheck, Wrench } from "lucide-react";
+import { ArrowUpRight, Globe2, MapPin, ShieldCheck, Wrench, Check } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { buildMetadata, getSiteSettings } from "@/lib/seo";
 import { safeJsonParse } from "@/lib/utils";
-import { EditorialReveal, GsapStaggerGrid } from "@/components/MotionPrimitives";
+import { EditorialReveal } from "@/components/MotionPrimitives";
+import { SeoxSparkIcon } from "@/components/BrandMark";
+import { HeroAuditBar } from "@/components/HeroAuditBar";
 import { HomeServicesInteractive } from "@/components/HomeServicesInteractive";
+import { ProcessCarousel } from "@/components/ProcessCarousel";
 import { LeadCaptureForm } from "@/components/LeadCaptureForm";
 
 export const revalidate = 300;
@@ -13,45 +16,12 @@ export const revalidate = 300;
 export async function generateMetadata() {
   const settings = await getSiteSettings();
   return buildMetadata({
-    title: `${settings.brandName} | Marketing, Branding, SEO & AI Growth Agency in India`,
+    title: `${settings.brandName} | Marketing, Branding, SEO & AI Growth Agency`,
     description:
       "ConnectKar is an India-based marketing, advertising, branding, technical SEO, and AI growth agency serving Mumbai, Bengaluru, Chennai, and international markets.",
     path: "/",
   });
 }
-
-const PROCESS_STEPS = [
-  {
-    num: "01",
-    title: "Business Understanding",
-    detail: "Commercial economics, sales cycle diagnostics, unit targets, and internal constraints before proposing channels.",
-  },
-  {
-    num: "02",
-    title: "Research & Strategy",
-    detail: "Category positioning, buyer search intent, competitor white-space, and capital-efficient channel architecture.",
-  },
-  {
-    num: "03",
-    title: "Creative Direction",
-    detail: "Original brand systems, editorial copywriting, conversion landing pages, and studio-grade campaign assets.",
-  },
-  {
-    num: "04",
-    title: "Campaign Execution",
-    detail: "Disciplined rollout across technical SEO, AI search optimization, paid media, social ecosystems, and CRM flows.",
-  },
-  {
-    num: "05",
-    title: "Measurement",
-    detail: "First-party analytics, server-side conversion tracking, and CRM pipeline attribution separating fact from estimate.",
-  },
-  {
-    num: "06",
-    title: "Continuous Improvement",
-    detail: "Structured creative testing, technical refinements, and quarterly strategy calibration tied to commercial pipeline.",
-  },
-];
 
 export default async function HomePage() {
   const [settings, categories, caseStudies, industries, locations, intlMarkets, testimonials, posts] =
@@ -92,7 +62,7 @@ export default async function HomePage() {
         where: { status: "PUBLISHED" },
         include: { author: true },
         orderBy: { publishedAt: "desc" },
-        take: 3,
+        take: 4,
       }),
     ]);
 
@@ -100,150 +70,202 @@ export default async function HomePage() {
     "Hello ConnectKar, I would like to discuss a marketing or growth engagement."
   )}`;
 
+  const totalCapabilities = categories.reduce((acc, c) => acc + c.services.length, 0);
+
   return (
-    <div className="bg-[#FAF9F6]">
-      {/* SECTION 1: HERO */}
-      <section className="border-b border-[#E5E3DC] pb-16 pt-12 sm:pt-20 lg:pb-24 lg:pt-24">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#767B84]">
-                ConnectKar — India &amp; International Growth Agency
-              </p>
-              <h1 className="mt-5 text-[2.75rem] font-semibold leading-[1.03] tracking-[-0.04em] text-[#111214] sm:text-[4.25rem] lg:text-[5.25rem]">
+    <div className="bg-[#FFFFFF]">
+      {/* SECTION 1: SEOX DARK TEXTURED HERO WITH INLINE WEBSITE AUDIT */}
+      <section className="seox-dark-canvas relative overflow-hidden pb-20 pt-14 text-white lg:min-h-[820px] lg:pb-24 lg:pt-20">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            {/* Hero Left Column */}
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2.5 text-sm font-medium uppercase tracking-[0.08em] text-[#ADFF1C] sm:text-base">
+                <SeoxSparkIcon className="h-4 w-4 text-[#ADFF1C]" />
+                <span>Marketing • SEO • AEO • GEO • AI Growth Agency</span>
+              </div>
+
+              <h1 className="mt-5 text-[2.65rem] font-semibold leading-[1.12] tracking-[-0.025em] text-white sm:text-[3.5rem] lg:text-[4rem] lg:leading-[1.14]">
                 {settings.heroHeadline}
               </h1>
-            </div>
-            <div className="lg:col-span-4 lg:pb-2">
-              <p className="text-[1.0625rem] leading-[1.65] text-[#52565E]">
+
+              <p className="mt-5 max-w-xl text-lg font-medium leading-relaxed text-white/80">
                 {settings.heroSubheadline}
               </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Link
-                  href="/book-consultation"
-                  className="inline-flex items-center gap-2 bg-[#111214] px-6 py-3.5 text-sm font-medium text-[#FAF9F6] transition-colors hover:bg-[#D94326]"
-                >
+
+              {/* Iconic SEOX Hero Website Audit Bar wired directly to /tools/website-audit */}
+              <HeroAuditBar />
+
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                <Link href="/book-consultation" className="seox-btn-lime px-7 py-3.5 text-sm">
                   {settings.heroPrimaryCta}
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/work"
-                  className="inline-flex items-center gap-2 border border-[#111214] bg-transparent px-6 py-3.5 text-sm font-medium text-[#111214] transition-colors hover:bg-[#111214] hover:text-[#FAF9F6]"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white transition-all hover:border-[#ADFF1C] hover:text-[#ADFF1C]"
                 >
                   {settings.heroSecondaryCta}
                 </Link>
               </div>
-            </div>
-          </div>
 
-          {/* Full-width art-directed hero photograph */}
-          <div className="mt-12 lg:mt-16">
-            <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#E5E3DC] bg-[#EAE7DF]">
-              <Image
-                src="/images/hero-studio.jpg"
-                alt="Sunlit ConnectKar strategy and creative direction studio table with editorial layout proofs and brand color swatches"
-                fill
-                priority
-                sizes="(max-width: 1360px) 100vw, 1360px"
-                className="object-cover"
-              />
-            </div>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E3DC] pb-4 font-mono text-xs text-[#767B84]">
-              <span>POSITIONING: {settings.positioning.toUpperCase()}</span>
-              <span>MARKETS: MUMBAI • BENGALURU • CHENNAI • GLOBAL REMOTE</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: ABOUT CONNECTKAR */}
-      <section className="border-b border-[#E5E3DC] py-20 lg:py-28">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
-                01 / About ConnectKar
-              </p>
-              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-[#111214] sm:text-4xl">
-                Built as a business acquisition partner, not a passive portfolio studio.
-              </h2>
-            </div>
-            <div className="lg:col-span-7 lg:col-start-6">
-              <EditorialReveal>
-                <p className="font-serif text-3xl leading-[1.28] text-[#111214] sm:text-[2.35rem]">
-                  &ldquo;{settings.positioning}&rdquo;
-                </p>
-                <p className="mt-6 text-base leading-[1.75] text-[#52565E]">
-                  Too many businesses split brand thinking, technical SEO, paid acquisition, web
-                  engineering, and AI automation across disconnected vendors. ConnectKar unifies
-                  commercial strategy, original art direction, search engineering, and governed AI
-                  workflows into one accountable growth system—serving ambitious companies across
-                  India and overseas.
-                </p>
-                <div className="mt-8 grid gap-6 border-t border-[#E5E3DC] pt-8 sm:grid-cols-3">
-                  <div>
-                    <p className="font-mono text-xs uppercase tracking-wider text-[#767B84]">
-                      Principle 01
-                    </p>
-                    <p className="mt-2 text-sm font-semibold text-[#111214]">
-                      Strategy Before Spend
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#52565E]">
-                      Clear ICP positioning and funnel diagnostics before scaling channel budgets.
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-mono text-xs uppercase tracking-wider text-[#767B84]">
-                      Principle 02
-                    </p>
-                    <p className="mt-2 text-sm font-semibold text-[#111214]">
-                      Engineering-Grade Search
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#52565E]">
-                      Server-rendered Next.js, Entity SEO, AEO, and GEO built into the foundation.
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-mono text-xs uppercase tracking-wider text-[#767B84]">
-                      Principle 03
-                    </p>
-                    <p className="mt-2 text-sm font-semibold text-[#111214]">
-                      Radical Commercial Honesty
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#52565E]">
-                      No artificial ranking guarantees, no fake metrics, and 100% client asset ownership.
-                    </p>
-                  </div>
+              {/* Factual Architectural Counters (Real DB Counts — Zero Fabricated Metrics) */}
+              <div className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-white/10 pt-8">
+                <div>
+                  <p className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+                    {locations.length}+
+                  </p>
+                  <p className="mt-1.5 text-xs text-white/70 sm:text-sm">India Priority Metros</p>
                 </div>
-                <Link
-                  href="/about"
-                  className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#111214] underline underline-offset-4 hover:text-[#D94326]"
-                >
-                  Read our agency philosophy
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </EditorialReveal>
+                <div>
+                  <p className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+                    {intlMarkets.length}
+                  </p>
+                  <p className="mt-1.5 text-xs text-white/70 sm:text-sm">Global Client Markets</p>
+                </div>
+                <div>
+                  <p className="text-3xl font-semibold tracking-tight text-[#ADFF1C] sm:text-5xl">
+                    {totalCapabilities}
+                  </p>
+                  <p className="mt-1.5 text-xs text-white/70 sm:text-sm">Core &amp; AI Capabilities</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Hero Right Visual Frame (SEOX Circular Backdrop + Editorial Studio Photo) */}
+            <div className="relative flex justify-center lg:col-span-5">
+              <div className="relative w-full max-w-[460px]">
+                <div className="relative aspect-square w-full overflow-hidden rounded-full border-[10px] border-white/10 bg-[#151820] shadow-2xl">
+                  <Image
+                    src="/images/hero-studio.jpg"
+                    alt="Sunlit ConnectKar strategy and creative direction studio table with editorial layout proofs"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 90vw, 460px"
+                    className="object-cover"
+                  />
+                </div>
+
+                {/* Floating SEOX-style Accent Capability Badges */}
+                <div className="absolute -right-2 top-8 rounded-full border border-white/15 bg-[#090B0E]/90 px-4 py-2.5 text-xs font-semibold text-white shadow-xl backdrop-blur-md">
+                  <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-[#ADFF1C]" />
+                  GEO &amp; AEO Native
+                </div>
+                <div className="absolute -left-2 bottom-10 rounded-full border border-white/15 bg-white px-4 py-2.5 text-xs font-semibold text-[#090B0E] shadow-xl">
+                  Mumbai • Bengaluru • Chennai • Global
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 3: INTERACTIVE SERVICES */}
-      <section className="border-b border-[#E5E3DC] bg-[#F3F1EB]/60 py-20 lg:py-28">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
-          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
-                02 / Capabilities &amp; AI Marketing
-              </p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[#111214] sm:text-5xl">
-                Human strategy paired with modern AI &amp; search engineering.
+      {/* SECTION 2: ABOUT CONNECTKAR (#FFFFFF + 3 STAGGERED DARK GRADIENT CARDS) */}
+      <section className="bg-[#FFFFFF] py-20 lg:py-24">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <div className="grid items-end gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 text-base font-medium text-[#090B0E]">
+                <SeoxSparkIcon className="h-4 w-4 text-[#090B0E]" />
+                <span>About {settings.brandName}</span>
+              </div>
+              <h2 className="mt-3 text-3xl font-semibold leading-[1.16] tracking-[-0.02em] text-[#090B0E] sm:text-[2.75rem]">
+                {settings.positioning}
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#52565E]">
-              Every capability is grouped around the business outcome it solves, with clear
-              transparency between confirmed core offerings and managed pilot services.
-            </p>
+            <div className="lg:col-span-5">
+              <p className="text-base leading-relaxed text-[#3D4C5E]">
+                ConnectKar unifies commercial strategy, art-directed branding, technical SEO,
+                AI search optimization, paid acquisition, and governed automation into one
+                accountable growth platform.
+              </p>
+              <Link href="/about" className="seox-btn-lime mt-6 px-7 py-3.5 text-sm">
+                Work With Us
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+
+          {/* 3 Staggered Ascending-Height SEOX Dark Gradient Cards */}
+          <EditorialReveal className="mt-14 grid items-end gap-6 md:grid-cols-3">
+            <div className="seox-dark-card-blue seox-card-hover flex min-h-[260px] flex-col justify-between rounded-[9px] p-8 text-white">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-wider text-[#ADFF1C]">
+                  Pillar 01
+                </p>
+                <h3 className="mt-3 text-2xl font-semibold">Strategy Before Spend</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-white/75">
+                  Commercial diagnostics, ICP clarity, and funnel audits before scaling paid media
+                  or content investment.
+                </p>
+              </div>
+              <p className="mt-8 text-right text-3xl font-semibold text-white/90">01 / GTM</p>
+            </div>
+
+            <div className="seox-dark-card-crimson seox-card-hover flex min-h-[300px] flex-col justify-between rounded-[9px] p-8 text-white">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-wider text-[#ADFF1C]">
+                  Pillar 02
+                </p>
+                <h3 className="mt-3 text-2xl font-semibold">Engineering-Grade Search &amp; AI</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-white/75">
+                  Server-rendered Next.js, JSON-LD entity graphs, AEO answer hubs, GEO crawler
+                  governance, and Core Web Vitals speed.
+                </p>
+              </div>
+              <p className="mt-8 text-right text-3xl font-semibold text-white/90">SEO + GEO</p>
+            </div>
+
+            <div className="seox-dark-card-dual seox-card-hover flex min-h-[340px] flex-col justify-between rounded-[9px] p-8 text-white">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-wider text-[#ADFF1C]">
+                  Pillar 03
+                </p>
+                <h3 className="mt-3 text-2xl font-semibold">Radical Commercial Honesty</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-white/75">
+                  No artificial ranking guarantees, zero fabricated metrics or fake offices, and
+                  100% client ownership of all ad accounts, analytics, and code.
+                </p>
+              </div>
+              <p className="mt-8 text-right text-3xl font-semibold text-[#ADFF1C]">100% Owned</p>
+            </div>
+          </EditorialReveal>
+        </div>
+      </section>
+
+      {/* SECTION 3: OUR SERVICES (#F4F4F4 — ASYMMETRIC SPLIT HEADER + 3x2 LIME-HOVER CARDS) */}
+      <section className="bg-[#F4F4F4] py-20 lg:py-24">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <div className="mb-14 grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <div className="inline-flex items-center gap-2 text-base font-medium text-[#090B0E]">
+                <SeoxSparkIcon className="h-4 w-4 text-[#090B0E]" />
+                <span>Our Services</span>
+              </div>
+              <h2 className="mt-3 text-3xl font-semibold leading-[1.16] tracking-[-0.02em] text-[#090B0E] sm:text-[2.75rem]">
+                Human Strategy Paired With Modern AI &amp; Search Engineering
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-[#3D4C5E]">
+                Every service is grouped around measurable acquisition outcomes, clearly labeled by
+                delivery readiness (Confirmed vs. Pilot) and managed live from our CMS.
+              </p>
+              <Link href="/services" className="seox-btn-lime mt-7 px-7 py-3.5 text-sm">
+                Explore All Services
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[9px] shadow-md">
+                <Image
+                  src="/images/ai-studio.jpg"
+                  alt="ConnectKar creative production and digital strategy studio"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
           </div>
 
           <HomeServicesInteractive
@@ -266,77 +288,146 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 4: FEATURED WORK */}
-      <section className="border-b border-[#E5E3DC] py-20 lg:py-28">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
-          <div className="mb-14 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+      {/* SECTION 4: INDUSTRIES WE SERVE (#FFFFFF — SEOX WHY CHOOSE US SPLIT + 2x3 LIFT CARDS) */}
+      <section className="bg-[#FFFFFF] py-20 lg:py-24">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
-                03 / Featured Work
-              </p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[#111214] sm:text-5xl">
-                Editorial case studies built around real business challenges.
+              <div className="inline-flex items-center gap-2 text-base font-medium text-[#090B0E]">
+                <SeoxSparkIcon className="h-4 w-4 text-[#090B0E]" />
+                <span>Industries We Serve</span>
+              </div>
+              <h2 className="mt-3 text-3xl font-semibold leading-[1.16] tracking-[-0.02em] text-[#090B0E] sm:text-[2.75rem]">
+                Sector Fluency Across B2B, Consumer &amp; Enterprise Markets
               </h2>
             </div>
-            <Link
-              href="/case-studies"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111214] underline underline-offset-4 hover:text-[#D94326]"
-            >
+            <Link href="/industries" className="seox-btn-lime shrink-0 px-7 py-3.5 text-sm">
+              All Industries
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-12 grid items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[9px]">
+                <Image
+                  src="/images/brand-identity.jpg"
+                  alt="Tactile brand identity and commercial strategy system"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+                <div className="absolute bottom-5 left-5 right-5 rounded-[9px] bg-[#090B0E]/90 p-5 text-white backdrop-blur-md">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#ADFF1C]">
+                    Tailored Acquisition Economics
+                  </p>
+                  <p className="mt-1.5 text-sm text-white/85">
+                    Channel mix, compliance guardrails, and editorial tone calibrated to each
+                    vertical&apos;s real buyer journey.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+              {industries.slice(0, 6).map((ind, idx) => (
+                <Link
+                  key={ind.id}
+                  href={`/industries/${ind.slug}`}
+                  className="seox-card-hover group rounded-[9px] bg-[#F4F4F4] p-6 hover:bg-white"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-sm font-bold text-[#090B0E] transition-colors group-hover:bg-[#ADFF1C]">
+                      {idx + 1}
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-[#64748B] group-hover:text-[#BD3F3D]" />
+                  </div>
+                  <h3 className="mt-4 text-lg font-semibold text-[#090B0E] group-hover:text-[#BD3F3D]">
+                    {ind.name}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#3D4C5E]">{ind.intro}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 5: OUR WORK PROCESS (#F4F4F4 — SEOX SIGNATURE CAROUSEL) */}
+      <section className="bg-[#F4F4F4] py-20 lg:py-24">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <div className="inline-flex items-center gap-2 text-base font-medium text-[#090B0E]">
+              <SeoxSparkIcon className="h-4 w-4 text-[#090B0E]" />
+              <span>Our Work Process</span>
+            </div>
+            <h2 className="mt-3 text-3xl font-semibold leading-[1.16] tracking-[-0.02em] text-[#090B0E] sm:text-[2.75rem]">
+              Simple, Transparent &amp; Built Around Real Pipeline
+            </h2>
+          </div>
+
+          <ProcessCarousel />
+        </div>
+      </section>
+
+      {/* SECTION 6: FEATURED WORK / CASE STUDIES (#FFFFFF) */}
+      <section className="bg-[#FFFFFF] py-20 lg:py-24">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div>
+              <div className="inline-flex items-center gap-2 text-base font-medium text-[#090B0E]">
+                <SeoxSparkIcon className="h-4 w-4 text-[#090B0E]" />
+                <span>Featured Work &amp; Case Studies</span>
+              </div>
+              <h2 className="mt-3 text-3xl font-semibold leading-[1.16] tracking-[-0.02em] text-[#090B0E] sm:text-[2.75rem]">
+                Structured Around Challenge, Strategy &amp; Deliverables
+              </h2>
+            </div>
+            <Link href="/case-studies" className="seox-btn-lime shrink-0 px-7 py-3.5 text-sm">
               View All Case Studies
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="space-y-12">
-            {caseStudies.map((cs, idx) => {
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {caseStudies.map((cs) => {
               const deliverables = safeJsonParse<string[]>(cs.deliverablesJson, []);
               return (
                 <article
                   key={cs.id}
-                  className="grid gap-8 border border-[#E5E3DC] bg-[#FFFFFF] p-6 sm:p-8 lg:grid-cols-12 lg:items-center"
+                  className="seox-card-hover group flex flex-col overflow-hidden rounded-[9px] bg-[#F4F4F4] hover:bg-white"
                 >
-                  <div className={`lg:col-span-6 ${idx % 2 === 1 ? "lg:order-2" : ""}`}>
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EAE7DF]">
-                      <Image
-                        src={cs.coverImage}
-                        alt={cs.coverImageAlt}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                        className="object-cover transition-transform duration-700 hover:scale-[1.03]"
-                      />
-                    </div>
+                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                    <Image
+                      src={cs.coverImage}
+                      alt={cs.coverImageAlt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
                   </div>
-                  <div className={`lg:col-span-6 ${idx % 2 === 1 ? "lg:order-1" : ""}`}>
-                    <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#767B84]">
+                  <div className="flex flex-1 flex-col p-6">
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase text-[#3D4C5E]">
                       <span>{cs.industry}</span>
                       <span>•</span>
                       <span>{cs.market}</span>
-                      {cs.isSamplePlaceholder && (
-                        <span className="border border-amber-300 bg-amber-50 px-2 py-0.5 text-amber-900">
-                          Editorial Template — Pending Client Approval
-                        </span>
-                      )}
                     </div>
-                    <h3 className="mt-3 text-2xl font-semibold leading-snug tracking-[-0.025em] text-[#111214] sm:text-3xl">
-                      <Link href={`/case-studies/${cs.slug}`} className="hover:text-[#D94326]">
-                        {cs.title}
-                      </Link>
+                    {cs.isSamplePlaceholder && (
+                      <span className="mt-2 inline-block w-fit rounded-full bg-amber-100 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-amber-900">
+                        Editorial Template — Pending Client Approval
+                      </span>
+                    )}
+                    <h3 className="mt-3 text-xl font-semibold leading-snug text-[#090B0E] group-hover:text-[#BD3F3D]">
+                      <Link href={`/case-studies/${cs.slug}`}>{cs.title}</Link>
                     </h3>
-                    <div className="mt-5 space-y-3 text-sm leading-relaxed text-[#52565E]">
-                      <p>
-                        <strong className="font-semibold text-[#111214]">Challenge:</strong>{" "}
-                        {cs.challenge}
-                      </p>
-                      <p>
-                        <strong className="font-semibold text-[#111214]">Strategy:</strong>{" "}
-                        {cs.strategy}
-                      </p>
-                    </div>
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {deliverables.map((d) => (
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-[#3D4C5E]">
+                      {cs.strategy}
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {deliverables.slice(0, 3).map((d) => (
                         <span
                           key={d}
-                          className="border border-[#E5E3DC] bg-[#FAF9F6] px-2.5 py-1 text-xs text-[#52565E]"
+                          className="rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-[#090B0E]"
                         >
                           {d}
                         </span>
@@ -344,9 +435,9 @@ export default async function HomePage() {
                     </div>
                     <Link
                       href={`/case-studies/${cs.slug}`}
-                      className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#111214] hover:text-[#D94326]"
+                      className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#090B0E] group-hover:text-[#BD3F3D]"
                     >
-                      Read Full Case Study
+                      Read Case Study
                       <ArrowUpRight className="h-4 w-4" />
                     </Link>
                   </div>
@@ -357,100 +448,34 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 5: OUR PROCESS */}
-      <section className="border-b border-[#26282E] bg-[#111214] py-20 text-[#FAF9F6] lg:py-28">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
-              04 / Our Process
-            </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
-              Six disciplined stages from diagnostic clarity to compounding growth.
-            </h2>
-          </div>
-
-          <GsapStaggerGrid className="mt-14 grid gap-px bg-[#26282E] sm:grid-cols-2 lg:grid-cols-3">
-            {PROCESS_STEPS.map((step) => (
-              <div
-                key={step.num}
-                data-gsap-item
-                className="bg-[#111214] p-7 sm:p-9"
-              >
-                <span className="font-mono text-xs text-[#D94326]">{step.num}</span>
-                <h3 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-[#FAF9F6]">
-                  {step.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#A7ACB5]">{step.detail}</p>
-              </div>
-            ))}
-          </GsapStaggerGrid>
-        </div>
-      </section>
-
-      {/* SECTION 6: INDUSTRIES */}
-      <section className="border-b border-[#E5E3DC] py-20 lg:py-28">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
-                05 / Industries
-              </p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[#111214] sm:text-4xl">
-                Sector fluency across B2B, consumer, and regulated markets.
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#52565E]">
-                Buyer psychology, compliance constraints, and acquisition economics differ sharply by
-                category. We adapt channel mix and editorial depth to each vertical.
-              </p>
-            </div>
-            <div className="divide-y divide-[#E5E3DC] border-t border-[#E5E3DC] lg:col-span-7 lg:col-start-6">
-              {industries.map((ind) => (
-                <Link
-                  key={ind.id}
-                  href={`/industries/${ind.slug}`}
-                  className="group flex items-center justify-between py-5 transition-colors"
-                >
-                  <div>
-                    <h3 className="text-lg font-semibold text-[#111214] group-hover:text-[#D94326]">
-                      {ind.name}
-                    </h3>
-                    <p className="mt-1 text-sm text-[#52565E]">{ind.intro}</p>
-                  </div>
-                  <ArrowUpRight className="ml-4 h-5 w-5 shrink-0 text-[#9CA0A8] group-hover:text-[#D94326]" />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 7: INDIA AND INTERNATIONAL REACH */}
-      <section className="border-b border-[#E5E3DC] bg-[#FFFFFF] py-20 lg:py-28">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+      {/* SECTION 7: INDIA & INTERNATIONAL REACH + INTERACTIVE AI TOOLS (#F4F4F4) */}
+      <section className="bg-[#F4F4F4] py-20 lg:py-24">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
-                06 / India &amp; International Reach
-              </p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[#111214] sm:text-5xl">
-                Built in India. Engineered for priority metros and global growth.
+              <div className="inline-flex items-center gap-2 text-base font-medium text-[#090B0E]">
+                <SeoxSparkIcon className="h-4 w-4 text-[#090B0E]" />
+                <span>India &amp; International Reach</span>
+              </div>
+              <h2 className="mt-3 text-3xl font-semibold leading-[1.16] tracking-[-0.02em] text-[#090B0E] sm:text-[2.75rem]">
+                Serving Priority Indian Metros &amp; Global Teams
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-[#52565E]">
+              <p className="mt-4 text-base leading-relaxed text-[#3D4C5E]">
                 {settings.serviceDeliverySummary}
               </p>
 
-              <div className="mt-8 grid gap-6 sm:grid-cols-2">
-                <div className="border border-[#E5E3DC] bg-[#FAF9F6] p-5">
-                  <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#111214]">
-                    <MapPin className="h-4 w-4 text-[#D94326]" />
-                    India Priority Markets
-                  </div>
-                  <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mt-7 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-[9px] bg-white p-5">
+                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#090B0E]">
+                    <MapPin className="h-4 w-4 text-[#BD3F3D]" />
+                    India Priority Cities
+                  </p>
+                  <div className="mt-3.5 flex flex-wrap gap-2">
                     {locations.map((loc) => (
                       <Link
                         key={loc.slug}
                         href={`/locations/${loc.slug}`}
-                        className="border border-[#E5E3DC] bg-white px-3 py-1 text-xs font-medium text-[#111214] hover:border-[#D94326] hover:text-[#D94326]"
+                        className="rounded-full bg-[#F4F4F4] px-3 py-1.5 text-xs font-medium text-[#090B0E] transition-colors hover:bg-[#ADFF1C]"
                       >
                         {loc.city}
                       </Link>
@@ -458,17 +483,17 @@ export default async function HomePage() {
                   </div>
                 </div>
 
-                <div className="border border-[#E5E3DC] bg-[#FAF9F6] p-5">
-                  <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#111214]">
-                    <Globe2 className="h-4 w-4 text-[#0F4C45]" />
+                <div className="rounded-[9px] bg-white p-5">
+                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#090B0E]">
+                    <Globe2 className="h-4 w-4 text-[#155FFF]" />
                     International Markets
-                  </div>
-                  <div className="mt-4 flex flex-wrap gap-2">
+                  </p>
+                  <div className="mt-3.5 flex flex-wrap gap-2">
                     {intlMarkets.map((m) => (
                       <Link
                         key={m.slug}
                         href={`/international/${m.slug}`}
-                        className="border border-[#E5E3DC] bg-white px-3 py-1 text-xs font-medium text-[#111214] hover:border-[#0F4C45] hover:text-[#0F4C45]"
+                        className="rounded-full bg-[#F4F4F4] px-3 py-1.5 text-xs font-medium text-[#090B0E] transition-colors hover:bg-[#ADFF1C]"
                       >
                         {m.country}
                       </Link>
@@ -477,29 +502,25 @@ export default async function HomePage() {
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-5 text-sm font-semibold">
-                <Link
-                  href="/international"
-                  className="inline-flex items-center gap-1.5 text-[#111214] underline underline-offset-4 hover:text-[#D94326]"
-                >
-                  International Outsourcing Hub
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
+              <div className="mt-7 flex flex-wrap gap-3">
                 <Link
                   href="/services/india-market-entry-marketing"
-                  className="inline-flex items-center gap-1.5 text-[#D94326] underline underline-offset-4"
+                  className="seox-btn-lime px-6 py-3 text-sm"
                 >
                   Foreign Brands Entering India
                   <ArrowUpRight className="h-4 w-4" />
+                </Link>
+                <Link href="/international" className="seox-btn-dark px-6 py-3 text-sm">
+                  Global Delivery Hub
                 </Link>
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#E5E3DC] bg-[#EAE7DF]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[9px] shadow-md">
                 <Image
                   src="/images/india-global.jpg"
-                  alt="Contemporary Indian commercial sandstone and steel architecture in golden afternoon sunlight"
+                  alt="Contemporary Indian commercial sandstone and steel architecture"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -507,177 +528,224 @@ export default async function HomePage() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* INTERACTIVE AI DIAGNOSTICS BAND */}
-      <section className="border-b border-[#E5E3DC] bg-[#F3F1EB] py-16">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
-          <div className="grid gap-6 lg:grid-cols-4 lg:items-center">
-            <div>
-              <p className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#0F4C45]">
-                <Wrench className="h-3.5 w-3.5" />
-                Interactive Tools
-              </p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-[#111214]">
-                Evaluate your site &amp; scope before our first call.
-              </h2>
-            </div>
+          {/* Interactive AI Tools Strip */}
+          <div className="mt-14 grid gap-5 md:grid-cols-3">
             {[
               {
-                title: "Website Marketing Audit",
-                desc: "Inspect live metadata, JSON-LD, mobile tags & AI crawler access.",
+                num: "01",
+                title: "Website Marketing & AI Audit",
+                desc: "Inspect live metadata, JSON-LD schema, headings, ALT text & robots.txt AI crawlers.",
                 href: "/tools/website-audit",
               },
               {
+                num: "02",
                 title: "Marketing Budget Estimator",
-                desc: "Model indicative INR or USD monthly ranges by objective.",
+                desc: "Calculate indicative INR or USD monthly retainers from approved agency pricing rules.",
                 href: "/tools/budget-estimator",
               },
               {
+                num: "03",
                 title: "AI Project Brief Generator",
-                desc: "Turn rough goals into a structured agency brief in 2 minutes.",
+                desc: "Compile goals, markets, and timelines into an executive brief ready for submission.",
                 href: "/tools/brief-generator",
               },
             ].map((tool) => (
               <Link
                 key={tool.href}
                 href={tool.href}
-                className="group border border-[#E5E3DC] bg-[#FFFFFF] p-6 transition-colors hover:border-[#111214]"
+                className="seox-card-hover group rounded-[9px] bg-white p-6"
               >
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base font-semibold text-[#111214] group-hover:text-[#D94326]">
-                    {tool.title}
-                  </h3>
-                  <ArrowUpRight className="h-4 w-4 text-[#9CA0A8] group-hover:text-[#D94326]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F4F4F4] px-3 py-1 font-mono text-[11px] font-semibold text-[#090B0E] group-hover:bg-[#ADFF1C]">
+                    <Wrench className="h-3 w-3" /> Tool {tool.num}
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-[#64748B] group-hover:text-[#BD3F3D]" />
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-[#52565E]">{tool.desc}</p>
+                <h3 className="mt-4 text-lg font-semibold text-[#090B0E] group-hover:text-[#BD3F3D]">
+                  {tool.title}
+                </h3>
+                <p className="mt-2 text-sm text-[#3D4C5E]">{tool.desc}</p>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 8: CLIENT TESTIMONIALS (Strictly Authentic / Approval-Gated) */}
-      <section className="border-b border-[#E5E3DC] py-20 lg:py-24">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
-            07 / Client Voices
-          </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[#111214]">
-            Verified client endorsements only.
-          </h2>
+      {/* SECTION 8: CLIENT TESTIMONIALS (#FFFFFF — SEOX STAGGERED CARD LAYOUT, ZERO FAKE REVIEWS) */}
+      <section className="bg-[#FFFFFF] py-20 lg:py-24">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div>
+              <div className="inline-flex items-center gap-2 text-base font-medium text-[#090B0E]">
+                <SeoxSparkIcon className="h-4 w-4 text-[#090B0E]" />
+                <span>Client Voices</span>
+              </div>
+              <h2 className="mt-3 text-3xl font-semibold leading-[1.16] tracking-[-0.02em] text-[#090B0E] sm:text-[2.75rem]">
+                Authentic, Verified Client Endorsements Only
+              </h2>
+            </div>
+            <Link href="/book-consultation" className="seox-btn-lime shrink-0 px-7 py-3.5 text-sm">
+              Request References
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
 
           {testimonials.length > 0 ? (
-            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {testimonials.map((t) => (
+            <div className="mt-12 space-y-5">
+              {testimonials.map((t, idx) => (
                 <blockquote
                   key={t.id}
-                  className="flex flex-col justify-between border border-[#E5E3DC] bg-[#FFFFFF] p-7"
+                  className={`rounded-[9px] p-7 transition-all ${
+                    idx === 1
+                      ? "seox-dark-card-dual text-white lg:ml-10"
+                      : "bg-[#F4F4F4] text-[#090B0E]"
+                  }`}
                 >
-                  <p className="font-serif text-xl leading-relaxed text-[#111214]">
-                    &ldquo;{t.quote}&rdquo;
-                  </p>
-                  <footer className="mt-6 border-t border-[#E5E3DC] pt-4 text-xs text-[#52565E]">
-                    <p className="font-semibold text-[#111214]">{t.authorName}</p>
-                    <p>
-                      {t.authorRole}
-                      {t.company ? `, ${t.company}` : ""} • {t.market}
-                    </p>
+                  <p className="text-lg leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
+                  <footer className="mt-4 text-xs font-medium opacity-80">
+                    {t.authorName} — {t.authorRole}
+                    {t.company ? `, ${t.company}` : ""} ({t.market})
                   </footer>
                 </blockquote>
               ))}
             </div>
           ) : (
-            <div className="mt-8 flex flex-col justify-between gap-6 border border-[#E5E3DC] bg-[#FFFFFF] p-8 sm:flex-row sm:items-center">
-              <div className="flex items-start gap-4">
-                <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-[#0F4C45]" />
-                <div>
-                  <h3 className="text-base font-semibold text-[#111214]">
-                    Zero fabricated testimonials policy
-                  </h3>
-                  <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#52565E]">
-                    ConnectKar never publishes synthetic reviews or unapproved client logos. Approved
-                    client quotes published through{" "}
-                    <span className="font-mono text-xs text-[#111214]">
-                      Admin → Work &amp; Testimonials
-                    </span>{" "}
-                    appear here automatically once verified.
+            <div className="mt-12 grid items-center gap-6 lg:grid-cols-12">
+              <div className="space-y-4 lg:col-span-7">
+                <div className="rounded-[9px] bg-[#F4F4F4] p-6">
+                  <p className="text-sm font-semibold text-[#090B0E]">
+                    01. Zero Fabricated Reviews Policy
+                  </p>
+                  <p className="mt-1.5 text-sm text-[#3D4C5E]">
+                    ConnectKar never publishes invented quotes, synthetic star ratings, or
+                    unapproved client logos.
+                  </p>
+                </div>
+                <div className="seox-dark-card-dual rounded-[9px] p-7 text-white lg:ml-10">
+                  <div className="flex items-start gap-3.5">
+                    <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-[#ADFF1C]" />
+                    <div>
+                      <p className="text-base font-semibold">
+                        Admin Approval-Gated Testimonials
+                      </p>
+                      <p className="mt-2 text-sm leading-relaxed text-white/80">
+                        Approved client quotes verified inside{" "}
+                        <span className="font-mono text-xs text-[#ADFF1C]">
+                          Admin → Work &amp; Testimonials
+                        </span>{" "}
+                        render automatically in this staggered showcase.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="rounded-[9px] bg-[#F4F4F4] p-6">
+                  <p className="text-sm font-semibold text-[#090B0E]">
+                    03. Direct Reference Introductions
+                  </p>
+                  <p className="mt-1.5 text-sm text-[#3D4C5E]">
+                    Evaluating an enterprise or international engagement? Request verified scope
+                    walkthroughs during your discovery call.
                   </p>
                 </div>
               </div>
-              <Link
-                href="/book-consultation"
-                className="shrink-0 border border-[#111214] px-5 py-2.5 text-sm font-medium text-[#111214] hover:bg-[#111214] hover:text-white"
-              >
-                Request References
-              </Link>
+              <div className="lg:col-span-5">
+                <div className="rounded-[9px] bg-[#F4F4F4] p-8">
+                  <p className="font-mono text-xs uppercase tracking-wider text-[#090B0E]">
+                    What Clients Own 100%
+                  </p>
+                  <ul className="mt-5 space-y-3.5 text-sm font-medium text-[#090B0E]">
+                    {[
+                      "Google Analytics 4 & Search Console properties",
+                      "Google Ads & Meta Business Manager accounts",
+                      "Website Next.js codebase, CMS & domain DNS",
+                      "CRM lead data, exports & first-party audiences",
+                    ].map((item) => (
+                      <li key={item} className="flex items-center gap-3">
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#ADFF1C] text-[#090B0E]">
+                          <Check className="h-3 w-3" />
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </div>
           )}
         </div>
       </section>
 
-      {/* SECTION 9: INSIGHTS & RESOURCE HUB */}
-      <section className="border-b border-[#E5E3DC] py-20 lg:py-28">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
-          <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      {/* SECTION 9: OUR BLOG / INSIGHTS (#F4F4F4 — SEOX 2x2 CHECKERBOARD CARDS) */}
+      <section className="bg-[#F4F4F4] py-20 lg:py-24">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
-                08 / Insights &amp; Playbooks
-              </p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[#111214] sm:text-4xl">
-                Original research on search, AI discovery, and market growth.
+              <div className="inline-flex items-center gap-2 text-base font-medium text-[#090B0E]">
+                <SeoxSparkIcon className="h-4 w-4 text-[#090B0E]" />
+                <span>Our Blog &amp; Playbooks</span>
+              </div>
+              <h2 className="mt-3 text-3xl font-semibold leading-[1.16] tracking-[-0.02em] text-[#090B0E] sm:text-[2.75rem]">
+                Original Insights On SEO, AEO, GEO &amp; Market Growth
               </h2>
             </div>
-            <div className="flex gap-6 text-sm font-semibold">
-              <Link
-                href="/insights"
-                className="text-[#111214] underline underline-offset-4 hover:text-[#D94326]"
-              >
-                All Articles
-              </Link>
-              <Link
-                href="/resources/glossary"
-                className="text-[#52565E] underline underline-offset-4 hover:text-[#111214]"
-              >
+            <div className="flex flex-wrap gap-3">
+              <Link href="/resources/glossary" className="seox-btn-dark px-6 py-3 text-sm">
                 Marketing Glossary
+              </Link>
+              <Link href="/insights" className="seox-btn-lime px-6 py-3 text-sm">
+                All Articles
+                <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-3">
-            {posts.map((post) => (
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            {posts.map((post, idx) => (
               <article
                 key={post.id}
-                className="group flex flex-col border border-[#E5E3DC] bg-[#FFFFFF]"
+                className="seox-card-hover group grid overflow-hidden rounded-[9px] bg-white sm:grid-cols-12"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EAE7DF]">
+                <div
+                  className={`relative min-h-[220px] sm:col-span-5 ${
+                    idx % 2 === 1 ? "sm:order-2" : ""
+                  }`}
+                >
                   <Image
                     src={post.coverImage}
                     alt={post.coverImageAlt}
                     fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    sizes="(max-width: 1024px) 100vw, 25vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[#767B84]">
-                    <span>{post.category}</span>
-                    <span>{post.readingTime} min read</span>
+                <div
+                  className={`flex flex-col justify-between p-6 sm:col-span-7 ${
+                    idx % 2 === 1 ? "sm:order-1" : ""
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center gap-3 text-xs font-medium text-[#3D4C5E]">
+                      <span className="rounded-full bg-[#F4F4F4] px-2.5 py-0.5 text-[#090B0E]">
+                        {post.category}
+                      </span>
+                      <span>{post.readingTime} min read</span>
+                    </div>
+                    <h3 className="mt-3 text-xl font-semibold leading-snug text-[#090B0E] group-hover:text-[#BD3F3D]">
+                      <Link href={`/insights/${post.slug}`}>{post.title}</Link>
+                    </h3>
+                    <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-[#3D4C5E]">
+                      {post.excerpt}
+                    </p>
                   </div>
-                  <h3 className="mt-3 text-xl font-semibold leading-snug tracking-[-0.02em] text-[#111214] group-hover:text-[#D94326]">
-                    <Link href={`/insights/${post.slug}`}>{post.title}</Link>
-                  </h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-[#52565E]">
-                    {post.excerpt}
-                  </p>
-                  <div className="mt-5 flex items-center justify-between border-t border-[#F3F1EB] pt-4 text-xs text-[#767B84]">
-                    <span>{post.author.name}</span>
+                  <div className="mt-5 flex items-center justify-between border-t border-[#F4F4F4] pt-4 text-xs">
+                    <span className="text-[#64748B]">{post.author.name}</span>
                     <Link
                       href={`/insights/${post.slug}`}
-                      className="font-semibold text-[#111214] group-hover:text-[#D94326]"
+                      className="inline-flex items-center gap-1 font-semibold text-[#090B0E] group-hover:text-[#BD3F3D]"
                     >
-                      Read →
+                      Read More
+                      <ArrowUpRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
                 </div>
@@ -687,56 +755,43 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 10: CONVERSION SECTION */}
-      <section className="py-20 lg:py-28">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
+      {/* SECTION 10: CONVERSION SECTION (#FFFFFF) */}
+      <section className="bg-[#FFFFFF] py-20 lg:py-24">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
-                09 / Start a Conversation
-              </p>
-              <h2 className="mt-3 text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-[#111214] sm:text-5xl">
+              <div className="inline-flex items-center gap-2 text-base font-medium text-[#090B0E]">
+                <SeoxSparkIcon className="h-4 w-4 text-[#090B0E]" />
+                <span>Start a Conversation</span>
+              </div>
+              <h2 className="mt-3 text-4xl font-semibold leading-[1.1] tracking-[-0.025em] text-[#090B0E] sm:text-5xl">
                 {settings.conversionHeadline}
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-[#52565E]">
+              <p className="mt-4 text-base leading-relaxed text-[#3D4C5E]">
                 Share your commercial objectives, target markets, and timeline. A senior strategist
                 reviews every enquiry directly—no scripted sales handoffs.
               </p>
 
-              <div className="mt-8 space-y-4 border-t border-[#E5E3DC] pt-6 text-sm">
+              <div className="mt-8 space-y-4 rounded-[9px] bg-[#F4F4F4] p-6 text-sm">
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-wider text-[#767B84]">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#64748B]">
                     Direct Email
                   </span>
-                  <p className="mt-1 font-medium text-[#111214]">{settings.contactEmail}</p>
+                  <p className="mt-1 font-semibold text-[#090B0E]">{settings.contactEmail}</p>
                 </div>
-                <div>
-                  <span className="font-mono text-xs uppercase tracking-wider text-[#767B84]">
-                    Quick Channels
-                  </span>
-                  <div className="mt-2.5 flex flex-wrap gap-3">
-                    <Link
-                      href="/book-consultation"
-                      className="inline-flex items-center gap-1.5 bg-[#111214] px-4 py-2.5 text-xs font-medium text-white hover:bg-[#D94326]"
-                    >
-                      Book Strategy Call
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
-                    <a
-                      href={waHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 border border-[#0F4C45] px-4 py-2.5 text-xs font-medium text-[#0F4C45] hover:bg-[#0F4C45] hover:text-white"
-                    >
-                      WhatsApp Direct
-                    </a>
-                    <Link
-                      href="/request-proposal"
-                      className="inline-flex items-center gap-1.5 border border-[#E5E3DC] bg-white px-4 py-2.5 text-xs font-medium text-[#111214] hover:border-[#111214]"
-                    >
-                      Request Formal Proposal
-                    </Link>
-                  </div>
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <Link href="/book-consultation" className="seox-btn-lime px-5 py-2.5 text-xs">
+                    Book Strategy Call
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <a
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="seox-btn-dark px-5 py-2.5 text-xs"
+                  >
+                    WhatsApp Direct
+                  </a>
                 </div>
               </div>
             </div>

@@ -56,9 +56,9 @@ export function AnalyticsScripts({ ga4Id, gtmId, clarityId }: AnalyticsProps) {
         <div
           role="dialog"
           aria-label="Cookie preferences"
-          className="fixed bottom-5 left-5 z-40 max-w-md border border-[#E5E3DC] bg-[#FFFFFF] p-4 shadow-xl"
+          className="fixed bottom-5 left-5 z-40 max-w-md border border-[#E5E7EB] bg-[#FFFFFF] p-4 shadow-xl"
         >
-          <p className="text-xs leading-relaxed text-[#52565E]">
+          <p className="text-xs leading-relaxed text-[#3D4C5E]">
             ConnectKar uses essential cookies for security and optional privacy-respecting analytics
             to improve site performance. No sensitive personal data is shared with ad platforms.
           </p>
@@ -66,14 +66,14 @@ export function AnalyticsScripts({ ga4Id, gtmId, clarityId }: AnalyticsProps) {
             <button
               type="button"
               onClick={() => choose("accepted")}
-              className="bg-[#111214] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#D94326]"
+              className="bg-[#090B0E] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#ADFF1C] hover:text-[#090B0E]"
             >
               Accept Analytics
             </button>
             <button
               type="button"
               onClick={() => choose("declined")}
-              className="border border-[#E5E3DC] px-3.5 py-1.5 text-xs font-medium text-[#52565E] hover:text-[#111214]"
+              className="border border-[#E5E7EB] px-3.5 py-1.5 text-xs font-medium text-[#3D4C5E] hover:text-[#090B0E]"
             >
               Essential Only
             </button>

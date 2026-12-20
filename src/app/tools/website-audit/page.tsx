@@ -27,13 +27,13 @@ export default function WebsiteAuditPage() {
       <Breadcrumbs items={crumbs} />
 
       <div className="mb-10 max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
           Live Diagnostic Scanner
         </p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-[-0.035em] text-[#111214] sm:text-5xl">
+        <h1 className="mt-3 text-4xl font-semibold tracking-[-0.035em] text-[#090B0E] sm:text-5xl">
           Website Marketing, Technical SEO &amp; AI Readiness Audit
         </h1>
-        <p className="mt-4 text-base text-[#52565E]">
+        <p className="mt-4 text-base text-[#3D4C5E]">
           Enter a public website URL to run automated checks on rendered metadata, headings,
           structured data, mobile tags, security headers, and robots.txt AI crawler access.
         </p>

@@ -31,41 +31,41 @@ export default async function FaqsPage() {
       <JsonLd data={[buildBreadcrumbJsonLd(crumbs), buildFaqJsonLd(faqs)]} />
       <Breadcrumbs items={crumbs} />
 
-      <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
+      <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
         Answer Hub (AEO)
       </p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-[-0.035em] text-[#111214] sm:text-5xl">
+      <h1 className="mt-3 text-4xl font-semibold tracking-[-0.035em] text-[#090B0E] sm:text-5xl">
         Direct answers to practical buyer questions.
       </h1>
 
-      <div className="mt-12 divide-y divide-[#E5E3DC] border-t border-[#E5E3DC]">
+      <div className="mt-12 divide-y divide-[#E5E7EB] border-t border-[#E5E7EB]">
         {faqs.map((f) => (
           <div key={f.id} className="py-7">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#767B84]">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
               {f.category}
             </p>
-            <h2 className="mt-2 text-xl font-semibold text-[#111214]">{f.question}</h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#52565E]">{f.answer}</p>
+            <h2 className="mt-2 text-xl font-semibold text-[#090B0E]">{f.question}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#3D4C5E]">{f.answer}</p>
           </div>
         ))}
       </div>
 
-      <div className="mt-14 border border-[#E5E3DC] bg-white p-8">
-        <h2 className="text-xl font-semibold text-[#111214]">Still have a specific question?</h2>
-        <p className="mt-2 text-sm text-[#52565E]">
+      <div className="mt-14 border border-[#E5E7EB] bg-white p-8">
+        <h2 className="text-xl font-semibold text-[#090B0E]">Still have a specific question?</h2>
+        <p className="mt-2 text-sm text-[#3D4C5E]">
           Use our AI Marketing Assistant in the bottom-right corner or speak directly with a
           strategist.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <Link
             href="/book-consultation"
-            className="bg-[#111214] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#D94326]"
+            className="bg-[#090B0E] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#ADFF1C] hover:text-[#090B0E]"
           >
             Book a Strategy Call
           </Link>
           <Link
             href="/contact"
-            className="border border-[#111214] px-5 py-2.5 text-sm font-medium text-[#111214]"
+            className="border border-[#090B0E] px-5 py-2.5 text-sm font-medium text-[#090B0E]"
           >
             Contact Us
           </Link>

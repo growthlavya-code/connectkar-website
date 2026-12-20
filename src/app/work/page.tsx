@@ -35,13 +35,13 @@ export default async function WorkPage() {
       <Breadcrumbs items={crumbs} />
 
       <div className="max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
           Selected Work
         </p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-[#111214] sm:text-6xl">
+        <h1 className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-[#090B0E] sm:text-6xl">
           Editorial case studies focused on real commercial challenges.
         </h1>
-        <p className="mt-4 text-base text-[#52565E]">
+        <p className="mt-4 text-base text-[#3D4C5E]">
           Every project is documented across challenge, strategy, creative execution, and verified
           deliverables—with clear labeling whenever an editorial template awaits final client
           sign-off.
@@ -54,7 +54,7 @@ export default async function WorkPage() {
           return (
             <article
               key={cs.id}
-              className="grid gap-8 border border-[#E5E3DC] bg-white p-6 sm:p-8 lg:grid-cols-12 lg:items-center"
+              className="grid gap-8 border border-[#E5E7EB] bg-white p-6 sm:p-8 lg:grid-cols-12 lg:items-center"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EAE7DF] lg:col-span-5">
                 <Image
@@ -66,7 +66,7 @@ export default async function WorkPage() {
                 />
               </div>
               <div className="lg:col-span-7">
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#767B84]">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
                   <span>{cs.industry}</span>
                   <span>•</span>
                   <span>{cs.market}</span>
@@ -76,17 +76,17 @@ export default async function WorkPage() {
                     </span>
                   )}
                 </div>
-                <h2 className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-[#111214] sm:text-3xl">
-                  <Link href={`/case-studies/${cs.slug}`} className="hover:text-[#D94326]">
+                <h2 className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-[#090B0E] sm:text-3xl">
+                  <Link href={`/case-studies/${cs.slug}`} className="hover:text-[#BD3F3D]">
                     {cs.title}
                   </Link>
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-[#52565E]">{cs.challenge}</p>
+                <p className="mt-4 text-sm leading-relaxed text-[#3D4C5E]">{cs.challenge}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {deliverables.map((d) => (
                     <span
                       key={d}
-                      className="border border-[#E5E3DC] bg-[#FAF9F6] px-2.5 py-1 text-xs text-[#52565E]"
+                      className="border border-[#E5E7EB] bg-[#F4F4F4] px-2.5 py-1 text-xs text-[#3D4C5E]"
                     >
                       {d}
                     </span>
@@ -94,7 +94,7 @@ export default async function WorkPage() {
                 </div>
                 <Link
                   href={`/case-studies/${cs.slug}`}
-                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#111214] hover:text-[#D94326]"
+                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#090B0E] hover:text-[#BD3F3D]"
                 >
                   Inspect Full Case Study
                   <ArrowUpRight className="h-4 w-4" />

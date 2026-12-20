@@ -58,10 +58,10 @@ export default function ResourcesHubPage() {
       <Breadcrumbs items={crumbs} />
 
       <div className="max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D94326]">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
           Resource Center
         </p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-[#111214] sm:text-6xl">
+        <h1 className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-[#090B0E] sm:text-6xl">
           Practical knowledge for modern marketing &amp; growth teams.
         </h1>
       </div>
@@ -73,16 +73,16 @@ export default function ResourcesHubPage() {
             <Link
               key={c.href}
               href={c.href}
-              className="group flex flex-col justify-between border border-[#E5E3DC] bg-white p-8 hover:border-[#111214]"
+              className="group flex flex-col justify-between border border-[#E5E7EB] bg-white p-8 hover:border-[#090B0E]"
             >
               <div>
-                <Icon className="h-6 w-6 text-[#D94326]" />
-                <h2 className="mt-5 text-2xl font-semibold text-[#111214] group-hover:text-[#D94326]">
+                <Icon className="h-6 w-6 text-[#BD3F3D]" />
+                <h2 className="mt-5 text-2xl font-semibold text-[#090B0E] group-hover:text-[#BD3F3D]">
                   {c.title}
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#52565E]">{c.desc}</p>
+                <p className="mt-3 text-sm leading-relaxed text-[#3D4C5E]">{c.desc}</p>
               </div>
-              <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#111214]">
+              <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#090B0E]">
                 {c.cta}
                 <ArrowUpRight className="h-4 w-4" />
               </span>

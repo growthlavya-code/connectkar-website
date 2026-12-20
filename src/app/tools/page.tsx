@@ -58,10 +58,10 @@ export default function ToolsHubPage() {
           <Sparkles className="h-3.5 w-3.5" />
           AI-Enabled Website Experience
         </p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-[#111214] sm:text-6xl">
+        <h1 className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-[#090B0E] sm:text-6xl">
           Practical planning tools before you commit a rupee or dollar.
         </h1>
-        <p className="mt-4 text-base text-[#52565E]">
+        <p className="mt-4 text-base text-[#3D4C5E]">
           Every interactive tool below clearly distinguishes automated observations from human
           strategy review and never invents unverified guarantees.
         </p>
@@ -74,21 +74,21 @@ export default function ToolsHubPage() {
             <Link
               key={t.href}
               href={t.href}
-              className="group flex flex-col justify-between border border-[#E5E3DC] bg-white p-8 hover:border-[#111214]"
+              className="group flex flex-col justify-between border border-[#E5E7EB] bg-white p-8 hover:border-[#090B0E]"
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <Icon className="h-6 w-6 text-[#D94326]" />
-                  <span className="border border-[#E5E3DC] bg-[#FAF9F6] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#52565E]">
+                  <Icon className="h-6 w-6 text-[#BD3F3D]" />
+                  <span className="border border-[#E5E7EB] bg-[#F4F4F4] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#3D4C5E]">
                     {t.badge}
                   </span>
                 </div>
-                <h2 className="mt-6 text-2xl font-semibold text-[#111214] group-hover:text-[#D94326]">
+                <h2 className="mt-6 text-2xl font-semibold text-[#090B0E] group-hover:text-[#BD3F3D]">
                   {t.title}
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#52565E]">{t.desc}</p>
+                <p className="mt-3 text-sm leading-relaxed text-[#3D4C5E]">{t.desc}</p>
               </div>
-              <span className="mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-[#111214]">
+              <span className="mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-[#090B0E]">
                 {t.cta}
                 <ArrowUpRight className="h-4 w-4" />
               </span>

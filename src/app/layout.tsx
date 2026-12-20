@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Outfit, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { prisma } from "@/lib/prisma";
 import { buildOrganizationJsonLd, buildWebSiteJsonLd, getSiteSettings } from "@/lib/seo";
@@ -11,17 +11,10 @@ import { EditorialCursor } from "@/components/MotionPrimitives";
 import { AiConsultantWidget } from "@/components/AiConsultantWidget";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 
-const jakarta = Plus_Jakarta_Sans({
+const outfit = Outfit({
   subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-outfit",
   display: "swap",
 });
 
@@ -77,14 +70,11 @@ export default async function RootLayout({
     }));
 
   return (
-    <html
-      lang="en"
-      className={`${jakarta.variable} ${instrument.variable} ${jetbrains.variable}`}
-    >
-      <body className="min-h-screen bg-[#FAF9F6] text-[#111214] antialiased">
+    <html lang="en" className={`${outfit.variable} ${jetbrains.variable}`}>
+      <body className="min-h-screen bg-[#FFFFFF] text-[#090B0E] antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#111214] focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#ADFF1C] focus:px-5 focus:py-2 focus:font-semibold focus:text-[#090B0E]"
         >
           Skip to main content
         </a>

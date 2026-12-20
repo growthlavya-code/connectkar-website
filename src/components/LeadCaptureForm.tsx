@@ -143,19 +143,19 @@ export function LeadCaptureForm({
 
   if (submittedCode) {
     return (
-      <div className="border border-[#0F4C45]/30 bg-[#FFFFFF] p-8">
+      <div className="rounded-[12px] border border-[#0F4C45]/30 bg-[#FFFFFF] p-8 shadow-sm">
         <div className="flex items-start gap-4">
           <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#0F4C45]" />
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#0F4C45]">
               Enquiry Logged • Ref {submittedCode}
             </p>
-            <h3 className="mt-2 text-xl font-semibold text-[#111214]">
+            <h3 className="mt-2 text-xl font-semibold text-[#090B0E]">
               Thank you, {fullName}. We have received your brief.
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#52565E]">
+            <p className="mt-2 text-sm leading-relaxed text-[#3D4C5E]">
               A senior strategist at ConnectKar will review your requirements and respond via{" "}
-              <span className="font-medium text-[#111214]">{preferredContact}</span> within one
+              <span className="font-medium text-[#090B0E]">{preferredContact}</span> within one
               business day.
             </p>
             <button
@@ -166,7 +166,7 @@ export function LeadCaptureForm({
                 setEmail("");
                 setProjectRequirements("");
               }}
-              className="mt-5 text-sm font-medium text-[#D94326] underline underline-offset-4"
+              className="mt-5 text-sm font-semibold text-[#090B0E] underline decoration-[#ADFF1C] decoration-2 underline-offset-4"
             >
               Submit another enquiry
             </button>
@@ -177,7 +177,10 @@ export function LeadCaptureForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 border border-[#E5E3DC] bg-[#FFFFFF] p-6 sm:p-8">
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-5 rounded-[12px] border border-[#E5E7EB] bg-[#F4F4F4] p-6 sm:p-8"
+    >
       {/* Honeypot field for bot protection */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="ck_hp_field">Leave blank</label>
@@ -193,7 +196,7 @@ export function LeadCaptureForm({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#52565E]">
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
             Full Name *
           </label>
           <input
@@ -202,11 +205,11 @@ export function LeadCaptureForm({
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Your full name"
-            className="w-full border border-[#E5E3DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#111214] focus:border-[#111214] focus:bg-white focus:outline-none"
+            className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3.5 py-2.5 text-sm text-[#090B0E] focus:border-[#090B0E] focus:bg-white focus:outline-none"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#52565E]">
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
             Company / Brand Name
           </label>
           <input
@@ -214,14 +217,14 @@ export function LeadCaptureForm({
             value={companyName}
             onChange={(e) => setCompanyName(e.target.value)}
             placeholder="Organization name"
-            className="w-full border border-[#E5E3DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#111214] focus:border-[#111214] focus:bg-white focus:outline-none"
+            className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3.5 py-2.5 text-sm text-[#090B0E] focus:border-[#090B0E] focus:bg-white focus:outline-none"
           />
         </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#52565E]">
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
             Work Email *
           </label>
           <input
@@ -230,11 +233,11 @@ export function LeadCaptureForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@company.com"
-            className="w-full border border-[#E5E3DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#111214] focus:border-[#111214] focus:bg-white focus:outline-none"
+            className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3.5 py-2.5 text-sm text-[#090B0E] focus:border-[#090B0E] focus:bg-white focus:outline-none"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#52565E]">
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
             Phone / WhatsApp
           </label>
           <div className="flex gap-2">
@@ -242,7 +245,7 @@ export function LeadCaptureForm({
               aria-label="Country code"
               value={countryCode}
               onChange={(e) => setCountryCode(e.target.value)}
-              className="w-24 border border-[#E5E3DC] bg-[#FAF9F6] px-2 py-2.5 text-sm text-[#111214]"
+              className="w-24 border border-[#E5E7EB] bg-[#F4F4F4] px-2 py-2.5 text-sm text-[#090B0E]"
             >
               <option value="+91">+91 IN</option>
               <option value="+1">+1 US/CA</option>
@@ -257,7 +260,7 @@ export function LeadCaptureForm({
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="Phone number"
-              className="w-full border border-[#E5E3DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#111214] focus:border-[#111214] focus:bg-white focus:outline-none"
+              className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3.5 py-2.5 text-sm text-[#090B0E] focus:border-[#090B0E] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -266,7 +269,7 @@ export function LeadCaptureForm({
       {!compact && (
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#52565E]">
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
               Website URL
             </label>
             <input
@@ -274,11 +277,11 @@ export function LeadCaptureForm({
               value={website}
               onChange={(e) => setWebsite(e.target.value)}
               placeholder="https://yourcompany.com"
-              className="w-full border border-[#E5E3DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#111214]"
+              className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3.5 py-2.5 text-sm text-[#090B0E]"
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#52565E]">
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
               Country
             </label>
             <input
@@ -286,11 +289,11 @@ export function LeadCaptureForm({
               value={country}
               onChange={(e) => setCountry(e.target.value)}
               placeholder="India / USA / UK / UAE"
-              className="w-full border border-[#E5E3DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#111214]"
+              className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3.5 py-2.5 text-sm text-[#090B0E]"
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#52565E]">
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
               City
             </label>
             <input
@@ -298,14 +301,14 @@ export function LeadCaptureForm({
               value={city}
               onChange={(e) => setCity(e.target.value)}
               placeholder="Mumbai / Bengaluru / Chennai"
-              className="w-full border border-[#E5E3DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#111214]"
+              className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3.5 py-2.5 text-sm text-[#090B0E]"
             />
           </div>
         </div>
       )}
 
       <div>
-        <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#52565E]">
+        <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
           Required Services
         </span>
         <div className="flex flex-wrap gap-2">
@@ -318,8 +321,8 @@ export function LeadCaptureForm({
                 onClick={() => toggleService(svc)}
                 className={`border px-3 py-1.5 text-xs font-medium transition-colors ${
                   active
-                    ? "border-[#111214] bg-[#111214] text-[#FAF9F6]"
-                    : "border-[#E5E3DC] bg-[#FAF9F6] text-[#52565E] hover:border-[#111214] hover:text-[#111214]"
+                    ? "border-[#090B0E] bg-[#090B0E] text-[#F4F4F4]"
+                    : "border-[#E5E7EB] bg-[#F4F4F4] text-[#3D4C5E] hover:border-[#090B0E] hover:text-[#090B0E]"
                 }`}
               >
                 {svc}
@@ -331,13 +334,13 @@ export function LeadCaptureForm({
 
       <div className="grid gap-4 sm:grid-cols-3">
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#52565E]">
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
             Business Type
           </label>
           <select
             value={businessType}
             onChange={(e) => setBusinessType(e.target.value)}
-            className="w-full border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2.5 text-sm text-[#111214]"
+            className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm text-[#090B0E]"
           >
             <option value="B2B">B2B / Enterprise</option>
             <option value="SaaS">SaaS / Technology</option>
@@ -347,13 +350,13 @@ export function LeadCaptureForm({
           </select>
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#52565E]">
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
             Estimated Budget (Optional)
           </label>
           <select
             value={estimatedBudget}
             onChange={(e) => setEstimatedBudget(e.target.value)}
-            className="w-full border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2.5 text-sm text-[#111214]"
+            className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm text-[#090B0E]"
           >
             <option value="">Prefer to discuss</option>
             {BUDGET_OPTIONS.map((b) => (
@@ -364,13 +367,13 @@ export function LeadCaptureForm({
           </select>
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#52565E]">
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
             Preferred Contact Method
           </label>
           <select
             value={preferredContact}
             onChange={(e) => setPreferredContact(e.target.value)}
-            className="w-full border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2.5 text-sm text-[#111214]"
+            className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm text-[#090B0E]"
           >
             <option value="Email">Email</option>
             <option value="Video Call">Video Call (Google Meet / Zoom)</option>
@@ -381,7 +384,7 @@ export function LeadCaptureForm({
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#52565E]">
+        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
           Project Goals &amp; Context
         </label>
         <textarea
@@ -389,16 +392,16 @@ export function LeadCaptureForm({
           value={projectRequirements}
           onChange={(e) => setProjectRequirements(e.target.value)}
           placeholder="Tell us about your target markets, timeline, current challenges, or what success looks like..."
-          className="w-full border border-[#E5E3DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#111214] focus:border-[#111214] focus:bg-white focus:outline-none"
+          className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3.5 py-2.5 text-sm text-[#090B0E] focus:border-[#090B0E] focus:bg-white focus:outline-none"
         />
       </div>
 
-      <label className="flex items-start gap-2.5 text-xs text-[#52565E]">
+      <label className="flex items-start gap-2.5 text-xs text-[#3D4C5E]">
         <input
           type="checkbox"
           checked={consentMarketing}
           onChange={(e) => setConsentMarketing(e.target.checked)}
-          className="mt-0.5 h-4 w-4 accent-[#111214]"
+          className="mt-0.5 h-4 w-4 accent-[#090B0E]"
         />
         <span>
           Optional: I agree to receive occasional ConnectKar marketing guides and updates. (We will
@@ -416,7 +419,7 @@ export function LeadCaptureForm({
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex w-full items-center justify-center gap-2 bg-[#111214] px-6 py-3.5 text-sm font-medium text-[#FAF9F6] transition-colors hover:bg-[#D94326] disabled:opacity-60 sm:w-auto"
+        className="seox-btn-lime w-full px-7 py-3.5 text-sm disabled:opacity-60 sm:w-auto"
       >
         {submitting ? (
           <>

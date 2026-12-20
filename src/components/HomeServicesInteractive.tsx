@@ -23,17 +23,39 @@ export function HomeServicesInteractive({
 }: {
   categories: InteractiveCategory[];
 }) {
-  const [activeId, setActiveId] = useState(categories[0]?.id || "");
-  const active = categories.find((c) => c.id === activeId) || categories[0];
+  const [activeId, setActiveId] = useState<string>("ALL");
 
-  if (!active) return null;
+  const allServices = categories.flatMap((c) =>
+    c.services.map((s) => ({ ...s, categoryName: c.name }))
+  );
+
+  const visibleServices =
+    activeId === "ALL"
+      ? allServices.slice(0, 6)
+      : (categories.find((c) => c.id === activeId)?.services || []).map((s) => ({
+          ...s,
+          categoryName: categories.find((c) => c.id === activeId)?.name || "",
+        }));
 
   return (
-    <div className="grid gap-10 lg:grid-cols-12">
-      {/* Pillar Selector Rail */}
-      <div className="space-y-1 lg:col-span-5" role="tablist" aria-label="Service categories">
-        {categories.map((cat, idx) => {
-          const isSelected = cat.id === active.id;
+    <div className="space-y-8">
+      {/* Category Pill Tabs */}
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter services by practice area">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeId === "ALL"}
+          onClick={() => setActiveId("ALL")}
+          className={`rounded-full px-5 py-2.5 text-xs font-semibold transition-all ${
+            activeId === "ALL"
+              ? "bg-[#090B0E] text-[#ADFF1C]"
+              : "bg-white text-[#3D4C5E] hover:bg-[#ADFF1C] hover:text-[#090B0E]"
+          }`}
+        >
+          Featured Core &amp; AI (6)
+        </button>
+        {categories.map((cat) => {
+          const isSelected = cat.id === activeId;
           return (
             <button
               key={cat.id}
@@ -41,88 +63,52 @@ export function HomeServicesInteractive({
               role="tab"
               aria-selected={isSelected}
               onClick={() => setActiveId(cat.id)}
-              className={`group flex w-full items-start justify-between border-b border-[#E5E3DC] py-5 text-left transition-colors ${
-                isSelected ? "text-[#111214]" : "text-[#767B84] hover:text-[#111214]"
+              className={`rounded-full px-5 py-2.5 text-xs font-semibold transition-all ${
+                isSelected
+                  ? "bg-[#090B0E] text-[#ADFF1C]"
+                  : "bg-white text-[#3D4C5E] hover:bg-[#ADFF1C] hover:text-[#090B0E]"
               }`}
             >
-              <div className="flex items-baseline gap-4 pr-4">
-                <span
-                  className={`font-mono text-xs ${
-                    isSelected ? "text-[#D94326]" : "text-[#9CA0A8]"
-                  }`}
-                >
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <span className="block text-lg font-semibold tracking-[-0.02em] sm:text-xl">
-                    {cat.name}
-                  </span>
-                  {isSelected && (
-                    <span className="mt-1.5 block text-sm leading-relaxed text-[#52565E]">
-                      {cat.description}
-                    </span>
-                  )}
-                </div>
-              </div>
-              <span
-                className={`mt-1 h-2 w-2 shrink-0 rounded-full transition-colors ${
-                  isSelected ? "bg-[#D94326]" : "bg-transparent group-hover:bg-[#E5E3DC]"
-                }`}
-              />
+              {cat.name}
             </button>
           );
         })}
       </div>
 
-      {/* Active Category Details */}
-      <div
-        role="tabpanel"
-        className="border border-[#E5E3DC] bg-[#FFFFFF] p-6 sm:p-10 lg:col-span-7"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E3DC] pb-5">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D94326]">
-              Practice Area
-            </p>
-            <h3 className="mt-1 text-2xl font-semibold tracking-[-0.025em] text-[#111214]">
-              {active.name}
-            </h3>
-          </div>
+      {/* SEOX 3x2 White Cards with 34px Numbered Circles Turning #ADFF1C on Hover */}
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" role="tabpanel">
+        {visibleServices.map((svc, idx) => (
           <Link
-            href="/services"
-            className="inline-flex items-center gap-1 text-sm font-medium text-[#111214] underline underline-offset-4 hover:text-[#D94326]"
+            key={svc.slug}
+            href={`/services/${svc.slug}`}
+            className="seox-card-hover group flex flex-col justify-between rounded-[9px] bg-white p-7"
           >
-            All Services
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <div className="divide-y divide-[#E5E3DC]">
-          {active.services.map((svc) => (
-            <Link
-              key={svc.slug}
-              href={`/services/${svc.slug}`}
-              className="group block py-6 transition-colors"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <div className="flex items-center gap-2.5">
-                    <h4 className="text-lg font-semibold tracking-[-0.015em] text-[#111214] group-hover:text-[#D94326]">
-                      {svc.title}
-                    </h4>
-                    <span className="border border-[#E5E3DC] bg-[#FAF9F6] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#52565E]">
-                      {svc.capabilityStatus}
-                    </span>
-                  </div>
-                  <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#52565E]">
-                    {svc.summary}
-                  </p>
-                </div>
-                <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-[#9CA0A8] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D94326]" />
+            <div>
+              <div className="flex items-center justify-between gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F4F4F4] text-sm font-bold text-[#090B0E] transition-colors group-hover:bg-[#ADFF1C]">
+                  {idx + 1}
+                </span>
+                <span className="rounded-full bg-[#F4F4F4] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#3D4C5E]">
+                  {svc.capabilityStatus}
+                </span>
               </div>
-            </Link>
-          ))}
-        </div>
+
+              <h3 className="mt-5 text-[1.25rem] font-semibold leading-snug text-[#090B0E] transition-colors group-hover:text-[#BD3F3D]">
+                {svc.title}
+              </h3>
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-[#3D4C5E]">
+                {svc.summary}
+              </p>
+            </div>
+
+            <div className="mt-6 flex items-center justify-between border-t border-[#F4F4F4] pt-4 text-xs font-semibold text-[#090B0E]">
+              <span>Explore Deliverables</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F4F4F4] transition-colors group-hover:bg-[#ADFF1C]">
+                <ArrowUpRight className="h-4 w-4" />
+              </span>
+            </div>
+          </Link>
+        ))}
       </div>
     </div>
   );

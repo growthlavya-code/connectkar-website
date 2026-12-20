@@ -23,10 +23,10 @@ export default async function TermsPage() {
     <article className="mx-auto max-w-[900px] px-5 py-14 sm:px-8 lg:py-20">
       <JsonLd data={buildBreadcrumbJsonLd(crumbs)} />
       <Breadcrumbs items={crumbs} />
-      <h1 className="text-4xl font-semibold tracking-[-0.03em] text-[#111214]">
+      <h1 className="text-4xl font-semibold tracking-[-0.03em] text-[#090B0E]">
         Terms and Conditions
       </h1>
-      <p className="mt-2 font-mono text-xs text-[#767B84]">
+      <p className="mt-2 font-mono text-xs text-[#64748B]">
         Draft legal template — review with legal counsel before commercial launch.
       </p>
       <div className="ck-prose mt-8">
