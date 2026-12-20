@@ -1,0 +1,502 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model SiteSettings {
+  id                      String   @id @default("default")
+  brandName               String   @default("ConnectKar")
+  tagline                 String   @default("Strategy. Creativity. Growth. Connected.")
+  positioning             String   @default("Connecting brands with the right people, through the right strategy.")
+  logoUrl                 String   @default("")
+  logoIsPlaceholder       Boolean  @default(true)
+  primaryColor            String   @default("#111214")
+  accentColor             String   @default("#D94326")
+  contactEmail            String   @default("hello@connectkar.com")
+  contactPhone            String   @default("+91 [VERIFY-BEFORE-LAUNCH]")
+  whatsappNumber          String   @default("919999999999")
+  registeredCity          String   @default("India (Remote & Hybrid Delivery — Update Verified HQ in Admin)")
+  serviceDeliverySummary  String   @default("Serving businesses across Mumbai, Bengaluru, Chennai, Delhi NCR, Hyderabad, Pune, and international markets through structured remote and hybrid engagement models.")
+  heroHeadline            String   @default("Strategy. Creativity. Growth. Connected.")
+  heroSubheadline         String   @default("India-based marketing and creative services built for businesses that want to grow across markets.")
+  heroPrimaryCta          String   @default("Book a Strategy Call")
+  heroSecondaryCta        String   @default("View Our Work")
+  conversionHeadline      String   @default("Let's Talk About Your Next Move.")
+  ga4Id                   String   @default("")
+  gtmId                   String   @default("")
+  clarityId               String   @default("")
+  googleAdsId             String   @default("")
+  metaPixelId             String   @default("")
+  linkedinPartnerId       String   @default("")
+  gscVerification         String   @default("")
+  bingVerification        String   @default("")
+  indexNowKey             String   @default("")
+  allowAiSearchCrawlers   Boolean  @default(true)
+  allowAiTrainingCrawlers Boolean  @default(false)
+  enableLlmsTxt           Boolean  @default(true)
+  robotsCustomRules       String   @default("")
+  updatedAt               DateTime @updatedAt
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         String    @default("CONTENT_WRITER")
+  active       Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  userId       String?
+  userEmail    String
+  action       String
+  entityType   String
+  entityId     String?
+  summary      String
+  metadataJson String   @default("{}")
+  createdAt    DateTime @default(now())
+}
+
+model ServiceCategory {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  pillar      String    @default("CORE")
+  description String
+  sortOrder   Int       @default(0)
+  active      Boolean   @default(true)
+  services    Service[]
+}
+
+model Service {
+  id                     String          @id @default(cuid())
+  slug                   String          @unique
+  title                  String
+  shortTitle             String
+  categoryId             String
+  category               ServiceCategory @relation(fields: [categoryId], references: [id])
+  capabilityStatus       String          @default("CONFIRMED")
+  summary                String
+  heroIntro              String
+  problemsJson           String          @default("[]")
+  deliverablesJson       String          @default("[]")
+  processJson            String          @default("[]")
+  differentiatorsJson    String          @default("[]")
+  industriesJson         String          @default("[]")
+  faqsJson               String          @default("[]")
+  relatedSlugsJson       String          @default("[]")
+  featured               Boolean         @default(false)
+  published              Boolean         @default(true)
+  noindex                Boolean         @default(false)
+  seoTitle               String
+  metaDescription        String
+  canonicalUrl           String          @default("")
+  primaryKeyword         String          @default("")
+  supportingKeywordsJson String          @default("[]")
+  ogImage                String          @default("")
+  schemaType             String          @default("Service")
+  sortOrder              Int             @default(0)
+  createdAt              DateTime        @default(now())
+  updatedAt              DateTime        @updatedAt
+}
+
+model Location {
+  id                      String   @id @default(cuid())
+  slug                    String   @unique
+  city                    String
+  state                   String
+  tier                    String   @default("TIER_1")
+  serviceModel            String   @default("REMOTE")
+  officeAddress           String?
+  headline                String
+  intro                   String
+  challengesJson          String   @default("[]")
+  industriesJson          String   @default("[]")
+  localConsiderationsJson String   @default("[]")
+  servicesJson            String   @default("[]")
+  faqsJson                String   @default("[]")
+  published               Boolean  @default(true)
+  noindex                 Boolean  @default(false)
+  seoTitle                String
+  metaDescription         String
+  canonicalUrl            String   @default("")
+  primaryKeyword          String   @default("")
+  sortOrder               Int      @default(0)
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+}
+
+model InternationalMarket {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  country         String
+  region          String
+  currency        String   @default("USD")
+  timezoneOverlap String
+  deliveryModel   String
+  headline        String
+  intro           String
+  valuePropsJson  String   @default("[]")
+  servicesJson    String   @default("[]")
+  workflowJson    String   @default("[]")
+  faqsJson        String   @default("[]")
+  published       Boolean  @default(true)
+  noindex         Boolean  @default(false)
+  seoTitle        String
+  metaDescription String
+  canonicalUrl    String   @default("")
+  primaryKeyword  String   @default("")
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Industry {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  name            String
+  headline        String
+  intro           String
+  challengesJson  String   @default("[]")
+  solutionsJson   String   @default("[]")
+  servicesJson    String   @default("[]")
+  published       Boolean  @default(true)
+  noindex         Boolean  @default(false)
+  seoTitle        String
+  metaDescription String
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model CaseStudy {
+  id                  String   @id @default(cuid())
+  slug                String   @unique
+  title               String
+  clientName          String
+  clientConfidential  Boolean  @default(false)
+  industry            String
+  market              String
+  coverImage          String   @default("/images/brand-identity.jpg")
+  coverImageAlt       String   @default("ConnectKar editorial case study presentation")
+  challenge           String
+  strategy            String
+  execution           String
+  deliverablesJson    String   @default("[]")
+  metricsJson         String   @default("[]")
+  isVerifiedMetrics   Boolean  @default(false)
+  isSamplePlaceholder Boolean  @default(true)
+  featured            Boolean  @default(false)
+  published           Boolean  @default(true)
+  noindex             Boolean  @default(false)
+  seoTitle            String
+  metaDescription     String
+  canonicalUrl        String   @default("")
+  serviceSlugsJson    String   @default("[]")
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model Testimonial {
+  id            String   @id @default(cuid())
+  quote         String
+  authorName    String
+  authorRole    String
+  company       String
+  market        String   @default("India")
+  approved      Boolean  @default(false)
+  isPlaceholder Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Author {
+  id            String     @id @default(cuid())
+  slug          String     @unique
+  name          String
+  role          String
+  bio           String
+  expertiseJson String     @default("[]")
+  avatarUrl     String     @default("")
+  linkedinUrl   String     @default("")
+  posts         BlogPost[]
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model BlogPost {
+  id                     String         @id @default(cuid())
+  slug                   String         @unique
+  title                  String
+  excerpt                String
+  contentHtml            String
+  category               String         @default("Marketing Strategy")
+  tagsJson               String         @default("[]")
+  coverImage             String         @default("/images/hero-studio.jpg")
+  coverImageAlt          String         @default("ConnectKar editorial insights illustration")
+  authorId               String
+  author                 Author         @relation(fields: [authorId], references: [id])
+  status                 String         @default("DRAFT")
+  featured               Boolean        @default(false)
+  wordCount              Int            @default(0)
+  readingTime            Int            @default(1)
+  faqsJson               String         @default("[]")
+  relatedServicesJson    String         @default("[]")
+  referencesJson         String         @default("[]")
+  seoTitle               String
+  metaDescription        String
+  canonicalUrl           String         @default("")
+  primaryKeyword         String         @default("")
+  supportingKeywordsJson String         @default("[]")
+  ogImage                String         @default("")
+  noindex                Boolean        @default(false)
+  publishedAt            DateTime?
+  scheduledAt            DateTime?
+  contentUpdatedAt       DateTime       @default(now())
+  createdAt              DateTime       @default(now())
+  updatedAt              DateTime       @updatedAt
+  revisions              BlogRevision[]
+}
+
+model BlogRevision {
+  id          String   @id @default(cuid())
+  postId      String
+  post        BlogPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  title       String
+  contentHtml String
+  excerpt     String
+  editorEmail String
+  note        String   @default("")
+  createdAt   DateTime @default(now())
+}
+
+model GlossaryTerm {
+  id                       String   @id @default(cuid())
+  slug                     String   @unique
+  term                     String
+  category                 String   @default("AI Search & SEO")
+  shortDefinition          String
+  explanation              String
+  businessApplicationsJson String   @default("[]")
+  examplesJson             String   @default("[]")
+  relatedServicesJson      String   @default("[]")
+  published                Boolean  @default(true)
+  noindex                  Boolean  @default(false)
+  seoTitle                 String
+  metaDescription          String
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+}
+
+model FaqItem {
+  id        String   @id @default(cuid())
+  question  String
+  answer    String
+  category  String   @default("General")
+  scopeType String   @default("GLOBAL")
+  scopeSlug String   @default("")
+  featured  Boolean  @default(false)
+  sortOrder Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MediaAsset {
+  id         String   @id @default(cuid())
+  filename   String
+  url        String   @unique
+  altText    String   @default("")
+  caption    String   @default("")
+  mimeType   String   @default("image/jpeg")
+  sizeBytes  Int      @default(0)
+  width      Int      @default(0)
+  height     Int      @default(0)
+  folder     String   @default("general")
+  uploadedBy String   @default("system")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model PipelineStage {
+  id        String  @id @default(cuid())
+  slug      String  @unique
+  name      String
+  color     String  @default("#52565E")
+  sortOrder Int     @default(0)
+  isDefault Boolean @default(true)
+}
+
+model Lead {
+  id                   String         @id @default(cuid())
+  leadCode             String         @unique
+  fullName             String
+  companyName          String         @default("")
+  designation          String         @default("")
+  email                String
+  phone                String         @default("")
+  countryCode          String         @default("+91")
+  website              String         @default("")
+  country              String         @default("India")
+  state                String         @default("")
+  city                 String         @default("")
+  industry             String         @default("")
+  businessType         String         @default("")
+  requiredServicesJson String         @default("[]")
+  estimatedBudget      String         @default("")
+  estimatedValueInr    Int            @default(0)
+  projectRequirements  String         @default("")
+  preferredContact     String         @default("Email")
+  leadSource           String         @default("Website Enquiry")
+  campaign             String         @default("")
+  utmSource            String         @default("")
+  utmMedium            String         @default("")
+  utmCampaign          String         @default("")
+  utmTerm              String         @default("")
+  utmContent           String         @default("")
+  stageSlug            String         @default("new-lead")
+  status               String         @default("OPEN")
+  assignedTo           String         @default("Unassigned")
+  nextFollowUpAt       DateTime?
+  notes                String         @default("")
+  consentMarketing     Boolean        @default(false)
+  consentTimestamp     DateTime?
+  duplicateOfId        String?
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
+  activities           LeadActivity[]
+}
+
+model LeadActivity {
+  id         String   @id @default(cuid())
+  leadId     String
+  lead       Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  type       String   @default("NOTE")
+  content    String
+  actorEmail String   @default("system")
+  createdAt  DateTime @default(now())
+}
+
+model Client {
+  id                    String          @id @default(cuid())
+  companyName           String
+  primaryContactName    String
+  email                 String
+  phone                 String          @default("")
+  country               String          @default("India")
+  city                  String          @default("")
+  industry              String          @default("")
+  website               String          @default("")
+  accountManager        String          @default("Unassigned")
+  status                String          @default("ONBOARDING")
+  totalContractValueInr Int             @default(0)
+  paymentStatus         String          @default("PENDING")
+  notes                 String          @default("")
+  contactsJson          String          @default("[]")
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+  projects              ClientProject[]
+}
+
+model ClientProject {
+  id           String    @id @default(cuid())
+  clientId     String
+  client       Client    @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  title        String
+  servicesJson String    @default("[]")
+  status       String    @default("DISCOVERY")
+  valueInr     Int       @default(0)
+  startDate    DateTime?
+  renewalDate  DateTime?
+  notes        String    @default("")
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model CrmAutomationRule {
+  id              String   @id @default(cuid())
+  name            String
+  trigger         String
+  action          String
+  templateBody    String
+  channel         String   @default("EMAIL")
+  enabled         Boolean  @default(true)
+  requiresConsent Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model RedirectRule {
+  id         String   @id @default(cuid())
+  fromPath   String   @unique
+  toPath     String
+  statusCode Int      @default(301)
+  active     Boolean  @default(true)
+  hits       Int      @default(0)
+  note       String   @default("")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model SeoKeywordCluster {
+  id               String   @id @default(cuid())
+  name             String
+  market           String   @default("INDIA")
+  intent           String   @default("COMMERCIAL")
+  targetUrl        String
+  primaryKeyword   String
+  keywordsJson     String   @default("[]")
+  validationStatus String   @default("SEED_UNVALIDATED")
+  notes            String   @default("")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model WebsiteAuditRun {
+  id                  String   @id @default(cuid())
+  targetUrl           String
+  domain              String
+  status              String   @default("COMPLETED")
+  scoreTechnical      Int      @default(0)
+  scoreOnPage         Int      @default(0)
+  scoreAiReadiness    Int      @default(0)
+  findingsJson        String   @default("[]")
+  manualChecklistJson String   @default("[]")
+  requesterEmail      String   @default("")
+  createdAt           DateTime @default(now())
+}
+
+model BudgetRule {
+  id            String  @id @default(cuid())
+  serviceSlug   String  @unique
+  serviceName   String
+  category      String
+  minMonthlyInr Int
+  maxMonthlyInr Int
+  minMonthlyUsd Int
+  maxMonthlyUsd Int
+  description   String
+  active        Boolean @default(true)
+  sortOrder     Int     @default(0)
+}
+
+model AiInteractionLog {
+  id               String   @id @default(cuid())
+  feature          String
+  sessionHash      String
+  promptSummary    String
+  responseSummary  String
+  estimatedTokens  Int      @default(0)
+  flaggedForReview Boolean  @default(false)
+  createdAt        DateTime @default(now())
+}

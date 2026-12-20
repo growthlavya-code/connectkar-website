@@ -1,26 +1,157 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: #FAF9F6;
+  --color-surface: #FFFFFF;
+  --color-surface-warm: #F3F1EB;
+  --color-ink: #111214;
+  --color-ink-muted: #52565E;
+  --color-ink-subtle: #767B84;
+  --color-hairline: #E5E3DC;
+  --color-accent: #D94326;
+  --color-accent-hover: #B8351C;
+  --color-forest: #0F4C45;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: #FAF9F6;
+  color: #111214;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #FAF9F6;
+  color: #111214;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+*:focus-visible {
+  outline: 2px solid #D94326;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Editorial Article Prose */
+.ck-prose {
+  color: #24262B;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+.ck-prose h2 {
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #111214;
+  margin-top: 2.5rem;
+  margin-bottom: 0.9rem;
+  line-height: 1.25;
+}
+
+.ck-prose h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111214;
+  margin-top: 1.8rem;
+  margin-bottom: 0.65rem;
+}
+
+.ck-prose p {
+  margin-bottom: 1.2rem;
+}
+
+.ck-prose ul,
+.ck-prose ol {
+  margin-bottom: 1.4rem;
+  padding-left: 1.4rem;
+}
+
+.ck-prose ul {
+  list-style-type: disc;
+}
+
+.ck-prose ol {
+  list-style-type: decimal;
+}
+
+.ck-prose li {
+  margin-bottom: 0.5rem;
+}
+
+.ck-prose blockquote {
+  border-left: 3px solid #D94326;
+  padding-left: 1.25rem;
+  margin: 1.75rem 0;
+  font-style: italic;
+  color: #3D4148;
+}
+
+.ck-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.75rem 0;
+  font-size: 0.94rem;
+  background: #FFFFFF;
+  border: 1px solid #E5E3DC;
+}
+
+.ck-prose th {
+  text-align: left;
+  background: #F3F1EB;
+  color: #111214;
+  font-weight: 600;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #E5E3DC;
+}
+
+.ck-prose td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #E5E3DC;
+  vertical-align: top;
+}
+
+.ck-prose code {
+  background: #F3F1EB;
+  padding: 0.15rem 0.38rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+.ck-prose a {
+  color: #D94326;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Tiptap editor content styling */
+.ProseMirror {
+  min-height: 360px;
+  outline: none;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  color: #9ca3af;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
 }

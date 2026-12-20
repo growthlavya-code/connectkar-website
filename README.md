@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ConnectKar — Corporate Website, SEO/AEO/GEO Platform, AI Tools & Admin CRM/CMS
 
-## Getting Started
+Production-ready **Next.js App Router + TypeScript + Tailwind CSS + Prisma** corporate acquisition platform for **ConnectKar**.
 
-First, run the development server:
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/import?s=https://github.com/growthlavya-code/connectkar-website)
+
+## Key Modules
+
+- **Public Agency Website**: Editorial 10-section Homepage, Service Mega Menu, 12+ dedicated Service Pages (Core Marketing + AI Search Optimization GEO/AEO/LLMO Hub + India Market Entry), Priority India City Pages (Mumbai, Bengaluru, Chennai, Delhi NCR, Hyderabad, Pune), International Hub & Country Pages (US, UK, UAE, Canada, Australia, Singapore), Industries, Case Studies, Insights Blog, Emerging Marketing Glossary, FAQs, Contact, Proposal & Consultation booking.
+- **Technical SEO & Automatic XML Sitemap Engine**: Modular dynamic sitemaps (`/sitemap.xml` + `/sitemaps/*.xml`), dynamic `robots.txt` separating AI search bots from training bots, optional `/llms.txt`, dynamic Open Graph images (`/api/og`), and JSON-LD entity graphs.
+- **Interactive AI Experience**: Grounded AI Marketing Consultant widget, SSRF-safe public Website Marketing Audit (`/tools/website-audit`), DB-driven Marketing Budget Estimator (`/tools/budget-estimator`), and AI Project Brief Generator (`/tools/brief-generator`).
+- **Shopify-Inspired Admin Panel & Standalone CRM (`/admin`)**:
+  - 9-role RBAC authentication (`/admin/login`)
+  - Kanban + Table CRM Pipeline, duplicate merge, Clients, Automation Rules, CSV export & real CRM Reports
+  - Tiptap Blog CMS with revision history, editorial workflow, Google SERP preview, auto-301 redirects on slug change, and AI Writing Assistant
+  - SEO Health Audit, Bulk Metadata Editor, Redirect Manager, Sitemap Manager, Services/Markets/Work Managers, and Website Settings.
+
+## Local Development
 
 ```bash
+npm install
+cp .env.example .env
+npx prisma db push
+npm run db:seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Default seeded dev admin login at `/admin/login`:
+- **Email**: `admin@connectkar.com`
+- **Password**: `ConnectKar@2026` *(change immediately in production)*
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production Deployment on Vercel + PostgreSQL
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Because ConnectKar includes server-side APIs, CRM database persistence, and RBAC authentication, deploy on **Vercel** (not static GitHub Pages):
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Switch Prisma to PostgreSQL:
+   ```bash
+   cp prisma/schema.postgresql.prisma prisma/schema.prisma
+   ```
+2. Import `growthlavya-code/connectkar-website` in [Vercel](https://vercel.com/new/import?s=https://github.com/growthlavya-code/connectkar-website) and attach a PostgreSQL database (Neon, Supabase, or Vercel Postgres).
+3. Add environment variables in Vercel Project Settings:
+   - `DATABASE_URL`
+   - `NEXT_PUBLIC_SITE_URL` (e.g. `https://connectkar.com`)
+   - `AUTH_SECRET` (32+ random characters)
+4. Run initial schema push & seed against production DB:
+   ```bash
+   npx prisma db push && npm run db:seed
+   ```
