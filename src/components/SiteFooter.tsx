@@ -129,15 +129,16 @@ export function SiteFooter({ settings }: SiteFooterProps) {
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
             <div>
-              <h3 className="text-lg font-medium text-white">Capabilities</h3>
+              <h3 className="text-lg font-medium text-white">AI-Led Capabilities</h3>
               <ul className="mt-4 space-y-2.5 text-sm text-white/70">
-                <li><Link href="/services/digital-marketing" className="hover:text-[#ADFF1C]">Digital Marketing</Link></li>
-                <li><Link href="/services/brand-strategy" className="hover:text-[#ADFF1C]">Brand Strategy</Link></li>
-                <li><Link href="/services/search-engine-optimization" className="hover:text-[#ADFF1C]">Technical &amp; Local SEO</Link></li>
+                <li><Link href="/services/ai-marketing-strategy" className="hover:text-[#ADFF1C]">AI Marketing Strategy</Link></li>
+                <li><Link href="/services/ai-lead-generation" className="hover:text-[#ADFF1C]">AI B2B Lead Generation</Link></li>
                 <li><Link href="/services/ai-search-optimization" className="hover:text-[#ADFF1C]">AI Search (GEO &amp; AEO)</Link></li>
-                <li><Link href="/services/performance-marketing" className="hover:text-[#ADFF1C]">Performance Marketing</Link></li>
-                <li><Link href="/services/website-design-nextjs" className="hover:text-[#ADFF1C]">Next.js Development</Link></li>
-                <li><Link href="/services/ai-agents-automation" className="hover:text-[#ADFF1C]">AI Agents &amp; Automation</Link></li>
+                <li><Link href="/services/ai-agents-automation" className="hover:text-[#ADFF1C]">AI Agents &amp; Workflows</Link></li>
+                <li><Link href="/services/whatsapp-ai-chatbots" className="hover:text-[#ADFF1C]">WhatsApp AI Chatbots</Link></li>
+                <li><Link href="/services/performance-marketing" className="hover:text-[#ADFF1C]">AI Performance Marketing</Link></li>
+                <li><Link href="/services/website-design-nextjs" className="hover:text-[#ADFF1C]">Next.js Web Engineering</Link></li>
+                <li><Link href="/services" className="text-[#ADFF1C] hover:underline">View All 24 Services →</Link></li>
               </ul>
             </div>
 

@@ -16,9 +16,9 @@ export const revalidate = 300;
 export async function generateMetadata() {
   const settings = await getSiteSettings();
   return buildMetadata({
-    title: `${settings.brandName} | Marketing, Branding, SEO & AI Growth Agency`,
+    title: `${settings.brandName} | AI-Led Marketing & Lead Generation Agency`,
     description:
-      "ConnectKar is an India-based marketing, advertising, branding, technical SEO, and AI growth agency serving Mumbai, Bengaluru, Chennai, and international markets.",
+      "ConnectKar is India's AI-led marketing, lead generation, SEO/GEO, and automation agency helping businesses grow across Mumbai, Bengaluru, Chennai, and global markets.",
     path: "/",
   });
 }
@@ -67,14 +67,14 @@ export default async function HomePage() {
     ]);
 
   const waHref = `https://wa.me/${settings.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-    "Hello ConnectKar, I would like to discuss a marketing or growth engagement."
+    "Hello ConnectKar, I would like to discuss an AI-led marketing or lead generation engagement."
   )}`;
 
   const totalCapabilities = categories.reduce((acc, c) => acc + c.services.length, 0);
 
   return (
     <div className="bg-[#FFFFFF]">
-      {/* SECTION 1: SEOX DARK TEXTURED HERO WITH INLINE WEBSITE AUDIT */}
+      {/* SECTION 1: SEOX DARK TEXTURED HERO — AI-LED MARKETING AGENCY PRIORITY */}
       <section className="seox-dark-canvas relative overflow-hidden pb-20 pt-14 text-white lg:min-h-[820px] lg:pb-24 lg:pt-20">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -82,7 +82,7 @@ export default async function HomePage() {
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2.5 text-sm font-medium uppercase tracking-[0.08em] text-[#ADFF1C] sm:text-base">
                 <SeoxSparkIcon className="h-4 w-4 text-[#ADFF1C]" />
-                <span>Marketing • SEO • AEO • GEO • AI Growth Agency</span>
+                <span>India&apos;s AI-Led Marketing &amp; Lead Generation Agency</span>
               </div>
 
               <h1 className="mt-5 text-[2.65rem] font-semibold leading-[1.12] tracking-[-0.025em] text-white sm:text-[3.5rem] lg:text-[4rem] lg:leading-[1.14]">
@@ -102,8 +102,14 @@ export default async function HomePage() {
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/work"
+                  href="/services/ai-lead-generation"
                   className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white transition-all hover:border-[#ADFF1C] hover:text-[#ADFF1C]"
+                >
+                  AI Lead Generation
+                </Link>
+                <Link
+                  href="/work"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-sm font-medium text-white/80 transition-all hover:border-white hover:text-white"
                 >
                   {settings.heroSecondaryCta}
                 </Link>
@@ -111,6 +117,12 @@ export default async function HomePage() {
 
               {/* Factual Architectural Counters (Real DB Counts — Zero Fabricated Metrics) */}
               <div className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-white/10 pt-8">
+                <div>
+                  <p className="text-3xl font-semibold tracking-tight text-[#ADFF1C] sm:text-5xl">
+                    {totalCapabilities}
+                  </p>
+                  <p className="mt-1.5 text-xs text-white/70 sm:text-sm">AI &amp; Growth Services</p>
+                </div>
                 <div>
                   <p className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
                     {locations.length}+
@@ -123,12 +135,6 @@ export default async function HomePage() {
                   </p>
                   <p className="mt-1.5 text-xs text-white/70 sm:text-sm">Global Client Markets</p>
                 </div>
-                <div>
-                  <p className="text-3xl font-semibold tracking-tight text-[#ADFF1C] sm:text-5xl">
-                    {totalCapabilities}
-                  </p>
-                  <p className="mt-1.5 text-xs text-white/70 sm:text-sm">Core &amp; AI Capabilities</p>
-                </div>
               </div>
             </div>
 
@@ -138,7 +144,7 @@ export default async function HomePage() {
                 <div className="relative aspect-square w-full overflow-hidden rounded-full border-[10px] border-white/10 bg-[#151820] shadow-2xl">
                   <Image
                     src="/images/hero-studio.jpg"
-                    alt="Sunlit ConnectKar strategy and creative direction studio table with editorial layout proofs"
+                    alt="Sunlit ConnectKar AI-led marketing and strategy studio workspace"
                     fill
                     priority
                     sizes="(max-width: 1024px) 90vw, 460px"
@@ -149,10 +155,10 @@ export default async function HomePage() {
                 {/* Floating SEOX-style Accent Capability Badges */}
                 <div className="absolute -right-2 top-8 rounded-full border border-white/15 bg-[#090B0E]/90 px-4 py-2.5 text-xs font-semibold text-white shadow-xl backdrop-blur-md">
                   <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-[#ADFF1C]" />
-                  GEO &amp; AEO Native
+                  AI Agents &amp; Lead Gen
                 </div>
                 <div className="absolute -left-2 bottom-10 rounded-full border border-white/15 bg-white px-4 py-2.5 text-xs font-semibold text-[#090B0E] shadow-xl">
-                  Mumbai • Bengaluru • Chennai • Global
+                  GEO • AEO • SEO • CRM Native
                 </div>
               </div>
             </div>
@@ -167,20 +173,18 @@ export default async function HomePage() {
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 text-base font-medium text-[#090B0E]">
                 <SeoxSparkIcon className="h-4 w-4 text-[#090B0E]" />
-                <span>About {settings.brandName}</span>
+                <span>Why an AI-Led Agency?</span>
               </div>
               <h2 className="mt-3 text-3xl font-semibold leading-[1.16] tracking-[-0.02em] text-[#090B0E] sm:text-[2.75rem]">
-                {settings.positioning}
+                Human Strategy Accelerated By Governed AI Systems
               </h2>
             </div>
             <div className="lg:col-span-5">
               <p className="text-base leading-relaxed text-[#3D4C5E]">
-                ConnectKar unifies commercial strategy, art-directed branding, technical SEO,
-                AI search optimization, paid acquisition, and governed automation into one
-                accountable growth platform.
+                {settings.positioning}
               </p>
-              <Link href="/about" className="seox-btn-lime mt-6 px-7 py-3.5 text-sm">
-                Work With Us
+              <Link href="/services/ai-marketing-strategy" className="seox-btn-lime mt-6 px-7 py-3.5 text-sm">
+                Explore AI Marketing Strategy
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
@@ -193,13 +197,13 @@ export default async function HomePage() {
                 <p className="font-mono text-xs uppercase tracking-wider text-[#ADFF1C]">
                   Pillar 01
                 </p>
-                <h3 className="mt-3 text-2xl font-semibold">Strategy Before Spend</h3>
+                <h3 className="mt-3 text-2xl font-semibold">AI-Led Lead Acquisition</h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-white/75">
-                  Commercial diagnostics, ICP clarity, and funnel audits before scaling paid media
-                  or content investment.
+                  Intent-mapped B2B &amp; D2C funnels, CRO landing systems, and instant WhatsApp &amp;
+                  CRM lead qualification built around qualified pipeline.
                 </p>
               </div>
-              <p className="mt-8 text-right text-3xl font-semibold text-white/90">01 / GTM</p>
+              <p className="mt-8 text-right text-3xl font-semibold text-white/90">AI Lead Gen</p>
             </div>
 
             <div className="seox-dark-card-crimson seox-card-hover flex min-h-[300px] flex-col justify-between rounded-[9px] p-8 text-white">
@@ -207,13 +211,13 @@ export default async function HomePage() {
                 <p className="font-mono text-xs uppercase tracking-wider text-[#ADFF1C]">
                   Pillar 02
                 </p>
-                <h3 className="mt-3 text-2xl font-semibold">Engineering-Grade Search &amp; AI</h3>
+                <h3 className="mt-3 text-2xl font-semibold">AI Search (GEO/AEO) + Agents</h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-white/75">
-                  Server-rendered Next.js, JSON-LD entity graphs, AEO answer hubs, GEO crawler
-                  governance, and Core Web Vitals speed.
+                  Entity SEO for Google AI Overviews, ChatGPT &amp; Perplexity paired with governed AI
+                  agents, RAG assistants, and automated workflows.
                 </p>
               </div>
-              <p className="mt-8 text-right text-3xl font-semibold text-white/90">SEO + GEO</p>
+              <p className="mt-8 text-right text-3xl font-semibold text-white/90">GEO + Agents</p>
             </div>
 
             <div className="seox-dark-card-dual seox-card-hover flex min-h-[340px] flex-col justify-between rounded-[9px] p-8 text-white">
@@ -221,10 +225,10 @@ export default async function HomePage() {
                 <p className="font-mono text-xs uppercase tracking-wider text-[#ADFF1C]">
                   Pillar 03
                 </p>
-                <h3 className="mt-3 text-2xl font-semibold">Radical Commercial Honesty</h3>
+                <h3 className="mt-3 text-2xl font-semibold">Human Oversight &amp; 100% Ownership</h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-white/75">
-                  No artificial ranking guarantees, zero fabricated metrics or fake offices, and
-                  100% client ownership of all ad accounts, analytics, and code.
+                  No artificial ranking guarantees, no unverified AI slop, explicit human approval
+                  gates on automations, and 100% client ownership of data &amp; code.
                 </p>
               </div>
               <p className="mt-8 text-right text-3xl font-semibold text-[#ADFF1C]">100% Owned</p>
@@ -233,24 +237,24 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 3: OUR SERVICES (#F4F4F4 — ASYMMETRIC SPLIT HEADER + 3x2 LIME-HOVER CARDS) */}
+      {/* SECTION 3: OUR SERVICES (#F4F4F4 — AI-LED FIRST + ALL 24 SERVICES) */}
       <section className="bg-[#F4F4F4] py-20 lg:py-24">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
           <div className="mb-14 grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 text-base font-medium text-[#090B0E]">
                 <SeoxSparkIcon className="h-4 w-4 text-[#090B0E]" />
-                <span>Our Services</span>
+                <span>AI-Led Services &amp; Capabilities ({totalCapabilities})</span>
               </div>
               <h2 className="mt-3 text-3xl font-semibold leading-[1.16] tracking-[-0.02em] text-[#090B0E] sm:text-[2.75rem]">
-                Human Strategy Paired With Modern AI &amp; Search Engineering
+                Full-Stack AI Marketing, Search, Automation &amp; Growth Services
               </h2>
               <p className="mt-4 text-base leading-relaxed text-[#3D4C5E]">
-                Every service is grouped around measurable acquisition outcomes, clearly labeled by
-                delivery readiness (Confirmed vs. Pilot) and managed live from our CMS.
+                Start with our priority AI marketing, lead generation, GEO/AEO, and chatbot
+                automation stack—or filter across all {categories.length} strategic pillars.
               </p>
               <Link href="/services" className="seox-btn-lime mt-7 px-7 py-3.5 text-sm">
-                Explore All Services
+                Explore All {totalCapabilities} Services
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>

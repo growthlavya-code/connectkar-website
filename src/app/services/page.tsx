@@ -9,9 +9,9 @@ export const revalidate = 600;
 
 export async function generateMetadata() {
   return buildMetadata({
-    title: "Our Services — Marketing, Branding, SEO & AI Growth | ConnectKar",
+    title: "AI-Led Marketing, SEO, GEO & Automation Services | ConnectKar",
     description:
-      "Explore ConnectKar's confirmed and pilot marketing services: brand strategy, technical SEO, AI Search Optimization (GEO & AEO), paid media, Next.js web engineering, and AI automation.",
+      "Explore ConnectKar's 24 AI-led marketing, B2B lead generation, GEO/AEO, AI agent automation, WhatsApp chatbot, CRO, and Next.js engineering services.",
     path: "/services",
   });
 }
@@ -40,10 +40,10 @@ export default async function ServicesPage() {
 
       <div className="max-w-3xl">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
-          Capabilities &amp; Practice Areas
+          AI-Led Capabilities &amp; Practice Areas
         </p>
         <h1 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-[#090B0E] sm:text-6xl">
-          Marketing, creative, and AI systems organized around commercial outcomes.
+          AI-led marketing, automation, and growth systems built for pipeline.
         </h1>
         <p className="mt-5 text-base leading-relaxed text-[#3D4C5E]">
           All services published below are managed live from ConnectKar&apos;s CMS and clearly

@@ -18,20 +18,33 @@ export interface InteractiveCategory {
   }>;
 }
 
+const AI_PRIORITY_SLUGS = [
+  "ai-marketing-strategy",
+  "ai-lead-generation",
+  "ai-search-optimization",
+  "ai-agents-automation",
+  "whatsapp-ai-chatbots",
+  "performance-marketing",
+];
+
 export function HomeServicesInteractive({
   categories,
 }: {
   categories: InteractiveCategory[];
 }) {
-  const [activeId, setActiveId] = useState<string>("ALL");
+  const [activeId, setActiveId] = useState<string>("AI_PRIORITY");
 
   const allServices = categories.flatMap((c) =>
     c.services.map((s) => ({ ...s, categoryName: c.name }))
   );
 
   const visibleServices =
-    activeId === "ALL"
-      ? allServices.slice(0, 6)
+    activeId === "AI_PRIORITY"
+      ? AI_PRIORITY_SLUGS.map((slug) => allServices.find((s) => s.slug === slug)).filter(
+          (x): x is (typeof allServices)[number] => Boolean(x)
+        )
+      : activeId === "ALL_SERVICES"
+      ? allServices
       : (categories.find((c) => c.id === activeId)?.services || []).map((s) => ({
           ...s,
           categoryName: categories.find((c) => c.id === activeId)?.name || "",
@@ -39,20 +52,20 @@ export function HomeServicesInteractive({
 
   return (
     <div className="space-y-8">
-      {/* Category Pill Tabs */}
+      {/* Category Pill Tabs — AI-Led Stack First */}
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter services by practice area">
         <button
           type="button"
           role="tab"
-          aria-selected={activeId === "ALL"}
-          onClick={() => setActiveId("ALL")}
+          aria-selected={activeId === "AI_PRIORITY"}
+          onClick={() => setActiveId("AI_PRIORITY")}
           className={`rounded-full px-5 py-2.5 text-xs font-semibold transition-all ${
-            activeId === "ALL"
+            activeId === "AI_PRIORITY"
               ? "bg-[#090B0E] text-[#ADFF1C]"
               : "bg-white text-[#3D4C5E] hover:bg-[#ADFF1C] hover:text-[#090B0E]"
           }`}
         >
-          Featured Core &amp; AI (6)
+          ★ AI-Led Growth Stack (Top 6)
         </button>
         {categories.map((cat) => {
           const isSelected = cat.id === activeId;
@@ -73,6 +86,19 @@ export function HomeServicesInteractive({
             </button>
           );
         })}
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeId === "ALL_SERVICES"}
+          onClick={() => setActiveId("ALL_SERVICES")}
+          className={`rounded-full border border-[#090B0E]/20 px-5 py-2.5 text-xs font-semibold transition-all ${
+            activeId === "ALL_SERVICES"
+              ? "bg-[#090B0E] text-[#ADFF1C]"
+              : "bg-white text-[#090B0E] hover:bg-[#ADFF1C]"
+          }`}
+        >
+          View All ({allServices.length})
+        </button>
       </div>
 
       {/* SEOX 3x2 White Cards with 34px Numbered Circles Turning #ADFF1C on Hover */}

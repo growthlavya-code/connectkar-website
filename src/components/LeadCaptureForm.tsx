@@ -13,17 +13,20 @@ interface LeadCaptureFormProps {
 }
 
 const SERVICE_OPTIONS = [
-  "Full-Funnel Digital Marketing",
-  "Marketing & GTM Strategy",
-  "Brand Strategy & Identity",
-  "Technical & Local SEO",
+  "AI Marketing Strategy",
+  "AI-Powered B2B Lead Generation",
   "AI Search Optimization (GEO & AEO)",
-  "Performance Marketing (Google & Meta)",
-  "Social Media & Creator Marketing",
-  "Website Design & Next.js Development",
+  "AI Agents & Workflow Automation",
+  "WhatsApp AI Chatbots",
+  "CRM & Sales Automation",
+  "AI-Powered Performance Ads (Google & Meta)",
+  "Technical & Local SEO",
+  "Conversion Rate Optimization (CRO)",
+  "Website Design & Next.js Engineering",
+  "E-Commerce & Shopify Growth",
+  "Brand Strategy & Identity",
   "India Market Entry Marketing",
-  "AI Agents & Business Automation",
-  "AI Creative & Production Studio",
+  "AI Creative & Video Studio",
 ];
 
 const BUDGET_OPTIONS = [

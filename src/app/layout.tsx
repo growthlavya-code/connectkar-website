@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(siteUrl),
     title: {
-      default: `${settings.brandName} | Marketing, Branding, SEO & AI Growth Agency in India`,
+      default: `${settings.brandName} | AI-Led Marketing, SEO, GEO & Automation Agency`,
       template: `%s`,
     },
     description: settings.positioning,

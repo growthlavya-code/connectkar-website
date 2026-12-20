@@ -248,27 +248,27 @@ export function SiteHeader({ brandName, logoUrl, serviceGroups }: SiteHeaderProp
         </button>
       </div>
 
-      {/* Desktop Service Mega Menu */}
+      {/* Desktop Service Mega Menu — 7 AI & Growth Categories (24 Services) */}
       {megaOpen && (
-        <div className="hidden border-t border-white/10 bg-[#12151B] text-white shadow-2xl lg:block">
-          <div className="mx-auto max-w-[1320px] px-8 py-9">
-            <div className="grid grid-cols-3 gap-x-10 gap-y-8">
+        <div className="hidden max-h-[78vh] overflow-y-auto border-t border-white/10 bg-[#12151B] text-white shadow-2xl lg:block">
+          <div className="mx-auto max-w-[1320px] px-8 py-8">
+            <div className="grid grid-cols-4 gap-x-8 gap-y-7">
               {serviceGroups.map((group) => (
                 <div key={group.categoryName}>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#ADFF1C]">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.11em] text-[#ADFF1C]">
                     {group.categoryName}
                   </p>
-                  <ul className="mt-3 space-y-2.5">
+                  <ul className="mt-2.5 space-y-2">
                     {group.items.map((svc) => (
                       <li key={svc.slug}>
                         <Link
                           href={`/services/${svc.slug}`}
                           onClick={() => setMegaOpen(false)}
-                          className="group flex items-center justify-between text-[0.9375rem] font-medium text-white/85 transition-colors hover:text-[#ADFF1C]"
+                          className="group flex items-center justify-between text-[0.875rem] font-medium text-white/85 transition-colors hover:text-[#ADFF1C]"
                         >
                           <span>{svc.shortTitle}</span>
                           {svc.capabilityStatus === "PILOT" && (
-                            <span className="rounded-full border border-white/15 px-2 py-0.5 font-mono text-[10px] uppercase text-white/60">
+                            <span className="rounded-full border border-white/15 px-1.5 py-0.5 font-mono text-[9px] uppercase text-white/60">
                               Pilot
                             </span>
                           )}
