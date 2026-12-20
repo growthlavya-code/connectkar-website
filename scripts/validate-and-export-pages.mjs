@@ -95,6 +95,8 @@ export default nextConfig;
         txt = txt.replace(/export const dynamic = "force-dynamic";\n?/g, "");
         txt = txt.replace(/src="\/images\//g, `src="${basePath}/images/`);
         txt = txt.replace(/image:\s*"\/images\//g, `image: "${basePath}/images/`);
+        txt = txt.replace(/src:\s*"\/images\//g, `src: "${basePath}/images/`);
+        txt = txt.replace(/img:\s*"\/images\//g, `img: "${basePath}/images/`);
         txt = txt.replace(
           /src=\{cs\.coverImage\}/g,
           `src={cs.coverImage.startsWith("/images/") ? "${basePath}" + cs.coverImage : cs.coverImage}`

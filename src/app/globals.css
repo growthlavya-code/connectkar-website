@@ -138,6 +138,41 @@ body {
   box-shadow: 0 12px 34px rgba(9, 11, 14, 0.08);
 }
 
+/* Kinetic Marquee Ticker */
+@keyframes ck-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes ck-marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.ck-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ck-marquee 34s linear infinite;
+}
+
+.ck-marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: ck-marquee-reverse 38s linear infinite;
+}
+
+.ck-marquee-track:hover,
+.ck-marquee-track-reverse:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ck-marquee-track,
+  .ck-marquee-track-reverse {
+    animation: none;
+  }
+}
+
 /* Editorial Article Prose */
 .ck-prose {
   color: #3D4C5E;
