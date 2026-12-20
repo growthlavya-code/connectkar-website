@@ -1,8 +1,9 @@
 import { prisma } from "@/lib/prisma";
 import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { BudgetEstimatorClient } from "@/components/BudgetEstimatorClient";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
+import { LimeCtaBand } from "@/components/LimeCtaBand";
 
 export const revalidate = 600;
 
@@ -28,24 +29,33 @@ export default async function BudgetEstimatorPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-[1360px] px-5 py-14 sm:px-8 lg:py-20">
+    <div className="bg-white text-[#090B0E]">
       <JsonLd data={buildBreadcrumbJsonLd(crumbs)} />
-      <Breadcrumbs items={crumbs} />
 
-      <div className="mb-10 max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
-          Indicative Investment Planner
-        </p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-[-0.035em] text-[#090B0E] sm:text-5xl">
-          Marketing Budget Estimator
-        </h1>
-        <p className="mt-4 text-base text-[#3D4C5E]">
-          Explore transparent indicative investment ranges managed from ConnectKar&apos;s approved
-          pricing rules—for Indian growth companies and international partners.
-        </p>
-      </div>
+      <PageHeroBanner
+        crumbs={crumbs}
+        eyebrow="Indicative Investment Planner"
+        badge="INR & USD"
+        title="Marketing Budget Estimator."
+        subtitle="Transparent monthly ranges driven by ConnectKar's admin-approved pricing rules."
+        image="/images/performance-studio.jpg"
+        imageAlt="Minimalist podiums representing clear investment planning"
+      />
 
-      <BudgetEstimatorClient rules={rules} />
+      <section className="bg-[#F4F4F4] py-14 lg:py-20">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <BudgetEstimatorClient rules={rules} />
+        </div>
+      </section>
+
+      <LimeCtaBand
+        title="Need A Custom Proposal With Exact Milestones?"
+        subtitle="Share your target channels and we'll prepare a scoped roadmap."
+        primaryLabel="Request a Proposal"
+        primaryHref="/request-proposal"
+        secondaryLabel="Book a Strategy Call"
+        secondaryHref="/book-consultation"
+      />
     </div>
   );
 }

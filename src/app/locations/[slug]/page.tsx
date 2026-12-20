@@ -1,12 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight, Check, MapPin } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildMetadata } from "@/lib/seo";
 import { safeJsonParse } from "@/lib/utils";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { assetPath, getVisualForService } from "@/lib/visuals";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadCaptureForm } from "@/components/LeadCaptureForm";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
+import { SeoxSparkIcon } from "@/components/BrandMark";
 
 export const revalidate = 600;
 
@@ -49,148 +52,185 @@ export default async function LocationDetailPage({
   ];
 
   return (
-    <div className="mx-auto max-w-[1360px] px-5 py-14 sm:px-8 lg:py-20">
+    <div className="bg-white text-[#090B0E]">
       <JsonLd data={[buildBreadcrumbJsonLd(crumbs), buildFaqJsonLd(faqs)]} />
-      <Breadcrumbs items={crumbs} />
 
-      <div className="grid gap-10 border-b border-[#E5E7EB] pb-14 lg:grid-cols-12">
-        <div className="lg:col-span-8">
-          <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.14em]">
-            <span className="inline-flex items-center gap-1.5 text-[#BD3F3D]">
-              <MapPin className="h-3.5 w-3.5" />
-              {loc.city}, {loc.state}
-            </span>
-            <span className="border border-[#E5E7EB] bg-white px-2.5 py-0.5 text-[#090B0E]">
-              Served Market • {loc.serviceModel} Delivery
-            </span>
-          </div>
-          <h1 className="mt-4 text-4xl font-semibold leading-[1.07] tracking-[-0.035em] text-[#090B0E] sm:text-5xl">
-            {loc.headline}
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#3D4C5E]">{loc.intro}</p>
-        </div>
+      <PageHeroBanner
+        crumbs={crumbs}
+        eyebrow={`${loc.city}, ${loc.state}`}
+        badge={`Served Market • ${loc.serviceModel} Delivery`}
+        title={loc.headline}
+        subtitle={loc.intro}
+        image="/images/india-global.jpg"
+        imageAlt={`ConnectKar AI-led marketing and growth delivery for ${loc.city} businesses`}
+        metaPills={industries.slice(0, 4)}
+        primaryCta={{ label: `Book ${loc.city} Strategy Call`, href: "#enquire" }}
+        secondaryCta={{ label: "Explore 24 Services", href: "/services" }}
+      />
 
-        <div className="border border-[#E5E7EB] bg-white p-6 lg:col-span-4">
-          <p className="font-mono text-xs uppercase tracking-wider text-[#64748B]">
-            Service Availability
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-[#3D4C5E]">
+      {/* Transparent Service Availability Banner */}
+      <div className="border-b border-[#E5E7EB] bg-[#F4F4F4] py-4">
+        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-3 px-5 text-xs font-medium text-[#3D4C5E] sm:px-8">
+          <span className="inline-flex items-center gap-2 text-[#090B0E]">
+            <MapPin className="h-4 w-4 text-[#BD3F3D]" />
             {loc.officeAddress ? (
               <>Verified Office: {loc.officeAddress}</>
             ) : (
               <>
-                ConnectKar serves {loc.city} businesses via structured{" "}
-                <strong className="text-[#090B0E]">{loc.serviceModel.toLowerCase()}</strong>{" "}
-                collaboration with dedicated senior pods—without claiming an unverified physical
-                branch office.
+                <strong>Served Market Disclosure:</strong> ConnectKar serves {loc.city} businesses
+                through dedicated {loc.serviceModel.toLowerCase()} pods — without claiming an
+                unverified physical branch office.
               </>
             )}
-          </p>
-          <div className="mt-5 border-t border-[#E5E7EB] pt-4">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
-              Key {loc.city} Industries
-            </p>
-            <div className="mt-2.5 flex flex-wrap gap-1.5">
-              {industries.map((i) => (
-                <span
-                  key={i}
-                  className="border border-[#E5E7EB] bg-[#F4F4F4] px-2.5 py-1 text-xs text-[#090B0E]"
-                >
-                  {i}
-                </span>
-              ))}
+          </span>
+        </div>
+      </div>
+
+      {/* Challenges vs Local Market Playbook */}
+      <section className="py-16 lg:py-20">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="rounded-[16px] bg-[#090B0E] p-7 text-white sm:p-9">
+              <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#ADFF1C]">
+                <SeoxSparkIcon className="h-3.5 w-3.5" />
+                {loc.city} Market Friction
+              </span>
+              <h2 className="mt-3 text-2xl font-bold tracking-[-0.025em] sm:text-3xl">
+                Challenges Unique To {loc.city}.
+              </h2>
+              <ul className="mt-6 space-y-3">
+                {challenges.map((c, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3 rounded-[10px] border border-white/10 bg-white/[0.04] p-4 text-sm text-white/85"
+                  >
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#ADFF1C] font-mono text-[11px] font-bold text-[#090B0E]">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span>{c}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-[16px] border border-[#E5E7EB] bg-[#F4F4F4] p-7 sm:p-9">
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#BD3F3D]">
+                Local Playbook
+              </span>
+              <h2 className="mt-3 text-2xl font-bold tracking-[-0.025em] text-[#090B0E] sm:text-3xl">
+                How We Win In {loc.city}.
+              </h2>
+              <ul className="mt-6 space-y-3">
+                {considerations.map((c, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3 rounded-[10px] border border-[#E5E7EB] bg-white p-4 text-sm font-medium text-[#090B0E]"
+                  >
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#090B0E] text-[#ADFF1C]">
+                      <Check className="h-3 w-3" />
+                    </span>
+                    <span>{c}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div className="grid gap-10 border-b border-[#E5E7EB] py-14 lg:grid-cols-2">
-        <div>
-          <h2 className="text-2xl font-semibold tracking-[-0.025em] text-[#090B0E]">
-            Marketing challenges unique to {loc.city}
-          </h2>
-          <ul className="mt-5 space-y-3.5 text-sm leading-relaxed text-[#3D4C5E]">
-            {challenges.map((c, idx) => (
-              <li key={idx} className="border-l-2 border-[#090B0E] bg-white p-4">
-                {c}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="text-2xl font-semibold tracking-[-0.025em] text-[#090B0E]">
-            Local market considerations
-          </h2>
-          <ul className="mt-5 space-y-3.5 text-sm leading-relaxed text-[#3D4C5E]">
-            {considerations.map((c, idx) => (
-              <li key={idx} className="border border-[#E5E7EB] bg-white p-4">
-                {c}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
+      {/* Image-First Available Services */}
       {services.length > 0 && (
-        <div className="border-b border-[#E5E7EB] py-14">
-          <h2 className="text-2xl font-semibold tracking-[-0.025em] text-[#090B0E]">
-            Available services for {loc.city} companies
-          </h2>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((svc) => (
-              <Link
-                key={svc.id}
-                href={`/services/${svc.slug}`}
-                className="group border border-[#E5E7EB] bg-white p-6 hover:border-[#090B0E]"
-              >
-                <div className="flex items-center justify-between">
-                  <h3 className="text-base font-semibold text-[#090B0E] group-hover:text-[#BD3F3D]">
-                    {svc.shortTitle}
-                  </h3>
-                  <ArrowUpRight className="h-4 w-4 text-[#9CA0A8]" />
-                </div>
-                <p className="mt-2 text-xs leading-relaxed text-[#3D4C5E]">{svc.summary}</p>
-              </Link>
-            ))}
+        <section className="bg-[#F4F4F4] py-16 lg:py-20">
+          <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+            <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
+              Capabilities In {loc.city}
+            </span>
+            <h2 className="mt-2 text-2xl font-bold tracking-[-0.03em] text-[#090B0E] sm:text-3xl">
+              Available Services For {loc.city} Teams.
+            </h2>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {services.map((svc) => {
+                const visual = getVisualForService(svc.slug);
+                return (
+                  <Link
+                    key={svc.id}
+                    href={`/services/${svc.slug}`}
+                    className="seox-card-hover group overflow-hidden rounded-[14px] border border-[#E5E7EB] bg-white"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#090B0E]">
+                      <Image
+                        src={assetPath(visual.src)}
+                        alt={visual.alt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#090B0E] transition-colors group-hover:bg-[#ADFF1C]">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                    </div>
+                    <div className="p-5">
+                      <h3 className="text-lg font-bold text-[#090B0E] group-hover:text-[#BD3F3D]">
+                        {svc.shortTitle}
+                      </h3>
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#4B5563]">
+                        {svc.summary}
+                      </p>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        </section>
       )}
 
+      {/* FAQs */}
       {faqs.length > 0 && (
-        <div className="border-b border-[#E5E7EB] py-14">
-          <h2 className="text-2xl font-semibold text-[#090B0E]">{loc.city} FAQs</h2>
-          <div className="mt-6 divide-y divide-[#E5E7EB] border-t border-[#E5E7EB]">
-            {faqs.map((f, idx) => (
-              <div key={idx} className="py-5">
-                <h3 className="text-base font-semibold text-[#090B0E]">{f.question}</h3>
-                <p className="mt-2 text-sm text-[#3D4C5E]">{f.answer}</p>
-              </div>
-            ))}
+        <section className="py-16 lg:py-20">
+          <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+            <h2 className="text-2xl font-bold tracking-[-0.03em] text-[#090B0E] sm:text-3xl">
+              {loc.city} FAQs.
+            </h2>
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              {faqs.map((f, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-[12px] border border-[#E5E7EB] bg-[#F4F4F4] p-6"
+                >
+                  <h3 className="text-base font-bold text-[#090B0E]">{f.question}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">{f.answer}</p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        </section>
       )}
 
-      <div className="grid gap-10 pt-14 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
-            {loc.city} Strategy Call
-          </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[#090B0E]">
-            Let&apos;s plan your growth in {loc.city}.
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#3D4C5E]">
-            Tell us about your current acquisition channels and targets across {loc.city} or pan-India.
-          </p>
+      {/* Electric Lime City Conversion Section */}
+      <section id="enquire" className="bg-[#ADFF1C] py-16 text-[#090B0E] lg:py-20">
+        <div className="mx-auto grid max-w-[1320px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#090B0E] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#ADFF1C]">
+              {loc.city} Strategy Desk
+            </span>
+            <h2 className="mt-4 text-3xl font-bold tracking-[-0.03em] text-[#090B0E] sm:text-4xl">
+              Plan Your {loc.city} Growth Sprint.
+            </h2>
+            <p className="mt-3 text-sm font-medium leading-relaxed text-[#090B0E]/80">
+              Share your current channels and goals across {loc.city} or pan-India.
+            </p>
+          </div>
+          <div className="rounded-[16px] bg-white p-6 shadow-xl sm:p-8 lg:col-span-7">
+            <LeadCaptureForm
+              sourceLabel={`City Page: ${loc.city}`}
+              defaultCountry="India"
+              defaultCity={loc.city}
+              submitLabel={`Request ${loc.city} Consultation`}
+            />
+          </div>
         </div>
-        <div className="lg:col-span-7">
-          <LeadCaptureForm
-            sourceLabel={`City Page: ${loc.city}`}
-            defaultCountry="India"
-            defaultCity={loc.city}
-            submitLabel={`Request ${loc.city} Consultation`}
-          />
-        </div>
-      </div>
+      </section>
     </div>
   );
 }

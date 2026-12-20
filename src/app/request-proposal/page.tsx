@@ -1,7 +1,8 @@
+import { CheckCircle2 } from "lucide-react";
 import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadCaptureForm } from "@/components/LeadCaptureForm";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 
 export const revalidate = 600;
 
@@ -21,29 +22,50 @@ export default function RequestProposalPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-[1160px] px-5 py-14 sm:px-8 lg:py-20">
+    <div className="bg-white text-[#090B0E]">
       <JsonLd data={buildBreadcrumbJsonLd(crumbs)} />
-      <Breadcrumbs items={crumbs} />
 
-      <div className="max-w-2xl">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
-          Structured Proposal Request
-        </p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-[-0.035em] text-[#090B0E] sm:text-5xl">
-          Request a tailored scope &amp; commercial roadmap.
-        </h1>
-        <p className="mt-4 text-base text-[#3D4C5E]">
-          Share your required services, markets, and goals. We respond with clear deliverables,
-          timelines, and honest scope boundaries—never recycled boilerplate quotes.
-        </p>
-      </div>
+      <PageHeroBanner
+        crumbs={crumbs}
+        eyebrow="Structured Proposal Request"
+        badge="Custom Scope"
+        title="Request A Tailored Commercial Roadmap."
+        subtitle="Clear deliverables, realistic timelines, and honest scope boundaries — zero recycled boilerplate."
+        image="/images/brand-identity.jpg"
+        imageAlt="ConnectKar structured proposal and strategy cards"
+      />
 
-      <div className="mt-10">
-        <LeadCaptureForm
-          sourceLabel="Request a Proposal"
-          submitLabel="Request Formal Proposal"
-        />
-      </div>
+      <section className="bg-[#F4F4F4] py-16 lg:py-20">
+        <div className="mx-auto grid max-w-[1320px] gap-8 px-5 sm:px-8 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <div className="rounded-[16px] bg-[#090B0E] p-7 text-white">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#ADFF1C]">
+                What Your Proposal Includes
+              </p>
+              <ul className="mt-5 space-y-3 text-sm text-white/85">
+                {[
+                  "Channel & AI Search opportunity audit",
+                  "90-day sprint deliverables & milestones",
+                  "Transparent INR / USD investment options",
+                  "100% client-owned code, ad accounts & data",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#ADFF1C]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="rounded-[16px] border border-[#E5E7EB] bg-white p-6 shadow-sm sm:p-8 lg:col-span-8">
+            <LeadCaptureForm
+              sourceLabel="Request a Proposal"
+              submitLabel="Request Formal Proposal"
+            />
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

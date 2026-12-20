@@ -1,12 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, Check } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { safeJsonParse } from "@/lib/utils";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { assetPath, getVisualForIndustry, getVisualForService } from "@/lib/visuals";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadCaptureForm } from "@/components/LeadCaptureForm";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
+import { SeoxSparkIcon } from "@/components/BrandMark";
 
 export const revalidate = 600;
 
@@ -38,6 +41,8 @@ export default async function IndustryDetailPage({
     ? await prisma.service.findMany({ where: { slug: { in: serviceSlugs }, published: true } })
     : [];
 
+  const visual = getVisualForIndustry(ind.slug);
+
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Industries", path: "/industries" },
@@ -45,77 +50,128 @@ export default async function IndustryDetailPage({
   ];
 
   return (
-    <div className="mx-auto max-w-[1360px] px-5 py-14 sm:px-8 lg:py-20">
+    <div className="bg-white text-[#090B0E]">
       <JsonLd data={buildBreadcrumbJsonLd(crumbs)} />
-      <Breadcrumbs items={crumbs} />
 
-      <div className="max-w-3xl border-b border-[#E5E7EB] pb-12">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
-          Industry Practice
-        </p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-[#090B0E] sm:text-5xl">
-          {ind.headline}
-        </h1>
-        <p className="mt-5 text-lg leading-relaxed text-[#3D4C5E]">{ind.intro}</p>
-      </div>
+      <PageHeroBanner
+        crumbs={crumbs}
+        eyebrow="Industry Practice"
+        badge={ind.name}
+        title={ind.headline}
+        subtitle={ind.intro}
+        image={visual.src}
+        imageAlt={visual.alt}
+        primaryCta={{ label: `Discuss ${ind.name} Growth`, href: "#enquire" }}
+        secondaryCta={{ label: "Explore 24 Services", href: "/services" }}
+      />
 
-      <div className="grid gap-10 border-b border-[#E5E7EB] py-14 lg:grid-cols-2">
-        <div>
-          <h2 className="text-2xl font-semibold text-[#090B0E]">Key Growth Challenges</h2>
-          <ul className="mt-5 space-y-3 text-sm text-[#3D4C5E]">
-            {challenges.map((c, idx) => (
-              <li key={idx} className="border-l-2 border-[#090B0E] bg-white p-4">
-                {c}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="text-2xl font-semibold text-[#090B0E]">ConnectKar Approach</h2>
-          <ul className="mt-5 space-y-3 text-sm text-[#090B0E]">
-            {solutions.map((s, idx) => (
-              <li key={idx} className="flex items-start gap-3 border border-[#E5E7EB] bg-white p-4">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0F4C45]" />
-                <span>{s}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      <section className="py-16 lg:py-20">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="rounded-[16px] bg-[#090B0E] p-7 text-white sm:p-9">
+              <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#ADFF1C]">
+                <SeoxSparkIcon className="h-3.5 w-3.5" />
+                Sector Bottlenecks
+              </span>
+              <h2 className="mt-3 text-2xl font-bold tracking-[-0.025em] sm:text-3xl">
+                Key {ind.name} Challenges.
+              </h2>
+              <ul className="mt-6 space-y-3">
+                {challenges.map((c, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3 rounded-[10px] border border-white/10 bg-white/[0.04] p-4 text-sm text-white/85"
+                  >
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#ADFF1C] font-mono text-[11px] font-bold text-[#090B0E]">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span>{c}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-      {services.length > 0 && (
-        <div className="border-b border-[#E5E7EB] py-14">
-          <h2 className="text-2xl font-semibold text-[#090B0E]">Recommended Capabilities</h2>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {services.map((s) => (
-              <Link
-                key={s.id}
-                href={`/services/${s.slug}`}
-                className="group border border-[#E5E7EB] bg-white p-5 hover:border-[#090B0E]"
-              >
-                <div className="flex items-center justify-between">
-                  <h3 className="font-semibold text-[#090B0E] group-hover:text-[#BD3F3D]">
-                    {s.shortTitle}
-                  </h3>
-                  <ArrowUpRight className="h-4 w-4 text-[#9CA0A8]" />
-                </div>
-                <p className="mt-2 text-xs text-[#3D4C5E]">{s.summary}</p>
-              </Link>
-            ))}
+            <div className="rounded-[16px] border border-[#E5E7EB] bg-[#F4F4F4] p-7 sm:p-9">
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#BD3F3D]">
+                ConnectKar Playbook
+              </span>
+              <h2 className="mt-3 text-2xl font-bold tracking-[-0.025em] text-[#090B0E] sm:text-3xl">
+                How We Build Pipeline.
+              </h2>
+              <ul className="mt-6 space-y-3">
+                {solutions.map((s, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3 rounded-[10px] border border-[#E5E7EB] bg-white p-4 text-sm font-medium text-[#090B0E]"
+                  >
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#090B0E] text-[#ADFF1C]">
+                      <Check className="h-3 w-3" />
+                    </span>
+                    <span>{s}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
+      </section>
+
+      {services.length > 0 && (
+        <section className="bg-[#F4F4F4] py-16 lg:py-20">
+          <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+            <h2 className="text-2xl font-bold tracking-[-0.03em] text-[#090B0E] sm:text-3xl">
+              Recommended Capabilities.
+            </h2>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {services.map((s) => {
+                const svcVisual = getVisualForService(s.slug);
+                return (
+                  <Link
+                    key={s.id}
+                    href={`/services/${s.slug}`}
+                    className="seox-card-hover group overflow-hidden rounded-[14px] border border-[#E5E7EB] bg-white"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#090B0E]">
+                      <Image
+                        src={assetPath(svcVisual.src)}
+                        alt={svcVisual.alt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 25vw"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <span className="absolute bottom-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#090B0E] transition-colors group-hover:bg-[#ADFF1C]">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                    </div>
+                    <div className="p-4">
+                      <h3 className="font-bold text-[#090B0E] group-hover:text-[#BD3F3D]">
+                        {s.shortTitle}
+                      </h3>
+                      <p className="mt-1 line-clamp-2 text-xs text-[#4B5563]">{s.summary}</p>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
       )}
 
-      <div className="grid gap-10 pt-14 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <h2 className="text-3xl font-semibold text-[#090B0E]">
-            Discuss {ind.name} growth with our team.
-          </h2>
+      <section id="enquire" className="bg-[#ADFF1C] py-16 text-[#090B0E] lg:py-20">
+        <div className="mx-auto grid max-w-[1320px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#090B0E] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#ADFF1C]">
+              {ind.name} Strategy Desk
+            </span>
+            <h2 className="mt-4 text-3xl font-bold tracking-[-0.03em] text-[#090B0E] sm:text-4xl">
+              Discuss {ind.name} Growth With Our Team.
+            </h2>
+          </div>
+          <div className="rounded-[16px] bg-white p-6 shadow-xl sm:p-8 lg:col-span-7">
+            <LeadCaptureForm sourceLabel={`Industry Page: ${ind.name}`} />
+          </div>
         </div>
-        <div className="lg:col-span-7">
-          <LeadCaptureForm sourceLabel={`Industry Page: ${ind.name}`} />
-        </div>
-      </div>
+      </section>
     </div>
   );
 }

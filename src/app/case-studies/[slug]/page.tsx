@@ -1,12 +1,12 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { safeJsonParse } from "@/lib/utils";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
+import { LimeCtaBand } from "@/components/LimeCtaBand";
 
 export const revalidate = 600;
 
@@ -47,120 +47,110 @@ export default async function CaseStudyDetailPage({
   ];
 
   return (
-    <article className="mx-auto max-w-[1360px] px-5 py-14 sm:px-8 lg:py-20">
+    <article className="bg-white text-[#090B0E]">
       <JsonLd data={buildBreadcrumbJsonLd(crumbs)} />
-      <Breadcrumbs items={crumbs} />
 
-      <div className="max-w-4xl">
-        <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#64748B]">
-          <span className="text-[#BD3F3D]">{cs.industry}</span>
-          <span>•</span>
-          <span>{cs.market}</span>
-          {cs.isSamplePlaceholder && (
-            <span className="border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-amber-900">
-              Editorial Template — Update with Approved Client Metrics in Admin
-            </span>
-          )}
-        </div>
-        <h1 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-[#090B0E] sm:text-5xl">
-          {cs.title}
-        </h1>
-        <p className="mt-4 font-mono text-xs text-[#3D4C5E]">Client: {cs.clientName}</p>
-      </div>
+      <PageHeroBanner
+        crumbs={crumbs}
+        eyebrow={`${cs.industry} • ${cs.market}`}
+        badge={cs.isSamplePlaceholder ? "Editorial Template — Replace in Admin" : cs.clientName}
+        title={cs.title}
+        subtitle={`Client: ${cs.clientName}`}
+        image={cs.coverImage}
+        imageAlt={cs.coverImageAlt}
+        metaPills={deliverables.slice(0, 3)}
+        primaryCta={{ label: "Start Similar Engagement", href: "/request-proposal" }}
+        secondaryCta={{ label: "All Case Studies", href: "/work" }}
+      />
 
-      <div className="relative mt-10 aspect-[16/9] w-full overflow-hidden border border-[#E5E7EB]">
-        <Image
-          src={cs.coverImage}
-          alt={cs.coverImageAlt}
-          fill
-          priority
-          sizes="(max-width: 1360px) 100vw, 1360px"
-          className="object-cover"
-        />
-      </div>
-
-      <div className="mt-14 grid gap-10 lg:grid-cols-12">
-        <div className="space-y-10 lg:col-span-8">
-          <section className="border-b border-[#E5E7EB] pb-8">
-            <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
-              01 / Project Challenge
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#24262B]">{cs.challenge}</p>
-          </section>
-
-          <section className="border-b border-[#E5E7EB] pb-8">
-            <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
-              02 / Strategic Direction
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#24262B]">{cs.strategy}</p>
-          </section>
-
-          <section>
-            <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
-              03 / Creative &amp; Technical Execution
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#24262B]">{cs.execution}</p>
-          </section>
-        </div>
-
-        <aside className="space-y-6 lg:col-span-4">
-          <div className="border border-[#E5E7EB] bg-white p-6">
-            <h2 className="font-mono text-xs uppercase tracking-wider text-[#64748B]">
-              Deliverables
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#090B0E]">
-              {deliverables.map((d) => (
-                <li key={d} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0F4C45]" />
-                  <span>{d}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="border border-[#E5E7EB] bg-white p-6">
-            <h2 className="font-mono text-xs uppercase tracking-wider text-[#64748B]">
-              Outcomes &amp; Verification
-            </h2>
-            <div className="mt-4 space-y-3">
-              {metrics.map((m, idx) => (
-                <div key={idx} className="border-b border-[#F4F4F4] pb-2.5 last:border-0">
-                  <p className="font-mono text-[11px] uppercase text-[#64748B]">{m.label}</p>
-                  <p className="mt-1 text-sm font-semibold text-[#090B0E]">{m.value}</p>
+      <section className="py-16 lg:py-20">
+        <div className="mx-auto grid max-w-[1320px] gap-8 px-5 sm:px-8 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-8">
+            {[
+              { idx: "01", label: "Project Challenge", body: cs.challenge },
+              { idx: "02", label: "Strategic Direction", body: cs.strategy },
+              { idx: "03", label: "Creative & Technical Execution", body: cs.execution },
+            ].map((block) => (
+              <div
+                key={block.idx}
+                className="rounded-[14px] border border-[#E5E7EB] bg-[#F4F4F4] p-7 sm:p-8"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#ADFF1C] font-mono text-xs font-bold text-[#090B0E]">
+                    {block.idx}
+                  </span>
+                  <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#090B0E]">
+                    {block.label}
+                  </h2>
                 </div>
-              ))}
-            </div>
+                <p className="mt-4 text-base leading-relaxed text-[#24262B]">{block.body}</p>
+              </div>
+            ))}
           </div>
 
-          {services.length > 0 && (
-            <div className="border border-[#E5E7EB] bg-white p-6">
-              <h2 className="font-mono text-xs uppercase tracking-wider text-[#64748B]">
-                Related Capabilities
+          <aside className="space-y-6 lg:col-span-4">
+            <div className="rounded-[14px] bg-[#090B0E] p-6 text-white">
+              <h2 className="font-mono text-xs uppercase tracking-wider text-[#ADFF1C]">
+                Deliverables Shipped
               </h2>
-              <div className="mt-3 flex flex-col gap-2">
-                {services.map((s) => (
-                  <Link
-                    key={s.id}
-                    href={`/services/${s.slug}`}
-                    className="inline-flex items-center justify-between text-sm font-medium text-[#090B0E] hover:text-[#BD3F3D]"
+              <ul className="mt-4 space-y-2.5 text-sm text-white/90">
+                {deliverables.map((d) => (
+                  <li key={d} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#ADFF1C]" />
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-[14px] border border-[#E5E7EB] bg-white p-6">
+              <h2 className="font-mono text-xs uppercase tracking-wider text-[#64748B]">
+                Outcomes &amp; Verification
+              </h2>
+              <div className="mt-4 space-y-3">
+                {metrics.map((m, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-[10px] bg-[#F4F4F4] p-3.5"
                   >
-                    {s.shortTitle}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
+                    <p className="font-mono text-[10px] uppercase text-[#64748B]">{m.label}</p>
+                    <p className="mt-1 text-sm font-bold text-[#090B0E]">{m.value}</p>
+                  </div>
                 ))}
               </div>
             </div>
-          )}
 
-          <Link
-            href="/request-proposal"
-            className="flex w-full items-center justify-center gap-2 bg-[#090B0E] px-5 py-3.5 text-sm font-medium text-white hover:bg-[#ADFF1C] hover:text-[#090B0E]"
-          >
-            Start a Similar Engagement
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
-        </aside>
-      </div>
+            {services.length > 0 && (
+              <div className="rounded-[14px] border border-[#E5E7EB] bg-white p-6">
+                <h2 className="font-mono text-xs uppercase tracking-wider text-[#64748B]">
+                  Related Capabilities
+                </h2>
+                <div className="mt-3 flex flex-col gap-2">
+                  {services.map((s) => (
+                    <Link
+                      key={s.id}
+                      href={`/services/${s.slug}`}
+                      className="inline-flex items-center justify-between rounded-[8px] bg-[#F4F4F4] px-3.5 py-2.5 text-sm font-semibold text-[#090B0E] transition-colors hover:bg-[#ADFF1C]"
+                    >
+                      {s.shortTitle}
+                      <ArrowUpRight className="h-4 w-4" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </aside>
+        </div>
+      </section>
+
+      <LimeCtaBand
+        title="Ready To Build A Case Study Like This?"
+        subtitle="Share your current funnel and goals — we'll map out your sprint plan."
+        primaryLabel="Start Similar Engagement"
+        primaryHref="/request-proposal"
+        secondaryLabel="Book a Strategy Call"
+        secondaryHref="/book-consultation"
+      />
     </article>
   );
 }

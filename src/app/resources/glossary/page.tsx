@@ -2,8 +2,9 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
+import { LimeCtaBand } from "@/components/LimeCtaBand";
 
 export const revalidate = 600;
 
@@ -29,41 +30,57 @@ export default async function GlossaryPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-[1360px] px-5 py-14 sm:px-8 lg:py-20">
+    <div className="bg-white text-[#090B0E]">
       <JsonLd data={buildBreadcrumbJsonLd(crumbs)} />
-      <Breadcrumbs items={crumbs} />
 
-      <div className="max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
-          Emerging Marketing Resource Center
-        </p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-[#090B0E] sm:text-5xl">
-          AI Search, Modern SEO &amp; Growth Marketing Glossary
-        </h1>
-        <p className="mt-4 text-base text-[#3D4C5E]">
-          Selectively curated, high-signal definitions explaining each concept, business
-          application, and real example—managed dynamically in ConnectKar&apos;s CMS.
-        </p>
-      </div>
+      <PageHeroBanner
+        crumbs={crumbs}
+        eyebrow="Emerging Marketing Glossary"
+        badge={`${terms.length} Terms`}
+        title="AI Search, Modern SEO & Growth Glossary."
+        subtitle="High-signal definitions, real business applications, and examples — zero thin filler."
+        image="/images/geo-search.jpg"
+        imageAlt="Optical precision lenses representing clear AI search definitions"
+        primaryCta={{ label: "Explore AI Search Hub", href: "/services/ai-search-optimization-geo-aeo" }}
+        secondaryCta={{ label: "Run Website Audit", href: "/tools/website-audit" }}
+      />
 
-      <div className="mt-14 grid gap-6 md:grid-cols-2">
-        {terms.map((t) => (
-          <Link
-            key={t.id}
-            href={`/resources/glossary/${t.slug}`}
-            className="group border border-[#E5E7EB] bg-white p-7 hover:border-[#090B0E]"
-          >
-            <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
-              <span className="text-[#0F4C45]">{t.category}</span>
-              <ArrowUpRight className="h-4 w-4 group-hover:text-[#BD3F3D]" />
-            </div>
-            <h2 className="mt-3 text-xl font-semibold text-[#090B0E] group-hover:text-[#BD3F3D]">
-              {t.term}
-            </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#3D4C5E]">{t.shortDefinition}</p>
-          </Link>
-        ))}
-      </div>
+      <section className="py-16 lg:py-24">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {terms.map((t, idx) => (
+              <Link
+                key={t.id}
+                href={`/resources/glossary/${t.slug}`}
+                className="seox-card-hover group flex flex-col justify-between rounded-[14px] border border-[#E5E7EB] bg-[#F4F4F4] p-6 transition-colors hover:border-[#090B0E] hover:bg-white"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="rounded-full bg-[#090B0E] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#ADFF1C]">
+                      {t.category}
+                    </span>
+                    <span className="font-mono text-xs text-[#64748B]">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h2 className="mt-4 text-xl font-bold tracking-[-0.02em] text-[#090B0E] group-hover:text-[#BD3F3D]">
+                    {t.term}
+                  </h2>
+                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#4B5563]">
+                    {t.shortDefinition}
+                  </p>
+                </div>
+                <span className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-[#090B0E]">
+                  Read Definition
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <LimeCtaBand />
     </div>
   );
 }

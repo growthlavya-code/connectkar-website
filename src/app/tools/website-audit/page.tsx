@@ -1,7 +1,8 @@
 import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { WebsiteAuditClient } from "@/components/WebsiteAuditClient";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
+import { LimeCtaBand } from "@/components/LimeCtaBand";
 
 export const revalidate = 600;
 
@@ -22,24 +23,29 @@ export default function WebsiteAuditPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-[1160px] px-5 py-14 sm:px-8 lg:py-20">
+    <div className="bg-white text-[#090B0E]">
       <JsonLd data={buildBreadcrumbJsonLd(crumbs)} />
-      <Breadcrumbs items={crumbs} />
 
-      <div className="mb-10 max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
-          Live Diagnostic Scanner
-        </p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-[-0.035em] text-[#090B0E] sm:text-5xl">
-          Website Marketing, Technical SEO &amp; AI Readiness Audit
-        </h1>
-        <p className="mt-4 text-base text-[#3D4C5E]">
-          Enter a public website URL to run automated checks on rendered metadata, headings,
-          structured data, mobile tags, security headers, and robots.txt AI crawler access.
-        </p>
-      </div>
+      <PageHeroBanner
+        crumbs={crumbs}
+        eyebrow="Live Diagnostic Scanner"
+        badge="SEO + AEO + GEO"
+        title="Website Marketing & AI Readiness Audit."
+        subtitle="Check metadata, H1 hierarchy, JSON-LD schema, security headers, and AI crawler policies in seconds."
+        image="/images/geo-search.jpg"
+        imageAlt="Optical precision lenses representing technical SEO and AI search auditing"
+      />
 
-      <WebsiteAuditClient />
+      <section className="bg-[#F4F4F4] py-14 lg:py-20">
+        <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
+          <WebsiteAuditClient />
+        </div>
+      </section>
+
+      <LimeCtaBand
+        title="Want A Deep Human Technical SEO & GEO Audit?"
+        subtitle="Our engineering and search team will walk you through every high-impact fix."
+      />
     </div>
   );
 }

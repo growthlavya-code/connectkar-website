@@ -1,8 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, SearchCheck, Calculator, FileSpreadsheet, Sparkles } from "lucide-react";
+import { ArrowUpRight, SearchCheck, Calculator, FileSpreadsheet } from "lucide-react";
 import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { assetPath } from "@/lib/visuals";
 import { JsonLd } from "@/components/JsonLd";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
+import { LimeCtaBand } from "@/components/LimeCtaBand";
 
 export const revalidate = 600;
 
@@ -24,78 +27,101 @@ export default function ToolsHubPage() {
   const tools = [
     {
       icon: SearchCheck,
-      badge: "Automated + Manual Distinction",
+      badge: "Live Scanner",
       title: "Website Marketing & AI Search Audit",
-      desc: "Inspect any public website URL for title/meta hygiene, H1 hierarchy, canonicals, JSON-LD schema, image ALT coverage, security headers, and robots.txt AI crawler accessibility.",
+      desc: "Inspect metadata, H1 hierarchy, JSON-LD, ALT coverage, headers & AI crawler robots.txt.",
       href: "/tools/website-audit",
       cta: "Run Website Audit",
+      img: "/images/geo-search.jpg",
+      alt: "Precision optical lenses representing technical SEO and AI search diagnostics",
     },
     {
       icon: Calculator,
-      badge: "INR & USD • Indicative Only",
+      badge: "INR & USD Ranges",
       title: "Marketing Budget Estimator",
-      desc: "Select your target market, required services, and campaign duration to view indicative monthly ranges driven by ConnectKar's admin-approved pricing rules.",
+      desc: "Calculate indicative monthly retainers across AI marketing, SEO, ads & Next.js.",
       href: "/tools/budget-estimator",
       cta: "Open Budget Estimator",
+      img: "/images/performance-studio.jpg",
+      alt: "Minimalist architectural podiums representing transparent marketing budget planning",
     },
     {
       icon: FileSpreadsheet,
-      badge: "CRM-Connected Brief",
+      badge: "CRM-Connected",
       title: "AI Project Brief Generator",
-      desc: "Compile your business goals, markets, KPIs, and deliverables into an executive project brief you can copy internally or submit to ConnectKar with one click.",
+      desc: "Turn goals, markets & deliverables into an executive brief ready for submission.",
       href: "/tools/brief-generator",
       cta: "Generate Project Brief",
+      img: "/images/ai-agents.jpg",
+      alt: "Sculptural obsidian glass nodes representing structured AI discovery",
     },
   ];
 
   return (
-    <div className="mx-auto max-w-[1360px] px-5 py-14 sm:px-8 lg:py-20">
+    <div className="bg-white text-[#090B0E]">
       <JsonLd data={buildBreadcrumbJsonLd(crumbs)} />
-      <Breadcrumbs items={crumbs} />
 
-      <div className="max-w-3xl">
-        <p className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#0F4C45]">
-          <Sparkles className="h-3.5 w-3.5" />
-          AI-Enabled Website Experience
-        </p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-[#090B0E] sm:text-6xl">
-          Practical planning tools before you commit a rupee or dollar.
-        </h1>
-        <p className="mt-4 text-base text-[#3D4C5E]">
-          Every interactive tool below clearly distinguishes automated observations from human
-          strategy review and never invents unverified guarantees.
-        </p>
-      </div>
+      <PageHeroBanner
+        crumbs={crumbs}
+        eyebrow="AI-Enabled Interactive Tools"
+        badge="3 Free Diagnostics"
+        title="Plan & Audit Before You Spend A Single Rupee."
+        subtitle="Honest diagnostics separating automated checks from human strategy review."
+        image="/images/ai-agents.jpg"
+        imageAlt="ConnectKar interactive AI marketing tools suite"
+        primaryCta={{ label: "Run Free Website Audit", href: "/tools/website-audit" }}
+        secondaryCta={{ label: "Estimate Budget", href: "/tools/budget-estimator" }}
+      />
 
-      <div className="mt-14 grid gap-6 lg:grid-cols-3">
-        {tools.map((t) => {
-          const Icon = t.icon;
-          return (
-            <Link
-              key={t.href}
-              href={t.href}
-              className="group flex flex-col justify-between border border-[#E5E7EB] bg-white p-8 hover:border-[#090B0E]"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <Icon className="h-6 w-6 text-[#BD3F3D]" />
-                  <span className="border border-[#E5E7EB] bg-[#F4F4F4] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#3D4C5E]">
-                    {t.badge}
-                  </span>
-                </div>
-                <h2 className="mt-6 text-2xl font-semibold text-[#090B0E] group-hover:text-[#BD3F3D]">
-                  {t.title}
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#3D4C5E]">{t.desc}</p>
-              </div>
-              <span className="mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-[#090B0E]">
-                {t.cta}
-                <ArrowUpRight className="h-4 w-4" />
-              </span>
-            </Link>
-          );
-        })}
-      </div>
+      <section className="py-16 lg:py-24">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <div className="grid gap-6 lg:grid-cols-3">
+            {tools.map((t) => {
+              const Icon = t.icon;
+              return (
+                <Link
+                  key={t.href}
+                  href={t.href}
+                  className="seox-card-hover group flex flex-col overflow-hidden rounded-[16px] bg-[#090B0E] text-white"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                    <Image
+                      src={assetPath(t.img)}
+                      alt={t.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#090B0E] via-[#090B0E]/45 to-transparent" />
+                    <div className="absolute left-4 top-4 flex items-center gap-2">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ADFF1C] text-[#090B0E]">
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <span className="rounded-full border border-white/25 bg-black/50 px-2.5 py-0.5 font-mono text-[10px] uppercase text-white backdrop-blur-sm">
+                        {t.badge}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                      <h2 className="text-xl font-bold tracking-[-0.02em] text-white group-hover:text-[#ADFF1C]">
+                        {t.title}
+                      </h2>
+                      <p className="mt-2 text-sm leading-relaxed text-white/75">{t.desc}</p>
+                    </div>
+                    <span className="mt-6 inline-flex items-center justify-between border-t border-white/10 pt-4 text-sm font-semibold text-[#ADFF1C]">
+                      {t.cta}
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <LimeCtaBand />
     </div>
   );
 }

@@ -4,8 +4,10 @@ import { ArrowUpRight } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { safeJsonParse } from "@/lib/utils";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { assetPath } from "@/lib/visuals";
 import { JsonLd } from "@/components/JsonLd";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
+import { LimeCtaBand } from "@/components/LimeCtaBand";
 
 export const revalidate = 600;
 
@@ -30,80 +32,103 @@ export default async function WorkPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-[1360px] px-5 py-14 sm:px-8 lg:py-20">
+    <div className="bg-white text-[#090B0E]">
       <JsonLd data={buildBreadcrumbJsonLd(crumbs)} />
-      <Breadcrumbs items={crumbs} />
 
-      <div className="max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
-          Selected Work
-        </p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-[#090B0E] sm:text-6xl">
-          Editorial case studies focused on real commercial challenges.
-        </h1>
-        <p className="mt-4 text-base text-[#3D4C5E]">
-          Every project is documented across challenge, strategy, creative execution, and verified
-          deliverables—with clear labeling whenever an editorial template awaits final client
-          sign-off.
-        </p>
-      </div>
+      <PageHeroBanner
+        crumbs={crumbs}
+        eyebrow="Selected Work"
+        badge={`${caseStudies.length} Case Studies`}
+        title="Visual Proof. Commercial Architecture."
+        subtitle="Real challenges, clear strategies, and verified deliverables — transparently marked where editorial templates await sign-off."
+        image="/images/performance-studio.jpg"
+        imageAlt="ConnectKar commercial portfolio and creative direction showcase"
+        primaryCta={{ label: "Start Your Project", href: "/request-proposal" }}
+        secondaryCta={{ label: "Explore 24 Services", href: "/services" }}
+      />
 
-      <div className="mt-14 space-y-10">
-        {caseStudies.map((cs) => {
-          const deliverables = safeJsonParse<string[]>(cs.deliverablesJson, []);
-          return (
-            <article
-              key={cs.id}
-              className="grid gap-8 border border-[#E5E7EB] bg-white p-6 sm:p-8 lg:grid-cols-12 lg:items-center"
-            >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EAE7DF] lg:col-span-5">
-                <Image
-                  src={cs.coverImage}
-                  alt={cs.coverImageAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="lg:col-span-7">
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
-                  <span>{cs.industry}</span>
-                  <span>•</span>
-                  <span>{cs.market}</span>
-                  {cs.isSamplePlaceholder && (
-                    <span className="border border-amber-300 bg-amber-50 px-2 py-0.5 text-amber-900">
-                      Editorial Template — Replace in Admin
-                    </span>
-                  )}
-                </div>
-                <h2 className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-[#090B0E] sm:text-3xl">
-                  <Link href={`/case-studies/${cs.slug}`} className="hover:text-[#BD3F3D]">
-                    {cs.title}
-                  </Link>
-                </h2>
-                <p className="mt-4 text-sm leading-relaxed text-[#3D4C5E]">{cs.challenge}</p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {deliverables.map((d) => (
-                    <span
-                      key={d}
-                      className="border border-[#E5E7EB] bg-[#F4F4F4] px-2.5 py-1 text-xs text-[#3D4C5E]"
-                    >
-                      {d}
-                    </span>
-                  ))}
-                </div>
-                <Link
-                  href={`/case-studies/${cs.slug}`}
-                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#090B0E] hover:text-[#BD3F3D]"
+      <section className="py-16 lg:py-24">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {caseStudies.map((cs) => {
+              const deliverables = safeJsonParse<string[]>(cs.deliverablesJson, []);
+              return (
+                <article
+                  key={cs.id}
+                  className="seox-card-hover group flex flex-col overflow-hidden rounded-[16px] bg-[#090B0E] text-white"
                 >
-                  Inspect Full Case Study
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </article>
-          );
-        })}
-      </div>
+                  <Link
+                    href={`/case-studies/${cs.slug}`}
+                    className="relative block aspect-[4/3] w-full overflow-hidden"
+                  >
+                    <Image
+                      src={assetPath(cs.coverImage)}
+                      alt={cs.coverImageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#090B0E] via-[#090B0E]/35 to-transparent" />
+                    <div className="absolute left-4 top-4 flex flex-wrap gap-2">
+                      <span className="rounded-full bg-[#ADFF1C] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#090B0E]">
+                        {cs.industry}
+                      </span>
+                      <span className="rounded-full border border-white/25 bg-black/50 px-2.5 py-0.5 font-mono text-[10px] uppercase text-white backdrop-blur-sm">
+                        {cs.market}
+                      </span>
+                    </div>
+                    {cs.isSamplePlaceholder && (
+                      <span className="absolute bottom-3 left-4 rounded-full bg-amber-300/95 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#090B0E]">
+                        Editorial Template
+                      </span>
+                    )}
+                  </Link>
+
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                      <h2 className="text-xl font-bold leading-snug tracking-[-0.02em] text-white">
+                        <Link
+                          href={`/case-studies/${cs.slug}`}
+                          className="transition-colors hover:text-[#ADFF1C]"
+                        >
+                          {cs.title}
+                        </Link>
+                      </h2>
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {deliverables.slice(0, 3).map((d) => (
+                          <span
+                            key={d}
+                            className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-white/80"
+                          >
+                            {d}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <Link
+                      href={`/case-studies/${cs.slug}`}
+                      className="mt-6 inline-flex items-center justify-between border-t border-white/10 pt-4 text-sm font-semibold text-[#ADFF1C] transition-opacity hover:opacity-85"
+                    >
+                      Inspect Case Study
+                      <ArrowUpRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <LimeCtaBand
+        title="Want Your Brand Featured Next?"
+        subtitle="Let's architect your next launch, rebrand, or AI acquisition funnel."
+        primaryLabel="Request a Proposal"
+        primaryHref="/request-proposal"
+        secondaryLabel="Book a Strategy Call"
+        secondaryHref="/book-consultation"
+      />
     </div>
   );
 }

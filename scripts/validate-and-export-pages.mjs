@@ -93,6 +93,10 @@ export default nextConfig;
         let txt = fs.readFileSync(full, "utf8");
         txt = txt.replace(/export const revalidate = \d+;\n?/g, "");
         txt = txt.replace(/export const dynamic = "force-dynamic";\n?/g, "");
+        txt = txt.replace(
+          /const STATIC_BASE_PATH = "";/g,
+          `const STATIC_BASE_PATH = "${basePath}";`
+        );
         txt = txt.replace(/src="\/images\//g, `src="${basePath}/images/`);
         txt = txt.replace(/image:\s*"\/images\//g, `image: "${basePath}/images/`);
         txt = txt.replace(/src:\s*"\/images\//g, `src: "${basePath}/images/`);

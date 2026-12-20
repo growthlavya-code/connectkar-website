@@ -1,10 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Globe2, Clock } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { assetPath } from "@/lib/visuals";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadCaptureForm } from "@/components/LeadCaptureForm";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 
 export const revalidate = 600;
 
@@ -28,100 +30,132 @@ export default async function InternationalHubPage() {
     { name: "International Services", path: "/international" },
   ];
 
+  const marketVisuals = [
+    "/images/india-global.jpg",
+    "/images/ai-agents.jpg",
+    "/images/performance-studio.jpg",
+    "/images/geo-search.jpg",
+    "/images/ai-studio.jpg",
+    "/images/brand-identity.jpg",
+  ];
+
   return (
-    <div className="mx-auto max-w-[1360px] px-5 py-14 sm:px-8 lg:py-20">
+    <div className="bg-white text-[#090B0E]">
       <JsonLd data={buildBreadcrumbJsonLd(crumbs)} />
-      <Breadcrumbs items={crumbs} />
 
-      <div className="grid gap-10 border-b border-[#E5E7EB] pb-14 lg:grid-cols-12">
-        <div className="lg:col-span-8">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#0F4C45]">
-            Global Partnerships &amp; Outsourcing
-          </p>
-          <h1 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-[#090B0E] sm:text-6xl">
-            An India-based strategic marketing &amp; web partner engineered for global teams.
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#3D4C5E]">
-            Whether you are an overseas company scaling SEO, AI search visibility, paid media, and
-            Next.js platforms—or a foreign brand preparing to enter the Indian market—ConnectKar
-            delivers executive-grade communication, predictable time-zone overlap, and full client
-            ownership.
-          </p>
-        </div>
-        <div className="border border-[#E5E7EB] bg-[#090B0E] p-7 text-[#F4F4F4] lg:col-span-4">
-          <p className="font-mono text-xs uppercase tracking-wider text-[#BD3F3D]">
-            Entering India?
-          </p>
-          <h2 className="mt-2 text-xl font-semibold">
-            India Market Entry Marketing for Foreign Brands
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#B6BAC2]">
-            Localize brand messaging, validate metro demand across Mumbai, Bengaluru, and Chennai,
-            and deploy digital acquisition before heavy fixed expansion.
-          </p>
-          <Link
-            href="/services/india-market-entry-marketing"
-            className="mt-6 inline-flex items-center gap-1.5 bg-[#ADFF1C] text-[#090B0E] px-5 py-2.5 text-sm font-medium  hover:bg-[#C6FF63]"
-          >
-            Explore India Market Entry
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </div>
+      <PageHeroBanner
+        crumbs={crumbs}
+        eyebrow="Global Partnerships & Outsourcing"
+        badge={`${markets.length} Overseas Regions`}
+        title="India's AI-Led Marketing & Web Partner For Global Teams."
+        subtitle="Structured time-zone overlap, white-label engineering, and 100% client ownership across US, UK, UAE, Canada, Australia & Singapore."
+        image="/images/india-global.jpg"
+        imageAlt="ConnectKar international marketing and web engineering partnership hub"
+        metaPills={["USD / GBP / AED / SGD Billing", "Dedicated Overlap Hours", "100% IP Ownership"]}
+        primaryCta={{ label: "Book Cross-Time-Zone Call", href: "#enquire" }}
+        secondaryCta={{ label: "Entering India?", href: "/services/india-market-entry-marketing" }}
+      />
 
-      <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {markets.map((m) => (
-          <Link
-            key={m.id}
-            href={`/international/${m.slug}`}
-            className="group flex flex-col justify-between border border-[#E5E7EB] bg-white p-7 transition-colors hover:border-[#090B0E]"
-          >
-            <div>
-              <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
-                <span className="inline-flex items-center gap-1.5 text-[#0F4C45]">
-                  <Globe2 className="h-3.5 w-3.5" />
-                  {m.region}
-                </span>
-                <span>{m.currency}</span>
-              </div>
-              <h2 className="mt-4 text-2xl font-semibold text-[#090B0E] group-hover:text-[#BD3F3D]">
-                {m.country}
+      {/* Foreign Brand India Market Entry Spotlight */}
+      <section className="bg-[#F4F4F4] py-12">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <div className="grid items-center gap-6 rounded-[16px] bg-[#090B0E] p-7 text-white sm:p-10 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#ADFF1C] px-3 py-1 font-mono text-[10px] font-bold uppercase text-[#090B0E]">
+                Foreign Brands Entering India
+              </span>
+              <h2 className="mt-4 text-2xl font-bold tracking-[-0.025em] sm:text-3xl">
+                India Market Entry Marketing &amp; Localization.
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#3D4C5E]">{m.intro}</p>
-              <p className="mt-4 flex items-start gap-2 text-xs text-[#64748B]">
-                <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0F4C45]" />
-                <span>{m.timezoneOverlap}</span>
+              <p className="mt-2 max-w-2xl text-sm text-white/75">
+                Validate metro demand across Mumbai, Bengaluru, and Chennai and localize digital
+                acquisition before heavy fixed expansion.
               </p>
             </div>
-            <div className="mt-6 flex items-center justify-between border-t border-[#F4F4F4] pt-4 text-xs font-semibold text-[#090B0E]">
-              <span>View {m.country} Delivery Model</span>
-              <ArrowUpRight className="h-4 w-4 text-[#9CA0A8] group-hover:text-[#BD3F3D]" />
+            <div className="lg:col-span-4 lg:text-right">
+              <Link
+                href="/services/india-market-entry-marketing"
+                className="seox-btn-lime px-6 py-3.5 text-sm"
+              >
+                Explore India Entry
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
             </div>
-          </Link>
-        ))}
-      </div>
+          </div>
+        </div>
+      </section>
 
-      <div className="mt-20 grid gap-10 border-t border-[#E5E7EB] pt-16 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
-            International Enquiry
-          </p>
-          <h2 className="mt-3 text-3xl font-semibold text-[#090B0E]">
-            Schedule a cross-time-zone strategy call.
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#3D4C5E]">
-            Tell us your country, preferred meeting window, and whether you need ongoing growth
-            execution, white-label engineering, or India market entry.
-          </p>
+      {/* Visual Country Cards */}
+      <section className="py-16 lg:py-24">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {markets.map((m, idx) => (
+              <Link
+                key={m.id}
+                href={`/international/${m.slug}`}
+                className="seox-card-hover group flex flex-col overflow-hidden rounded-[16px] border border-[#E5E7EB] bg-white"
+              >
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#090B0E]">
+                  <Image
+                    src={assetPath(marketVisuals[idx % marketVisuals.length])}
+                    alt={`ConnectKar AI marketing partnership for ${m.country}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#090B0E]/85 via-[#090B0E]/25 to-transparent" />
+                  <div className="absolute left-4 top-4 flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#ADFF1C] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#090B0E]">
+                      <Globe2 className="h-3 w-3" />
+                      {m.region}
+                    </span>
+                    <span className="rounded-full border border-white/25 bg-black/50 px-2.5 py-0.5 font-mono text-[10px] uppercase text-white">
+                      {m.currency}
+                    </span>
+                  </div>
+                  <h2 className="absolute bottom-4 left-4 text-2xl font-bold text-white group-hover:text-[#ADFF1C]">
+                    {m.country}
+                  </h2>
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <p className="line-clamp-2 text-sm text-[#4B5563]">{m.intro}</p>
+                  <div className="mt-4 flex items-center justify-between border-t border-[#E5E7EB] pt-4 text-xs">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-[#3D4C5E]">
+                      <Clock className="h-3.5 w-3.5 text-[#BD3F3D]" />
+                      {m.timezoneOverlap}
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#090B0E]" />
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
-        <div className="lg:col-span-7">
-          <LeadCaptureForm
-            sourceLabel="International Hub"
-            defaultCountry="United States"
-            submitLabel="Request International Consultation"
-          />
+      </section>
+
+      {/* Electric Lime International Consultation Band */}
+      <section id="enquire" className="bg-[#ADFF1C] py-16 text-[#090B0E] lg:py-20">
+        <div className="mx-auto grid max-w-[1320px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#090B0E] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#ADFF1C]">
+              Global Strategy Desk
+            </span>
+            <h2 className="mt-4 text-3xl font-bold tracking-[-0.03em] text-[#090B0E] sm:text-4xl">
+              Book A Cross-Time-Zone Strategy Call.
+            </h2>
+            <p className="mt-3 text-sm font-medium leading-relaxed text-[#090B0E]/80">
+              Share your country, preferred meeting window, and growth or outsourcing objectives.
+            </p>
+          </div>
+          <div className="rounded-[16px] bg-white p-6 shadow-xl sm:p-8 lg:col-span-7">
+            <LeadCaptureForm
+              sourceLabel="International Hub"
+              defaultCountry="United States"
+              submitLabel="Request International Consultation"
+            />
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

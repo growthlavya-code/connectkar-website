@@ -1,12 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, Check, Clock, Globe2 } from "lucide-react";
+import { ArrowUpRight, Check, Clock } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildMetadata } from "@/lib/seo";
 import { safeJsonParse } from "@/lib/utils";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { assetPath, getVisualForService } from "@/lib/visuals";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadCaptureForm } from "@/components/LeadCaptureForm";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
+import { SeoxSparkIcon } from "@/components/BrandMark";
 
 export const revalidate = 600;
 
@@ -48,112 +51,145 @@ export default async function InternationalCountryPage({
   ];
 
   return (
-    <div className="mx-auto max-w-[1360px] px-5 py-14 sm:px-8 lg:py-20">
+    <div className="bg-white text-[#090B0E]">
       <JsonLd data={[buildBreadcrumbJsonLd(crumbs), buildFaqJsonLd(faqs)]} />
-      <Breadcrumbs items={crumbs} />
 
-      <div className="grid gap-10 border-b border-[#E5E7EB] pb-14 lg:grid-cols-12">
-        <div className="lg:col-span-8">
-          <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.14em]">
-            <span className="inline-flex items-center gap-1.5 text-[#0F4C45]">
-              <Globe2 className="h-3.5 w-3.5" />
-              {market.country} ({market.region})
-            </span>
-            <span className="border border-[#E5E7EB] bg-white px-2.5 py-0.5 text-[#090B0E]">
-              Billing: {market.currency} / USD
-            </span>
+      <PageHeroBanner
+        crumbs={crumbs}
+        eyebrow={`${market.country} (${market.region})`}
+        badge={`Billing: ${market.currency} / USD`}
+        title={market.headline}
+        subtitle={market.intro}
+        image="/images/india-global.jpg"
+        imageAlt={`ConnectKar AI-led marketing and outsourcing delivery for ${market.country}`}
+        metaPills={[market.timezoneOverlap, "100% IP Ownership", "Senior English-Fluent Pods"]}
+        primaryCta={{ label: `Book ${market.country} Call`, href: "#enquire" }}
+        secondaryCta={{ label: "Estimate Budget", href: "/tools/budget-estimator" }}
+      />
+
+      {/* Delivery & Overlap Strip */}
+      <div className="border-b border-[#E5E7EB] bg-[#F4F4F4] py-4">
+        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center gap-3 px-5 text-xs font-medium text-[#090B0E] sm:px-8">
+          <Clock className="h-4 w-4 text-[#BD3F3D]" />
+          <strong>Delivery Model:</strong>
+          <span className="text-[#4B5563]">{market.deliveryModel}</span>
+        </div>
+      </div>
+
+      {/* Value Props vs Workflow */}
+      <section className="py-16 lg:py-20">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="rounded-[16px] bg-[#090B0E] p-7 text-white sm:p-9">
+              <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#ADFF1C]">
+                <SeoxSparkIcon className="h-3.5 w-3.5" />
+                Partner Advantage
+              </span>
+              <h2 className="mt-3 text-2xl font-bold tracking-[-0.025em] sm:text-3xl">
+                Why {market.country} Teams Choose Us.
+              </h2>
+              <ul className="mt-6 space-y-3">
+                {valueProps.map((v, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3 rounded-[10px] border border-white/10 bg-white/[0.04] p-4 text-sm text-white/90"
+                  >
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#ADFF1C] text-[#090B0E]">
+                      <Check className="h-3 w-3" />
+                    </span>
+                    <span>{v}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-[16px] border border-[#E5E7EB] bg-[#F4F4F4] p-7 sm:p-9">
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#BD3F3D]">
+                Remote Workflow
+              </span>
+              <h2 className="mt-3 text-2xl font-bold tracking-[-0.025em] text-[#090B0E] sm:text-3xl">
+                How We Collaborate Weekly.
+              </h2>
+              <ol className="mt-6 space-y-3">
+                {workflow.map((w, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-center gap-4 rounded-[10px] border border-[#E5E7EB] bg-white px-5 py-4 text-sm font-medium text-[#090B0E]"
+                  >
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#ADFF1C] font-mono text-xs font-bold text-[#090B0E]">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span>{w}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
-          <h1 className="mt-4 text-4xl font-semibold leading-[1.07] tracking-[-0.035em] text-[#090B0E] sm:text-5xl">
-            {market.headline}
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#3D4C5E]">{market.intro}</p>
         </div>
+      </section>
 
-        <div className="border border-[#E5E7EB] bg-white p-6 lg:col-span-4">
-          <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#0F4C45]">
-            <Clock className="h-4 w-4" />
-            Time-Zone &amp; Delivery
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-[#090B0E]">{market.timezoneOverlap}</p>
-          <p className="mt-4 border-t border-[#E5E7EB] pt-4 text-xs leading-relaxed text-[#3D4C5E]">
-            {market.deliveryModel}
-          </p>
-        </div>
-      </div>
-
-      <div className="grid gap-10 border-b border-[#E5E7EB] py-14 lg:grid-cols-2">
-        <div>
-          <h2 className="text-2xl font-semibold text-[#090B0E]">
-            Why {market.country} teams partner with ConnectKar
-          </h2>
-          <ul className="mt-5 space-y-3.5">
-            {valueProps.map((v, idx) => (
-              <li key={idx} className="flex items-start gap-3 border border-[#E5E7EB] bg-white p-4 text-sm text-[#090B0E]">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0F4C45]" />
-                <span>{v}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="text-2xl font-semibold text-[#090B0E]">
-            Communication &amp; project workflow
-          </h2>
-          <ol className="mt-5 space-y-3">
-            {workflow.map((w, idx) => (
-              <li key={idx} className="flex items-center gap-4 border border-[#E5E7EB] bg-white px-5 py-4 text-sm text-[#090B0E]">
-                <span className="font-mono text-xs text-[#BD3F3D]">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <span>{w}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-
+      {/* Image-First Popular Capabilities */}
       {services.length > 0 && (
-        <div className="border-b border-[#E5E7EB] py-14">
-          <h2 className="text-2xl font-semibold text-[#090B0E]">
-            Popular capabilities for {market.country} clients
-          </h2>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((svc) => (
-              <Link
-                key={svc.id}
-                href={`/services/${svc.slug}`}
-                className="group border border-[#E5E7EB] bg-white p-6 hover:border-[#090B0E]"
-              >
-                <div className="flex items-center justify-between">
-                  <h3 className="font-semibold text-[#090B0E] group-hover:text-[#BD3F3D]">
-                    {svc.shortTitle}
-                  </h3>
-                  <ArrowUpRight className="h-4 w-4 text-[#9CA0A8]" />
-                </div>
-                <p className="mt-2 text-xs text-[#3D4C5E]">{svc.summary}</p>
-              </Link>
-            ))}
+        <section className="bg-[#F4F4F4] py-16 lg:py-20">
+          <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+            <h2 className="text-2xl font-bold tracking-[-0.03em] text-[#090B0E] sm:text-3xl">
+              Popular Capabilities For {market.country} Clients.
+            </h2>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {services.map((svc) => {
+                const visual = getVisualForService(svc.slug);
+                return (
+                  <Link
+                    key={svc.id}
+                    href={`/services/${svc.slug}`}
+                    className="seox-card-hover group overflow-hidden rounded-[14px] border border-[#E5E7EB] bg-white"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#090B0E]">
+                      <Image
+                        src={assetPath(visual.src)}
+                        alt={visual.alt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#090B0E] transition-colors group-hover:bg-[#ADFF1C]">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                    </div>
+                    <div className="p-5">
+                      <h3 className="text-lg font-bold text-[#090B0E] group-hover:text-[#BD3F3D]">
+                        {svc.shortTitle}
+                      </h3>
+                      <p className="mt-1.5 line-clamp-2 text-xs text-[#4B5563]">{svc.summary}</p>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        </section>
       )}
 
-      <div className="grid gap-10 pt-14 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
-            {market.country} Consultation
-          </p>
-          <h2 className="mt-3 text-3xl font-semibold text-[#090B0E]">
-            Discuss your {market.country} or India growth plan.
-          </h2>
+      {/* Electric Lime Country Consultation Band */}
+      <section id="enquire" className="bg-[#ADFF1C] py-16 text-[#090B0E] lg:py-20">
+        <div className="mx-auto grid max-w-[1320px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#090B0E] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#ADFF1C]">
+              {market.country} Desk
+            </span>
+            <h2 className="mt-4 text-3xl font-bold tracking-[-0.03em] text-[#090B0E] sm:text-4xl">
+              Discuss Your {market.country} Or India Growth Plan.
+            </h2>
+          </div>
+          <div className="rounded-[16px] bg-white p-6 shadow-xl sm:p-8 lg:col-span-7">
+            <LeadCaptureForm
+              sourceLabel={`International Page: ${market.country}`}
+              defaultCountry={market.country}
+              submitLabel={`Book ${market.country} Strategy Call`}
+            />
+          </div>
         </div>
-        <div className="lg:col-span-7">
-          <LeadCaptureForm
-            sourceLabel={`International Page: ${market.country}`}
-            defaultCountry={market.country}
-            submitLabel={`Book ${market.country} Strategy Call`}
-          />
-        </div>
-      </div>
+      </section>
     </div>
   );
 }

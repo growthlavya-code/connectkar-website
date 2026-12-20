@@ -1,7 +1,8 @@
+import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { buildBreadcrumbJsonLd, buildMetadata, getSiteSettings } from "@/lib/seo";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadCaptureForm } from "@/components/LeadCaptureForm";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 
 export const revalidate = 600;
 
@@ -25,53 +26,73 @@ export default async function ContactPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-[1360px] px-5 py-14 sm:px-8 lg:py-20">
+    <div className="bg-white text-[#090B0E]">
       <JsonLd data={buildBreadcrumbJsonLd(crumbs)} />
-      <Breadcrumbs items={crumbs} />
 
-      <div className="grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#BD3F3D]">
-            Contact ConnectKar
-          </p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-[-0.035em] text-[#090B0E] sm:text-5xl">
-            Let&apos;s Talk About Your Next Move.
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-[#3D4C5E]">
-            Every enquiry goes directly into ConnectKar&apos;s CRM and is reviewed by a senior
-            strategist within one business day.
-          </p>
+      <PageHeroBanner
+        crumbs={crumbs}
+        eyebrow="Direct Strategy Desk"
+        badge="1-Business-Day SLA"
+        title="Let's Talk About Your Next Move."
+        subtitle="Every enquiry routes straight to ConnectKar's CRM and is reviewed by a senior strategist."
+        image="/images/hero-studio.jpg"
+        imageAlt="ConnectKar strategy and client onboarding studio"
+      />
 
-          <div className="mt-8 space-y-5 border-t border-[#E5E7EB] pt-6 text-sm">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-[#64748B]">Email</p>
-              <p className="mt-1 font-semibold text-[#090B0E]">{settings.contactEmail}</p>
-            </div>
-            <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-[#64748B]">Phone</p>
-              <p className="mt-1 font-semibold text-[#090B0E]">{settings.contactPhone}</p>
-            </div>
-            <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-[#64748B]">
-                Delivery Footprint
+      <section className="bg-[#F4F4F4] py-16 lg:py-20">
+        <div className="mx-auto grid max-w-[1320px] gap-8 px-5 sm:px-8 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-5">
+            <div className="rounded-[16px] bg-[#090B0E] p-7 text-white sm:p-8">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#ADFF1C]">
+                Direct Channels
               </p>
-              <p className="mt-1 text-[#3D4C5E]">{settings.registeredCity}</p>
+              <h2 className="mt-2 text-2xl font-bold tracking-[-0.02em]">
+                Connect With Our Team.
+              </h2>
+
+              <div className="mt-6 space-y-4 text-sm">
+                <div className="flex items-start gap-3 rounded-[10px] border border-white/10 bg-white/[0.04] p-4">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#ADFF1C]" />
+                  <div>
+                    <p className="font-mono text-[10px] uppercase text-white/60">Email</p>
+                    <p className="mt-0.5 font-semibold text-white">{settings.contactEmail}</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 rounded-[10px] border border-white/10 bg-white/[0.04] p-4">
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#ADFF1C]" />
+                  <div>
+                    <p className="font-mono text-[10px] uppercase text-white/60">Phone</p>
+                    <p className="mt-0.5 font-semibold text-white">{settings.contactPhone}</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 rounded-[10px] border border-white/10 bg-white/[0.04] p-4">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#ADFF1C]" />
+                  <div>
+                    <p className="font-mono text-[10px] uppercase text-white/60">
+                      Delivery Footprint
+                    </p>
+                    <p className="mt-0.5 text-white/85">{settings.registeredCity}</p>
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="seox-btn-lime mt-6 w-full justify-center py-3 text-sm"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Start WhatsApp Conversation
+              </a>
             </div>
-            <a
-              href={waHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-[#0F4C45] px-5 py-2.5 text-xs font-semibold text-[#0F4C45] hover:bg-[#0F4C45] hover:text-white"
-            >
-              Start WhatsApp Conversation
-            </a>
+          </div>
+
+          <div className="rounded-[16px] border border-[#E5E7EB] bg-white p-6 shadow-sm sm:p-8 lg:col-span-7">
+            <LeadCaptureForm sourceLabel="Contact Page" submitLabel="Send Message" />
           </div>
         </div>
-
-        <div className="lg:col-span-7">
-          <LeadCaptureForm sourceLabel="Contact Page" submitLabel="Send Message" />
-        </div>
-      </div>
+      </section>
     </div>
   );
 }
