@@ -1,0 +1,27 @@
+2:"$Sreact.fragment"
+3:"/connectkar-website/_next/static/chunks/3ichi-a9inrkl.js"
+4:"/connectkar-website/_next/static/chunks/3nyjrd6qgj59e.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+b:I[22016,["$3","$4"],""]
+c:I[5014,["$3","$4"],"default"]
+d:I[97367,["$3","$4"],"OutletBoundary"]
+e:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$3","$4"],"$11"]
+13:"MetadataBoundary"
+14:I[97367,["$3","$4"],"$13"]
+15:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","section",null,{"className":"seox-dark-canvas flex min-h-[75vh] items-center py-24 text-white","children":["$","div",null,{"className":"mx-auto max-w-[1320px] px-5 sm:px-8","children":[["$","span",null,{"className":"inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#ADFF1C]","children":[["$","svg",null,{"viewBox":"0 0 20 20","fill":"currentColor","aria-hidden":"true","className":"shrink-0 h-3.5 w-3.5","children":["$","path",null,{"d":"M10 0L12.3 7.7L20 10L12.3 12.3L10 20L7.7 12.3L0 10L7.7 7.7L10 0Z"}]}],"404 — Page Not Found"]}],["$","h1",null,{"className":"mt-4 max-w-2xl text-4xl font-bold leading-[1.06] tracking-[-0.035em] text-white sm:text-6xl","children":"That Page Moved Or Does Not Exist."}],["$","p",null,{"className":"mt-5 max-w-xl text-base leading-relaxed text-white/75","children":"Explore our 24 AI-led marketing services, India & global growth hubs, or jump straight to a free website audit."}],["$","div",null,{"className":"mt-8 flex flex-wrap gap-3","children":[["$","$Lb",null,{"href":"/","className":"seox-btn-lime px-6 py-3 text-sm","children":["Return Home",["$","$Lc",null,{"icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"h-4 w-4"}]]}],["$","$Lb",null,{"href":"/services","className":"inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-all hover:border-[#ADFF1C] hover:text-[#ADFF1C]","children":"Explore 24 Services"}],["$","$Lb",null,{"href":"/contact","className":"inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-white/80 hover:border-white hover:text-white","children":"Contact Us"}]]}]]}]}],null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$9"}}]]
+1:[["children",{"s":"/_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ConnectKar | AI-Led Marketing, SEO, GEO & Automation Agency"}],["$","meta","1",{"name":"description","content":"India's AI-led marketing, creative, and growth agency—connecting brands with the right people through human strategy, AI systems, and measurable outcomes."}],["$","link","2",{"rel":"icon","href":"/connectkar-website/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L15","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@16","v":null,"s":"$9"}},"u":"$@17","b":"4SFrjyV7XuCAfds-biigf"}
+f:null
+17:true
+9:300
+9:C
+7:"$undefined"
+16:"$undefined"
+10:"$undefined"
