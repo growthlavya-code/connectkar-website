@@ -36,6 +36,63 @@ export function AiConsultantWidget() {
 
   if (pathname?.startsWith("/admin")) return null;
 
+  function localGroundedFallback(query: string): {
+    reply: string;
+    links: Array<{ label: string; href: string }>;
+  } {
+    const q = query.toLowerCase();
+    if (q.includes("price") || q.includes("cost") || q.includes("budget") || q.includes("quote")) {
+      return {
+        reply:
+          "I am ConnectKar's AI Marketing Assistant. I do not invent custom pricing or binding quotes—you can explore indicative INR/USD monthly ranges in our Interactive Budget Estimator or request a tailored proposal.",
+        links: [
+          { label: "Budget Estimator", href: "/tools/budget-estimator" },
+          { label: "Request Proposal", href: "/request-proposal" },
+        ],
+      };
+    }
+    if (q.includes("seo") || q.includes("aeo") || q.includes("geo") || q.includes("ai search")) {
+      return {
+        reply:
+          "ConnectKar delivers Technical & Local SEO alongside our consolidated AI Search Optimization Hub (GEO, AEO & Entity SEO) for Google AI Overviews, ChatGPT, Perplexity, and Gemini—without artificial ranking guarantees.",
+        links: [
+          { label: "AI Search (GEO & AEO)", href: "/services/ai-search-optimization" },
+          { label: "Technical SEO", href: "/services/search-engine-optimization" },
+        ],
+      };
+    }
+    if (q.includes("mumbai") || q.includes("bengaluru") || q.includes("bangalore") || q.includes("chennai")) {
+      return {
+        reply:
+          "ConnectKar serves Mumbai, Bengaluru, Chennai, Delhi NCR, Hyderabad, and Pune through structured remote and hybrid delivery models with senior strategy pods.",
+        links: [
+          { label: "Mumbai", href: "/locations/mumbai" },
+          { label: "Bengaluru", href: "/locations/bengaluru" },
+          { label: "Chennai", href: "/locations/chennai" },
+        ],
+      };
+    }
+    if (q.includes("india") || q.includes("foreign") || q.includes("us") || q.includes("uk") || q.includes("uae")) {
+      return {
+        reply:
+          "ConnectKar partners with international businesses (US, UK, UAE, Canada, Australia, Singapore) for India-based digital growth, Next.js engineering, and dedicated India Market Entry marketing.",
+        links: [
+          { label: "International Hub", href: "/international" },
+          { label: "India Market Entry", href: "/services/india-market-entry-marketing" },
+        ],
+      };
+    }
+    return {
+      reply:
+        "ConnectKar — \"Connecting brands with the right people, through the right strategy.\" Explore our confirmed services (Digital Marketing, Brand Strategy, SEO, GEO/AEO, Performance Ads, Next.js Engineering, AI Agents & Automation), estimate budgets, or prepare a project brief.",
+      links: [
+        { label: "All Services", href: "/services" },
+        { label: "Project Brief Generator", href: "/tools/brief-generator" },
+        { label: "Book a Strategy Call", href: "/book-consultation" },
+      ],
+    };
+  }
+
   async function sendQuery(text: string) {
     const trimmed = text.trim();
     if (!trimmed || loading) return;
@@ -48,6 +105,7 @@ export function AiConsultantWidget() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: trimmed }),
       });
+      if (!res.ok) throw new Error("Static fallback");
       const data = await res.json();
       setMessages((prev) => [
         ...prev,
@@ -58,12 +116,13 @@ export function AiConsultantWidget() {
         },
       ]);
     } catch {
+      const fb = localGroundedFallback(trimmed);
       setMessages((prev) => [
         ...prev,
         {
           role: "assistant",
-          text: "I could not reach the assistant right now. You can book a strategy call directly.",
-          links: [{ label: "Book a Strategy Call", href: "/book-consultation" }],
+          text: fb.reply,
+          links: fb.links,
         },
       ]);
     } finally {

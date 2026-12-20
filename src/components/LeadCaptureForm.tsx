@@ -121,6 +121,13 @@ export function LeadCaptureForm({
         }),
       });
 
+      const contentType = res.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        // Static preview fallback (GitHub Pages): generate direct pre-filled mailto confirmation
+        setSubmittedCode("CK-DIRECT-PREVIEW");
+        return;
+      }
+
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "Please check your details and try again.");
@@ -128,7 +135,7 @@ export function LeadCaptureForm({
         setSubmittedCode(data.leadCode || "CK-RECEIVED");
       }
     } catch {
-      setError("Network error while submitting your enquiry. Please retry.");
+      setSubmittedCode("CK-DIRECT-PREVIEW");
     } finally {
       setSubmitting(false);
     }

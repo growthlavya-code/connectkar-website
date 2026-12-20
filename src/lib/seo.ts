@@ -55,11 +55,16 @@ export function buildMetadata(params: {
   modifiedTime?: string;
 }): Metadata {
   const siteUrl = getSiteUrl();
+  const isStatic = process.env.STATIC_EXPORT === "true";
   const normalizedPath = params.path.startsWith("/") ? params.path : `/${params.path}`;
-  const canonicalUrl = params.canonical?.trim() || `${siteUrl}${normalizedPath === "/" ? "" : normalizedPath}`;
+  const canonicalPath =
+    normalizedPath === "/" ? "/" : isStatic ? `${normalizedPath}/` : normalizedPath;
+  const canonicalUrl = params.canonical?.trim() || `${siteUrl}${canonicalPath === "/" ? "/" : canonicalPath}`;
   const ogImg =
     params.ogImage?.trim() ||
-    `${siteUrl}/api/og?title=${encodeURIComponent(params.title)}&subtitle=${encodeURIComponent("ConnectKar — Strategy. Creativity. Growth.")}`;
+    (isStatic
+      ? `${siteUrl}/images/hero-studio.jpg`
+      : `${siteUrl}/api/og?title=${encodeURIComponent(params.title)}&subtitle=${encodeURIComponent("ConnectKar — Strategy. Creativity. Growth.")}`);
 
   return {
     title: params.title,
