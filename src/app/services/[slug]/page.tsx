@@ -330,7 +330,7 @@ export default async function ServiceDetailPage({
               technical and creative observations.
             </p>
           </div>
-          <div className="rounded-[16px] bg-white p-6 shadow-xl sm:p-8 lg:col-span-7">
+          <div className="lg:col-span-7">
             <LeadCaptureForm
               sourceLabel={`Service Page: ${service.shortTitle}`}
               defaultService={service.shortTitle}

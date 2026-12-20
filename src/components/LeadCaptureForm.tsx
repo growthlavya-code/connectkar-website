@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { CheckCircle2, ArrowRight, Loader2 } from "lucide-react";
+import { CheckCircle2, ArrowRight, Loader2, ChevronDown, ChevronUp } from "lucide-react";
 
 interface LeadCaptureFormProps {
   sourceLabel?: string;
@@ -44,8 +44,7 @@ export function LeadCaptureForm({
   defaultService = "",
   defaultCountry = "India",
   defaultCity = "",
-  compact = false,
-  submitLabel = "Submit Enquiry",
+  submitLabel = "Send Enquiry",
 }: LeadCaptureFormProps) {
   const [fullName, setFullName] = useState("");
   const [companyName, setCompanyName] = useState("");
@@ -56,13 +55,12 @@ export function LeadCaptureForm({
   const [country, setCountry] = useState(defaultCountry);
   const [city, setCity] = useState(defaultCity);
   const [businessType, setBusinessType] = useState("B2B");
-  const [requiredServices, setRequiredServices] = useState<string[]>(
-    defaultService ? [defaultService] : []
-  );
+  const [selectedService, setSelectedService] = useState(defaultService || "");
   const [estimatedBudget, setEstimatedBudget] = useState("");
   const [projectRequirements, setProjectRequirements] = useState("");
   const [preferredContact, setPreferredContact] = useState("Email");
   const [consentMarketing, setConsentMarketing] = useState(false);
+  const [showMore, setShowMore] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [utm, setUtm] = useState({
     utmSource: "",
@@ -88,12 +86,6 @@ export function LeadCaptureForm({
     });
   }, []);
 
-  const toggleService = (svc: string) => {
-    setRequiredServices((prev) =>
-      prev.includes(svc) ? prev.filter((x) => x !== svc) : [...prev, svc]
-    );
-  };
-
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
@@ -113,7 +105,7 @@ export function LeadCaptureForm({
           country,
           city,
           businessType,
-          requiredServices,
+          requiredServices: selectedService ? [selectedService] : [],
           estimatedBudget,
           projectRequirements,
           preferredContact,
@@ -126,7 +118,6 @@ export function LeadCaptureForm({
 
       const contentType = res.headers.get("content-type") || "";
       if (!contentType.includes("application/json")) {
-        // Static preview fallback (GitHub Pages): generate direct pre-filled mailto confirmation
         setSubmittedCode("CK-DIRECT-PREVIEW");
         return;
       }
@@ -146,21 +137,16 @@ export function LeadCaptureForm({
 
   if (submittedCode) {
     return (
-      <div className="rounded-[12px] border border-[#0F4C45]/30 bg-[#FFFFFF] p-8 shadow-sm">
-        <div className="flex items-start gap-4">
-          <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#0F4C45]" />
+      <div className="rounded-[14px] border border-[#0F4C45]/30 bg-white p-6 shadow-sm">
+        <div className="flex items-start gap-3.5">
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0F4C45]" />
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#0F4C45]">
-              Enquiry Logged • Ref {submittedCode}
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#0F4C45]">
+              Logged • Ref {submittedCode}
             </p>
-            <h3 className="mt-2 text-xl font-semibold text-[#090B0E]">
-              Thank you, {fullName}. We have received your brief.
+            <h3 className="mt-1 text-lg font-bold text-[#090B0E]">
+              Thanks, {fullName}. We&apos;ll reply within 1 business day.
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#3D4C5E]">
-              A senior strategist at ConnectKar will review your requirements and respond via{" "}
-              <span className="font-medium text-[#090B0E]">{preferredContact}</span> within one
-              business day.
-            </p>
             <button
               type="button"
               onClick={() => {
@@ -169,9 +155,9 @@ export function LeadCaptureForm({
                 setEmail("");
                 setProjectRequirements("");
               }}
-              className="mt-5 text-sm font-semibold text-[#090B0E] underline decoration-[#ADFF1C] decoration-2 underline-offset-4"
+              className="mt-3 text-xs font-semibold text-[#090B0E] underline decoration-[#ADFF1C] decoration-2 underline-offset-4"
             >
-              Submit another enquiry
+              Send another enquiry
             </button>
           </div>
         </div>
@@ -179,10 +165,13 @@ export function LeadCaptureForm({
     );
   }
 
+  const inputCls =
+    "w-full rounded-[8px] border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-2 text-sm text-[#090B0E] placeholder:text-[#9CA3AF] focus:border-[#090B0E] focus:bg-white focus:outline-none";
+
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-[12px] border border-[#E5E7EB] bg-[#F4F4F4] p-6 sm:p-8"
+      className="space-y-3.5 rounded-[14px] border border-[#E5E7EB] bg-white p-5 shadow-sm sm:p-6"
     >
       {/* Honeypot field for bot protection */}
       <div className="hidden" aria-hidden="true">
@@ -197,37 +186,23 @@ export function LeadCaptureForm({
         />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      {/* Row 1: Name + Work Email */}
+      <div className="grid gap-3 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
-            Full Name *
+          <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
+            Name *
           </label>
           <input
             required
             type="text"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            placeholder="Your full name"
-            className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3.5 py-2.5 text-sm text-[#090B0E] focus:border-[#090B0E] focus:bg-white focus:outline-none"
+            placeholder="Full name"
+            className={inputCls}
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
-            Company / Brand Name
-          </label>
-          <input
-            type="text"
-            value={companyName}
-            onChange={(e) => setCompanyName(e.target.value)}
-            placeholder="Organization name"
-            className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3.5 py-2.5 text-sm text-[#090B0E] focus:border-[#090B0E] focus:bg-white focus:outline-none"
-          />
-        </div>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
+          <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
             Work Email *
           </label>
           <input
@@ -236,206 +211,214 @@ export function LeadCaptureForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@company.com"
-            className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3.5 py-2.5 text-sm text-[#090B0E] focus:border-[#090B0E] focus:bg-white focus:outline-none"
+            className={inputCls}
           />
         </div>
+      </div>
+
+      {/* Row 2: Phone/WhatsApp + Service Dropdown */}
+      <div className="grid gap-3 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
+          <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
             Phone / WhatsApp
           </label>
-          <div className="flex gap-2">
+          <div className="flex gap-1.5">
             <select
               aria-label="Country code"
               value={countryCode}
               onChange={(e) => setCountryCode(e.target.value)}
-              className="w-24 border border-[#E5E7EB] bg-[#F4F4F4] px-2 py-2.5 text-sm text-[#090B0E]"
+              className="w-20 shrink-0 rounded-[8px] border border-[#E5E7EB] bg-[#F8F9FA] px-2 py-2 text-xs font-medium text-[#090B0E] focus:border-[#090B0E] focus:bg-white focus:outline-none"
             >
-              <option value="+91">+91 IN</option>
-              <option value="+1">+1 US/CA</option>
-              <option value="+44">+44 UK</option>
-              <option value="+971">+971 UAE</option>
-              <option value="+61">+61 AU</option>
-              <option value="+65">+65 SG</option>
-              <option value="+49">+49 DE</option>
+              <option value="+91">+91</option>
+              <option value="+1">+1</option>
+              <option value="+44">+44</option>
+              <option value="+971">+971</option>
+              <option value="+61">+61</option>
+              <option value="+65">+65</option>
+              <option value="+49">+49</option>
             </select>
             <input
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="Phone number"
-              className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3.5 py-2.5 text-sm text-[#090B0E] focus:border-[#090B0E] focus:bg-white focus:outline-none"
+              className={inputCls}
             />
           </div>
         </div>
-      </div>
-
-      {!compact && (
-        <div className="grid gap-4 sm:grid-cols-3">
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
-              Website URL
-            </label>
-            <input
-              type="text"
-              value={website}
-              onChange={(e) => setWebsite(e.target.value)}
-              placeholder="https://yourcompany.com"
-              className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3.5 py-2.5 text-sm text-[#090B0E]"
-            />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
-              Country
-            </label>
-            <input
-              type="text"
-              value={country}
-              onChange={(e) => setCountry(e.target.value)}
-              placeholder="India / USA / UK / UAE"
-              className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3.5 py-2.5 text-sm text-[#090B0E]"
-            />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
-              City
-            </label>
-            <input
-              type="text"
-              value={city}
-              onChange={(e) => setCity(e.target.value)}
-              placeholder="Mumbai / Bengaluru / Chennai"
-              className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3.5 py-2.5 text-sm text-[#090B0E]"
-            />
-          </div>
-        </div>
-      )}
-
-      <div>
-        <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
-          Required Services
-        </span>
-        <div className="flex flex-wrap gap-2">
-          {SERVICE_OPTIONS.map((svc) => {
-            const active = requiredServices.includes(svc);
-            return (
-              <button
-                key={svc}
-                type="button"
-                onClick={() => toggleService(svc)}
-                className={`border px-3 py-1.5 text-xs font-medium transition-colors ${
-                  active
-                    ? "border-[#090B0E] bg-[#090B0E] text-[#F4F4F4]"
-                    : "border-[#E5E7EB] bg-[#F4F4F4] text-[#3D4C5E] hover:border-[#090B0E] hover:text-[#090B0E]"
-                }`}
-              >
+        <div>
+          <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
+            Service Needed
+          </label>
+          <select
+            aria-label="Service Needed"
+            value={selectedService}
+            onChange={(e) => setSelectedService(e.target.value)}
+            className={inputCls}
+          >
+            <option value="">Select primary service...</option>
+            {defaultService && !SERVICE_OPTIONS.includes(defaultService) && (
+              <option value={defaultService}>{defaultService}</option>
+            )}
+            {SERVICE_OPTIONS.map((svc) => (
+              <option key={svc} value={svc}>
                 {svc}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
-            Business Type
-          </label>
-          <select
-            value={businessType}
-            onChange={(e) => setBusinessType(e.target.value)}
-            className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm text-[#090B0E]"
-          >
-            <option value="B2B">B2B / Enterprise</option>
-            <option value="SaaS">SaaS / Technology</option>
-            <option value="D2C">D2C / E-Commerce</option>
-            <option value="B2C">B2C / Local &amp; National</option>
-            <option value="Agency Partner">International / Agency Partner</option>
-          </select>
-        </div>
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
-            Estimated Budget (Optional)
-          </label>
-          <select
-            value={estimatedBudget}
-            onChange={(e) => setEstimatedBudget(e.target.value)}
-            className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm text-[#090B0E]"
-          >
-            <option value="">Prefer to discuss</option>
-            {BUDGET_OPTIONS.map((b) => (
-              <option key={b} value={b}>
-                {b}
               </option>
             ))}
           </select>
         </div>
-        <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
-            Preferred Contact Method
-          </label>
-          <select
-            value={preferredContact}
-            onChange={(e) => setPreferredContact(e.target.value)}
-            className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm text-[#090B0E]"
-          >
-            <option value="Email">Email</option>
-            <option value="Video Call">Video Call (Google Meet / Zoom)</option>
-            <option value="WhatsApp">WhatsApp</option>
-            <option value="Phone Call">Phone Call</option>
-          </select>
-        </div>
       </div>
 
+      {/* Row 3: Quick Goal */}
       <div>
-        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#3D4C5E]">
-          Project Goals &amp; Context
+        <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
+          Website or Goal (Optional)
         </label>
         <textarea
-          rows={compact ? 3 : 4}
+          rows={2}
           value={projectRequirements}
           onChange={(e) => setProjectRequirements(e.target.value)}
-          placeholder="Tell us about your target markets, timeline, current challenges, or what success looks like..."
-          className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3.5 py-2.5 text-sm text-[#090B0E] focus:border-[#090B0E] focus:bg-white focus:outline-none"
+          placeholder="Your website URL & what you want to achieve..."
+          className={inputCls}
         />
       </div>
 
-      <label className="flex items-start gap-2.5 text-xs text-[#3D4C5E]">
-        <input
-          type="checkbox"
-          checked={consentMarketing}
-          onChange={(e) => setConsentMarketing(e.target.checked)}
-          className="mt-0.5 h-4 w-4 accent-[#090B0E]"
-        />
-        <span>
-          Optional: I agree to receive occasional ConnectKar marketing guides and updates. (We will
-          always use your details solely to respond to this enquiry, in line with our Privacy
-          Policy.)
-        </span>
-      </label>
+      {/* Expandable Optional Details */}
+      <div>
+        <button
+          type="button"
+          onClick={() => setShowMore((v) => !v)}
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4B5563] transition-colors hover:text-[#090B0E]"
+        >
+          {showMore ? (
+            <>
+              <ChevronUp className="h-3.5 w-3.5" />
+              Hide extra details
+            </>
+          ) : (
+            <>
+              <ChevronDown className="h-3.5 w-3.5" />
+              + Add company, budget &amp; location (optional)
+            </>
+          )}
+        </button>
+
+        {showMore && (
+          <div className="mt-3 space-y-3 rounded-[10px] border border-[#E5E7EB] bg-[#F8F9FA] p-3.5">
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              <input
+                type="text"
+                value={companyName}
+                onChange={(e) => setCompanyName(e.target.value)}
+                placeholder="Company / Brand name"
+                className={inputCls}
+              />
+              <input
+                type="text"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+                placeholder="https://yourcompany.com"
+                className={inputCls}
+              />
+            </div>
+            <div className="grid gap-2.5 sm:grid-cols-3">
+              <input
+                type="text"
+                value={country}
+                onChange={(e) => setCountry(e.target.value)}
+                placeholder="Country"
+                className={inputCls}
+              />
+              <input
+                type="text"
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                placeholder="City"
+                className={inputCls}
+              />
+              <select
+                aria-label="Business Type"
+                value={businessType}
+                onChange={(e) => setBusinessType(e.target.value)}
+                className={inputCls}
+              >
+                <option value="B2B">B2B / Enterprise</option>
+                <option value="SaaS">SaaS / Tech</option>
+                <option value="D2C">D2C / E-Commerce</option>
+                <option value="B2C">B2C</option>
+                <option value="Agency Partner">Agency Partner</option>
+              </select>
+            </div>
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              <select
+                aria-label="Estimated Budget"
+                value={estimatedBudget}
+                onChange={(e) => setEstimatedBudget(e.target.value)}
+                className={inputCls}
+              >
+                <option value="">Budget (Optional)</option>
+                {BUDGET_OPTIONS.map((b) => (
+                  <option key={b} value={b}>
+                    {b}
+                  </option>
+                ))}
+              </select>
+              <select
+                aria-label="Preferred Contact Method"
+                value={preferredContact}
+                onChange={(e) => setPreferredContact(e.target.value)}
+                className={inputCls}
+              >
+                <option value="Email">Reply via Email</option>
+                <option value="WhatsApp">Reply via WhatsApp</option>
+                <option value="Video Call">Book Video Call</option>
+                <option value="Phone Call">Phone Call</option>
+              </select>
+            </div>
+            <label className="flex items-center gap-2 text-[11px] text-[#4B5563]">
+              <input
+                type="checkbox"
+                checked={consentMarketing}
+                onChange={(e) => setConsentMarketing(e.target.checked)}
+                className="h-3.5 w-3.5 accent-[#090B0E]"
+              />
+              <span>Send occasional AI marketing guides (opt-out anytime).</span>
+            </label>
+          </div>
+        )}
+      </div>
 
       {error && (
-        <p role="alert" className="border border-red-200 bg-red-50 px-3.5 py-2 text-xs text-red-700">
+        <p
+          role="alert"
+          className="rounded-[8px] border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700"
+        >
           {error}
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="seox-btn-lime w-full px-7 py-3.5 text-sm disabled:opacity-60 sm:w-auto"
-      >
-        {submitting ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" />
-            Submitting...
-          </>
-        ) : (
-          <>
-            {submitLabel}
-            <ArrowRight className="h-4 w-4" />
-          </>
-        )}
-      </button>
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <button
+          type="submit"
+          disabled={submitting}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#090B0E] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#ADFF1C] hover:text-[#090B0E] disabled:opacity-60 sm:w-auto"
+        >
+          {submitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Sending...
+            </>
+          ) : (
+            <>
+              {submitLabel}
+              <ArrowRight className="h-4 w-4" />
+            </>
+          )}
+        </button>
+        <span className="font-mono text-[11px] text-[#6B7280]">
+          1-day reply • Zero spam
+        </span>
+      </div>
     </form>
   );
 }

@@ -95,80 +95,91 @@ ${capabilities.map((c) => `- ${c}`).join("\n") || "- To be defined in discovery"
   }
 
   return (
-    <div className="grid gap-10 lg:grid-cols-12">
-      <div className="space-y-5 border border-[#E5E7EB] bg-white p-6 sm:p-8 lg:col-span-6">
-        <p className="font-mono text-xs uppercase tracking-wider text-[#BD3F3D]">
-          Step 1 — Configure Brief Inputs
+    <div className="grid gap-6 lg:grid-cols-12">
+      <div className="space-y-3.5 rounded-[14px] border border-[#E5E7EB] bg-white p-5 sm:p-6 lg:col-span-6">
+        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#BD3F3D]">
+          Step 1 — Quick Brief Inputs
         </p>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#3D4C5E]">Company Name</label>
+            <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
+              Company
+            </label>
             <input
               type="text"
               value={company}
               onChange={(e) => setCompany(e.target.value)}
               placeholder="Acme Technologies"
-              className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm"
+              className="w-full rounded-[8px] border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-2 text-sm focus:border-[#090B0E] focus:bg-white focus:outline-none"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#3D4C5E]">Website URL</label>
+            <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
+              Website URL
+            </label>
             <input
               type="text"
               value={website}
               onChange={(e) => setWebsite(e.target.value)}
               placeholder="https://company.com"
-              className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm"
+              className="w-full rounded-[8px] border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-2 text-sm focus:border-[#090B0E] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-3">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#3D4C5E]">Industry</label>
+            <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
+              Industry
+            </label>
             <input
               type="text"
               value={industry}
               onChange={(e) => setIndustry(e.target.value)}
-              className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm"
+              className="w-full rounded-[8px] border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-2 text-sm focus:border-[#090B0E] focus:bg-white focus:outline-none"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#3D4C5E]">Target Markets</label>
+            <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
+              Markets
+            </label>
             <input
               type="text"
               value={targetMarkets}
               onChange={(e) => setTargetMarkets(e.target.value)}
-              className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm"
+              className="w-full rounded-[8px] border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-2 text-sm focus:border-[#090B0E] focus:bg-white focus:outline-none"
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
+              Timeline
+            </label>
+            <input
+              type="text"
+              value={timeline}
+              onChange={(e) => setTimeline(e.target.value)}
+              className="w-full rounded-[8px] border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-2 text-sm focus:border-[#090B0E] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-semibold text-[#3D4C5E]">Primary Objective</label>
+          <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
+            Primary Goal
+          </label>
           <textarea
-            rows={3}
+            rows={2}
             value={primaryGoal}
             onChange={(e) => setPrimaryGoal(e.target.value)}
-            className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm"
+            className="w-full rounded-[8px] border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-2 text-sm focus:border-[#090B0E] focus:bg-white focus:outline-none"
           />
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-semibold text-[#3D4C5E]">Desired Timeline</label>
-          <input
-            type="text"
-            value={timeline}
-            onChange={(e) => setTimeline(e.target.value)}
-            className="w-full border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm"
-          />
-        </div>
-
-        <div>
-          <span className="mb-2 block text-xs font-semibold text-[#3D4C5E]">
-            Capabilities Needed
+          <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
+            Capabilities
           </span>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {ALL_CAPS.map((cap) => {
               const active = capabilities.includes(cap);
               return (
@@ -176,10 +187,10 @@ ${capabilities.map((c) => `- ${c}`).join("\n") || "- To be defined in discovery"
                   key={cap}
                   type="button"
                   onClick={() => toggleCap(cap)}
-                  className={`border px-3 py-1.5 text-xs ${
+                  className={`rounded-full border px-3 py-1 text-[11px] font-medium transition-colors ${
                     active
-                      ? "border-[#090B0E] bg-[#090B0E] text-white"
-                      : "border-[#E5E7EB] bg-[#F4F4F4] text-[#3D4C5E]"
+                      ? "border-[#090B0E] bg-[#090B0E] text-[#ADFF1C]"
+                      : "border-[#E5E7EB] bg-[#F8F9FA] text-[#3D4C5E] hover:border-[#090B0E]"
                   }`}
                 >
                   {cap}
@@ -190,51 +201,51 @@ ${capabilities.map((c) => `- ${c}`).join("\n") || "- To be defined in discovery"
         </div>
       </div>
 
-      <div className="space-y-6 lg:col-span-6">
-        <div className="border border-[#E5E7EB] bg-white p-6">
-          <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-            <span className="font-mono text-xs uppercase tracking-wider text-[#0F4C45]">
-              Step 2 — Structured Brief Preview
+      <div className="space-y-4 lg:col-span-6">
+        <div className="rounded-[14px] border border-[#E5E7EB] bg-white p-5">
+          <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-2.5">
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0F4C45]">
+              Step 2 — Brief Preview
             </span>
             <button
               type="button"
               onClick={copyBrief}
-              className="inline-flex items-center gap-1.5 border border-[#E5E7EB] px-3 py-1.5 text-xs font-medium text-[#090B0E] hover:border-[#090B0E]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] px-3 py-1 text-xs font-semibold text-[#090B0E] hover:border-[#090B0E]"
             >
               {copied ? <Check className="h-3.5 w-3.5 text-[#0F4C45]" /> : <Copy className="h-3.5 w-3.5" />}
-              {copied ? "Copied" : "Copy Brief"}
+              {copied ? "Copied" : "Copy"}
             </button>
           </div>
-          <pre className="mt-4 max-h-[340px] overflow-auto whitespace-pre-wrap bg-[#F4F4F4] p-4 font-mono text-xs leading-relaxed text-[#24262B]">
+          <pre className="mt-3 max-h-[220px] overflow-auto whitespace-pre-wrap rounded-[8px] bg-[#F8F9FA] p-3.5 font-mono text-[11px] leading-relaxed text-[#24262B]">
             {generatedBrief}
           </pre>
         </div>
 
         {submittedCode ? (
-          <div className="flex items-start gap-3 border border-[#0F4C45]/30 bg-white p-6">
+          <div className="flex items-start gap-3 rounded-[14px] border border-[#0F4C45]/30 bg-white p-5">
             <CheckCircle2 className="mt-0.5 h-5 w-5 text-[#0F4C45]" />
             <div>
               <p className="font-mono text-xs uppercase text-[#0F4C45]">
                 Brief Submitted • Ref {submittedCode}
               </p>
               <p className="mt-1 text-sm text-[#090B0E]">
-                Your approved project brief is now logged in ConnectKar&apos;s CRM.
+                Your approved project brief is logged in ConnectKar&apos;s CRM.
               </p>
             </div>
           </div>
         ) : (
-          <form onSubmit={submitBrief} className="space-y-4 border border-[#E5E7EB] bg-white p-6">
-            <p className="font-mono text-xs uppercase tracking-wider text-[#BD3F3D]">
-              Step 3 — Submit Approved Brief to ConnectKar
+          <form onSubmit={submitBrief} className="space-y-3 rounded-[14px] border border-[#E5E7EB] bg-white p-5">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#BD3F3D]">
+              Step 3 — Send To ConnectKar
             </p>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-2.5 sm:grid-cols-2">
               <input
                 required
                 type="text"
-                placeholder="Your full name *"
+                placeholder="Full name *"
                 value={contactName}
                 onChange={(e) => setContactName(e.target.value)}
-                className="border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm"
+                className="rounded-[8px] border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-2 text-sm focus:border-[#090B0E] focus:bg-white focus:outline-none"
               />
               <input
                 required
@@ -242,29 +253,26 @@ ${capabilities.map((c) => `- ${c}`).join("\n") || "- To be defined in discovery"
                 placeholder="Work email *"
                 value={contactEmail}
                 onChange={(e) => setContactEmail(e.target.value)}
-                className="border border-[#E5E7EB] bg-[#F4F4F4] px-3 py-2.5 text-sm"
+                className="rounded-[8px] border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-2 text-sm focus:border-[#090B0E] focus:bg-white focus:outline-none"
               />
             </div>
-            <label className="flex items-start gap-2.5 text-xs text-[#3D4C5E]">
+            <label className="flex items-center gap-2 text-xs text-[#4B5563]">
               <input
                 type="checkbox"
                 required
                 checked={approvedToSubmit}
                 onChange={(e) => setApprovedToSubmit(e.target.checked)}
-                className="mt-0.5 h-4 w-4 accent-[#090B0E]"
+                className="h-3.5 w-3.5 accent-[#090B0E]"
               />
-              <span>
-                I have reviewed the generated project brief above and approve sending it to
-                ConnectKar for a strategy response.
-              </span>
+              <span>I approve submitting this brief to ConnectKar.</span>
             </label>
             <button
               type="submit"
               disabled={submitting || !approvedToSubmit}
-              className="inline-flex items-center gap-2 bg-[#090B0E] px-6 py-3 text-sm font-medium text-white hover:bg-[#ADFF1C] hover:text-[#090B0E] disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-full bg-[#090B0E] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#ADFF1C] hover:text-[#090B0E] disabled:opacity-50"
             >
-              <Send className="h-4 w-4" />
-              {submitting ? "Submitting..." : "Submit Approved Brief"}
+              <Send className="h-3.5 w-3.5" />
+              {submitting ? "Sending..." : "Submit Approved Brief"}
             </button>
           </form>
         )}

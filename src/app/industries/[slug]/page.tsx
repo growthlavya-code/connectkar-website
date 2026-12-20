@@ -167,7 +167,7 @@ export default async function IndustryDetailPage({
               Discuss {ind.name} Growth With Our Team.
             </h2>
           </div>
-          <div className="rounded-[16px] bg-white p-6 shadow-xl sm:p-8 lg:col-span-7">
+          <div className="lg:col-span-7">
             <LeadCaptureForm sourceLabel={`Industry Page: ${ind.name}`} />
           </div>
         </div>

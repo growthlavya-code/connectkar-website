@@ -221,7 +221,7 @@ export default async function LocationDetailPage({
               Share your current channels and goals across {loc.city} or pan-India.
             </p>
           </div>
-          <div className="rounded-[16px] bg-white p-6 shadow-xl sm:p-8 lg:col-span-7">
+          <div className="lg:col-span-7">
             <LeadCaptureForm
               sourceLabel={`City Page: ${loc.city}`}
               defaultCountry="India"

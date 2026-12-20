@@ -58,7 +58,7 @@ export default function RequestProposalPage() {
             </div>
           </div>
 
-          <div className="rounded-[16px] border border-[#E5E7EB] bg-white p-6 shadow-sm sm:p-8 lg:col-span-8">
+          <div className="lg:col-span-8">
             <LeadCaptureForm
               sourceLabel="Request a Proposal"
               submitLabel="Request Formal Proposal"
